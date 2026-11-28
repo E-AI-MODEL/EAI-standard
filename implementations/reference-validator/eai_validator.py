@@ -425,13 +425,16 @@ def validate_case(case, profile, canon: Canon):
             "data": {
                 "status": "candidate_not_authoritative",
                 "machine_rules_supported": machine,
+                # Kept for existing extension readers. It is not a profile verdict.
                 "evaluation_completed": stopped_at is None,
+                "machine_checks_completed": stopped_at is None,
+                "full_profile_evaluated": False,
                 "stopped_at": stopped_at,
                 "hybrid_rules_not_decided": sorted(r for r, c in canon.executability.items() if c == "hybrid"),
                 "human_review_rules_not_decided": sorted(
                     r for r, c in canon.executability.items() if c == "human_review"),
-                "note": "conformant covers the machine-evaluable part only; hybrid and human-review "
-                        "rules need the supplied review input this validator does not create.",
+                "note": "Machine checks only. A passing result does not establish full profile "
+                        "conformance. This validator does not decide hybrid or human-review judgements.",
             },
         }],
     }
@@ -441,18 +444,52 @@ def validate_case(case, profile, canon: Canon):
     return output
 
 
+def summarize_result(output):
+    """Human-readable result of this validator, never a full profile verdict."""
+    coverage = output["extensions"][0]["data"]
+    if not coverage["machine_checks_completed"]:
+        stage = {"standard_version": "unsupported standard version",
+                 "schema_validation": "case schema did not pass"}[coverage["stopped_at"]]
+        result = f"Automatic checks stopped: {stage}."
+    elif output["conformance"] == "non_conformant":
+        result = "Automatic checks found a blocking issue."
+    else:
+        result = "Automatic checks passed."
+    lines = [
+        f"{output['profile']} ({output['standard_version']})",
+        result,
+        "Full profile conformance not established.",
+        "Applicable hybrid and human-review judgements require separate review.",
+        f"Information state: {output['information_state']} (not review coverage).",
+    ]
+    if output["diagnostics"]:
+        lines.append("Diagnostics: " + ", ".join(sorted({d["code"] for d in output["diagnostics"]})))
+    return "\n".join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("case", help="case file (YAML or JSON)")
     parser.add_argument("--profile", required=True, help="conformance profile, e.g. CP-01")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="EAI Standard repository root")
+    parser.add_argument("--summary", action="store_true",
+                        help="show plain-language coverage instead of JSON")
+    parser.add_argument("--require-full-review", action="store_true",
+                        help="return exit 2 if automatic checks pass but full profile review is not established")
     args = parser.parse_args(argv)
     canon = Canon(Path(args.root))
     case = yaml.safe_load(Path(args.case).read_text(encoding="utf-8"))
     output = validate_case(case, args.profile, canon)
-    json.dump(output, sys.stdout, indent=2, ensure_ascii=False)
-    print()
-    return 0 if output["conformance"] == "conformant" else 1
+    if args.summary:
+        print(summarize_result(output))
+    else:
+        json.dump(output, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+    if output["conformance"] == "non_conformant":
+        return 1
+    if args.require_full_review and output["extensions"][0]["data"]["full_profile_evaluated"] is not True:
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

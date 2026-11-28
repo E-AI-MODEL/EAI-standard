@@ -10,7 +10,7 @@ A conformance result has two dimensions: `conformance` and `information_state` (
 
 The validator core contract requires a validator to evaluate `machine` rules, evaluate only the deterministic part of `hybrid` rules, and leave `human_review` judgements to supplied review input (`docs/validator-core-contract.md`, steps 5 to 7). A validator that follows the contract correctly therefore returns `conformant` for a case whose only problems lie in hybrid or human-review rules.
 
-The candidate reference validator shows this on the canonical example cases. For four of the eleven cases in `tests/conformance/*-cases.yaml`, the expected result is `non_conformant` because of hybrid diagnostics (`EAI-D007`, `EAI-D008`, `EAI-D010`, `EAI-D024`). The validator returns `conformant`, which is correct for its scope, but the result object cannot say so:
+The candidate reference validator shows this on the canonical example cases. For five of the eleven cases in `tests/conformance/*-cases.yaml`, the expected result is `non_conformant` because of hybrid diagnostics (`EAI-D007`, `EAI-D008`, `EAI-D010`, `EAI-D024`). The validator returns `conformant`, which is correct for its scope, but the result object cannot say so:
 
 | Case | Expected | Machine-only result |
 |---|---|---|
@@ -18,6 +18,9 @@ The candidate reference validator shows this on the canonical example cases. For
 | `pedagogical/ai-mediated-judgement-invalid` | non_conformant (D007, D009, D010) | conformant |
 | `protection/science-as-law-invalid` | non_conformant (D024) | conformant |
 | `protection/ai-product-mastery-invalid` | non_conformant (D007, D008, D010) | conformant |
+| `self-regulation/ai-routes-learner-invalid` | non_conformant (D007, D010) | conformant |
+
+These runs use CP-07 for each example, as the candidate’s example regression does. They demonstrate the gap in the machine-only result, not that every example’s substantive check belongs to CP-07.
 
 A consumer that reads only `conformance` can mistake a machine-only `conformant` for a full verdict. That contradicts the boundary the standard draws: a validator "MUST NOT manufacture the substantive judgement" (`standard/rule-executability.yaml`), but the result format currently gives no way to report that a judgement was left open.
 
@@ -32,44 +35,20 @@ A second, smaller gap: there is no canonical diagnostic for a schema failure tha
 
 ## Proposed change
 
-### 1. Optional `evaluation_scope` on the conformance result
+### 1. Explicit `evaluation_scope` on new results
 
-Add an optional object to `schemas/conformance-result.schema.json`:
+Use the [draft coverage schema](evaluation-scope.schema.json). Each rule identifier has exactly one outcome. The map prevents separate decided and undecided lists from giving the same rule both outcomes. Parsers must reject duplicate keys in the raw JSON before validation.
 
-```json
-"evaluation_scope": {
-  "type": "object",
-  "required": ["completed", "rules_decided", "rules_not_decided"],
-  "properties": {
-    "completed": {"type": "boolean"},
-    "stopped_at": {"enum": ["standard_version", "schema_validation", null]},
-    "rules_decided": {
-      "type": "array", "uniqueItems": true,
-      "items": {"type": "string", "pattern": "^EAI-R[0-9]{3}$"}
-    },
-    "rules_not_decided": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["rule", "reason"],
-        "properties": {
-          "rule": {"type": "string", "pattern": "^EAI-R[0-9]{3}$"},
-          "reason": {"enum": ["hybrid_judgement_not_supplied", "human_review_not_supplied",
-                              "evaluation_stopped", "not_supported"]}
-        },
-        "additionalProperties": false
-      }
-    }
-  },
-  "additionalProperties": false
-}
-```
+- `partial`: some review remains open, or full profile coverage cannot be established.
+- `full`: every applicable requirement of the selected profile has been evaluated. This is a coverage statement, not a passing verdict.
+- `stopped`: automatic evaluation stopped at the reported stage. No rule is reported as decided.
 
-Proposed normative text for `standard/conformance-profiles.yaml` (`result_model`):
+Proposed interpretation:
 
-- A result that reports `conformant` while one or more rules relevant to the selected profile were not decided SHOULD include `evaluation_scope`.
-- A validator MUST NOT list a rule under `rules_decided` when it evaluated only the deterministic part of a hybrid rule.
-- `evaluation_scope` does not change `conformance` or `information_state`. It states their coverage.
+- New 0.6 producers MUST state coverage. A consumer reading an older result with no recognised coverage must treat coverage as unknown and must not show full-profile approval.
+- An implementation MUST NOT mark a hybrid rule decided when it has checked only the deterministic part.
+- A producer MUST NOT report full coverage from a list of decided rules alone. It must establish coverage against the selected profile, including applicable inherited and non-rule requirements. The draft schema detects contradictions in the declared shape; it cannot establish applicability or completeness. Until that mapping is established, the machine-only candidate reports partial coverage.
+- `evaluation_scope` does not replace `conformance` or `information_state`. In particular, `information_state: complete` does not mean review is complete.
 
 ### 2. Canonical diagnostic for a generic schema failure
 
@@ -110,24 +89,28 @@ After:
   "information_state": "complete",
   "diagnostics": [],
   "evaluation_scope": {
-    "completed": true,
-    "stopped_at": null,
-    "rules_decided": ["EAI-R020", "EAI-R027", "EAI-R028", "EAI-R029", "EAI-R034"],
-    "rules_not_decided": [
-      {"rule": "EAI-R030", "reason": "hybrid_judgement_not_supplied"},
-      {"rule": "EAI-R031", "reason": "hybrid_judgement_not_supplied"}
-    ]
+    "coverage": "partial",
+    "rules": {
+      "EAI-R020": "decided",
+      "EAI-R027": "decided",
+      "EAI-R028": "decided",
+      "EAI-R029": "decided",
+      "EAI-R034": "decided",
+      "EAI-R030": "hybrid_judgement_not_supplied",
+      "EAI-R031": "hybrid_judgement_not_supplied"
+    }
   }
 }
 ```
 
-`rules_not_decided` is shortened here: a complete result lists every hybrid and human-review rule that was not decided. The reader now sees that source-authority overstatement (`EAI-R030`, diagnostic `EAI-D024`) was not decided, which is exactly the problem in this case.
+The rule map is shortened for the example. It shows why the result cannot be read as approval of the case's legal-source judgement (`EAI-R030`, diagnostic `EAI-D024`).
+
 
 ## Compatibility
 
-- **Producers:** the field is optional. Existing 0.5 results stay valid in shape; only `standard_version` changes with the release.
-- **Consumers:** a consumer that validates results against the 0.5 schema rejects a result containing `evaluation_scope`, because the result schema sets `additionalProperties: false`. This is a minor-version addition in the sense of `GOVERNANCE.md` (optional field), but consumers must update their schema copy. Version-pinned schema publication already supports this.
-- **Validators:** the candidate reference validator already reports the same information in an extension (`implementations/reference-validator/`). It would move from the extension to the canonical field.
+- **Producers:** 0.5 results stay valid against their original versioned schema. A 0.6 producer emits coverage; it must not relabel an older result without reviewing its actual coverage.
+- **Consumers:** a consumer that validates results against the 0.5 schema rejects a result containing `evaluation_scope`, because the result schema sets `additionalProperties: false`. This requires a schema update and version negotiation; old consumers must keep validating 0.5 results against the pinned 0.5 schema. Maintainers must decide the release and migration treatment under `GOVERNANCE.md`.
+- **Validators:** the candidate reference validator already reports the same information in an extension (`implementations/reference-validator/`). The reference implementation exposes automatic-check completion separately from full-profile review in its 0.5 extension; an adopted 0.6 contract would replace the implementation-specific coverage exchange.
 - **Adapters, registries, case schema:** unaffected.
 
 ## Alternatives considered
@@ -139,8 +122,7 @@ After:
 
 ## Open points for the decision
 
-- Should `rules_decided` and `rules_not_decided` be limited to rules relevant to the selected profile? That needs a canonical rule-to-profile mapping, which does not exist yet.
-- Should a profile be allowed to require `evaluation_scope` (for example CP-06 full interoperability)?
+- How should the standard express applicability and profile requirements that do not map one-to-one onto rule IDs? No canonical mapping exists yet. A `full` result must not be inferred before that question is settled.
 - Is `EAI-D034` the right identifier, or should generic schema failure be expressed without a code?
 
 ## Related findings from the reference validator

@@ -25,6 +25,10 @@ For example, a representation that states that the evidence for a professional j
 
 The same rule applies to protection assessment. A case may conform while legal applicability or another protection basis remains `unknown` or `potentially_applicable`, provided the implementation does not upgrade that uncertainty into an unsupported `required` or `delegable` conclusion.
 
+## What was actually checked
+
+The result dimensions above do not say which checks were performed. In particular, `information_state: complete` is not evidence that review took place. The [candidate reference validator](../implementations/reference-validator/) reports automatic checks. An automatic pass is not a full-profile verdict or a finding about the learner. When coverage is absent or partial, do not display an unqualified full-profile approval. A claim about independent mastery, for example, still needs evidence that fits the claim and any applicable review.
+
 ## Diagnostics
 
 Validators return structured diagnostics rather than only a Boolean result. Canonical diagnostic codes are defined in `standard/diagnostics.yaml` and exchanged using `schemas/diagnostic.schema.json` and `schemas/conformance-result.schema.json`.

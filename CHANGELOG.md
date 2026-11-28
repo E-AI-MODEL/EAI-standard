@@ -4,6 +4,8 @@ All notable changes to the EAI Standard are recorded here.
 
 ## Unreleased
 
+- The candidate reference validator exposes machine-check coverage, provides a plain-language summary and can return a separate exit code when full review is required. The canonical 0.5 result schema and default exit codes are unchanged.
+
 - Add a candidate reference validator under `implementations/reference-validator/` (non-normative). It evaluates the machine-evaluable part of a case, emits results that validate against `schemas/conformance-result.schema.json`, and passes all 17 machine-rule fixtures. CI now executes the fixture suite and the machine-rule release gate on every pull request. Its README lists open questions for the standard, such as how a result should state that hybrid rules were not decided.
 - `docs/validator-core-contract.md` now lists `EAI-R034` in the machine set (five rules, matching `standard/rule-executability.yaml`).
 - CI maintenance: GitHub Actions moved to their Node 24 releases (`checkout@v5`, `setup-python@v6`, `upload-artifact@v6`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`). The portal browser tests use Playwright 1.65.2 on Ubuntu 26.04; Playwright 1.56 did not support that runner, which is why the build had been pinned to Ubuntu 24.04.
