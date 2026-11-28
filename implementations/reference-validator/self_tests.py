@@ -7,6 +7,8 @@ starts from the canonical fixture base artifact.
 from __future__ import annotations
 
 import copy
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -167,6 +169,61 @@ def test_example_cases_do_not_contradict_expectations(canon):
             assert not extra, (path.name, sorted(extra))
             assert out["information_state"] == entry["expected_information_state"], (
                 path.name, out["information_state"])
+
+
+def test_cli_does_not_approve_unreviewed_independent_mastery(canon):
+    case_path = DEFAULT_ROOT / "examples/protection/ai-product-mastery-invalid.yaml"
+    command = [sys.executable, str(Path(__file__).with_name("eai_validator.py")),
+               str(case_path), "--profile", "CP-03"]
+    legacy = subprocess.run(command, capture_output=True, text=True)
+    assert legacy.returncode == 0, legacy.stderr
+    receipt = json.loads(legacy.stdout)
+    assert canon.result_validator.is_valid(receipt)
+    assert receipt["conformance"] == "conformant"
+    coverage = receipt["extensions"][0]["data"]
+    assert coverage["machine_checks_completed"] is True
+    assert coverage["full_profile_evaluated"] is False
+    assert {"EAI-R007", "EAI-R008", "EAI-R010"} <= set(coverage["hybrid_rules_not_decided"])
+    strict = subprocess.run(command + ["--require-full-review"], capture_output=True, text=True)
+    assert strict.returncode == 2 and json.loads(strict.stdout) == receipt, strict.stderr
+    summary = subprocess.run(command + ["--summary", "--require-full-review"],
+                             capture_output=True, text=True)
+    assert summary.returncode == 2, summary.stderr
+    assert "Automatic checks passed." in summary.stdout
+    assert "Full profile conformance not established." in summary.stdout
+    assert "judgements require separate review." in summary.stdout
+
+
+def test_cli_retains_blocking_machine_failures(canon):
+    path = DEFAULT_ROOT / "examples/protection/ai-product-mastery-invalid.yaml"
+    checked = yaml.safe_load(path.read_text(encoding="utf-8"))
+    checked["standard_version"] = "0.4.0-candidate"
+    out = validate_case(checked, "CP-03", canon)
+    coverage = out["extensions"][0]["data"]
+    assert out["conformance"] == "non_conformant"
+    assert coverage["machine_checks_completed"] is False
+    assert coverage["full_profile_evaluated"] is False
+    assert coverage["stopped_at"] == "standard_version"
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as directory:
+        bad = Path(directory) / "case.yaml"
+        bad.write_text(yaml.safe_dump(checked), encoding="utf-8")
+        cli = subprocess.run([sys.executable, str(Path(__file__).with_name("eai_validator.py")),
+                              str(bad), "--profile", "CP-03", "--summary", "--require-full-review"],
+                             capture_output=True, text=True)
+    assert cli.returncode == 1, cli.stderr
+    assert "Automatic checks stopped: unsupported standard version." in cli.stdout
+
+
+def test_supported_rules_are_not_reported_as_reviewed(canon):
+    for doc in (case(), case(claim_type="bogus"), case(standard_version="0.4.0-candidate")):
+        data = validate_case(doc, "CP-03", canon)["extensions"][0]["data"]
+        supported = set(data["machine_rules_supported"])
+        outstanding = set(data["hybrid_rules_not_decided"]) | set(data["human_review_rules_not_decided"])
+        assert supported and outstanding and supported.isdisjoint(outstanding)
+        assert supported | outstanding == canon.rules
+        assert data["full_profile_evaluated"] is False
+        assert data["machine_checks_completed"] == (data["stopped_at"] is None)
 
 
 def main():
