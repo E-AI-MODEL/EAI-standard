@@ -13,7 +13,6 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eai_validator import DEFAULT_ROOT, Canon, validate_case  # noqa: E402
@@ -216,21 +215,16 @@ def test_cli_retains_blocking_machine_failures(canon):
     assert "Automatic checks stopped: unsupported standard version." in cli.stdout
 
 
-def test_draft_coverage_representation_rejects_conflicting_states(canon):
-    path = DEFAULT_ROOT / "proposals/0.6-evaluation-scope/evaluation-scope.schema.json"
-    schema = json.loads(path.read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
-    validate = Draft202012Validator(schema).is_valid
-    assert validate({"coverage": "partial", "rules": {"EAI-R007": "hybrid_judgement_not_supplied"}})
-    assert validate({"coverage": "stopped", "stopped_at": "schema_validation", "rules": {}})
-    assert not validate({"coverage": "stopped", "rules": {}})
-    assert not validate({"coverage": "full", "rules": {"EAI-R007": "hybrid_judgement_not_supplied"}})
-    assert not validate({"coverage": "full", "stopped_at": "schema_validation",
-                         "rules": {"EAI-R020": "decided"}})
-    assert not validate({"coverage": "partial", "rules": {
-        "EAI-R007": ["decided", "hybrid_judgement_not_supplied"]}})
-    assert not validate({"coverage": "stopped", "stopped_at": "schema_validation",
-                         "rules": {"EAI-R020": "decided"}})
+def test_supported_rules_are_not_reported_as_reviewed(canon):
+    for doc in (case(), case(claim_type="bogus"), case(standard_version="0.4.0-candidate")):
+        data = validate_case(doc, "CP-03", canon)["extensions"][0]["data"]
+        supported = set(data["machine_rules_supported"])
+        outstanding = set(data["hybrid_rules_not_decided"]) | set(data["human_review_rules_not_decided"])
+        assert supported and outstanding and supported.isdisjoint(outstanding)
+        assert supported | outstanding == canon.rules
+        assert data["full_profile_evaluated"] is False
+        assert data["machine_checks_completed"] == (data["stopped_at"] is None)
+
 
 def main():
     canon = Canon(DEFAULT_ROOT)
