@@ -1,6 +1,6 @@
 # Proposal: evaluation scope in conformance results
 
-Status: **open proposal; three open points decided on 27 November 2026, one new open point (A) pending; awaiting canonisation in 0.6.** Non-canonical. Nothing in this directory changes the 0.5 candidate public interface. An external review recommended adoption with three conditions; see [review summary](review-2026-11-27.md) and [Decisions](#decisions-27-november-2026).
+Status: **proposal for 0.6; not yet canonical.** Non-canonical. Nothing in this directory changes the 0.5 candidate public interface. An external review recommended adoption with three conditions; see [review summary](review-2026-11-27.md) and the [27 November decisions](#decisions-27-november-2026). The [applicability and profile section](#applicability-and-profile-scope) refines those decisions before canonisation.
 
 Target: 0.6.x (executable conformance and reference implementation).
 
@@ -10,7 +10,7 @@ A conformance result has two dimensions: `conformance` and `information_state` (
 
 The validator core contract requires a validator to evaluate `machine` rules, evaluate only the deterministic part of `hybrid` rules, and leave `human_review` judgements to supplied review input (`docs/validator-core-contract.md`, steps 5 to 7). A validator that follows the contract correctly therefore returns `conformant` for a case whose only problems lie in hybrid or human-review rules.
 
-The candidate reference validator shows this on the canonical example cases. For four of the eleven cases in `tests/conformance/*-cases.yaml`, the expected result is `non_conformant` because of hybrid diagnostics (`EAI-D007`, `EAI-D008`, `EAI-D010`, `EAI-D024`). The validator returns `conformant`, which is correct for its scope, but the result object cannot say so:
+The candidate reference validator shows this on the canonical example cases. For example, the cases below expect `non_conformant` because of hybrid diagnostics. The reference validator reports a pass for its automatic checks; its 0.5 implementation extension explains the limit, but the canonical result has no coverage field:
 
 | Case | Expected | Machine-only result |
 |---|---|---|
@@ -32,7 +32,7 @@ A second, smaller gap: there is no canonical diagnostic for a schema failure tha
 
 ## Proposed change
 
-### 1. Optional `evaluation_scope` on the conformance result
+### 1. Report `evaluation_scope` on the conformance result
 
 Add an optional object to `schemas/conformance-result.schema.json`:
 
@@ -55,7 +55,8 @@ Add an optional object to `schemas/conformance-result.schema.json`:
         "properties": {
           "rule": {"type": "string", "pattern": "^EAI-R[0-9]{3}$"},
           "reason": {"enum": ["hybrid_judgement_not_supplied", "human_review_not_supplied",
-                              "evaluation_stopped", "not_supported", "not_applicable"]}
+                              "evaluation_stopped", "not_supported", "not_applicable",
+                              "not_required_by_profile", "applicability_undetermined"]}
         },
         "additionalProperties": false
       }
@@ -67,10 +68,11 @@ Add an optional object to `schemas/conformance-result.schema.json`:
 
 Proposed normative text for `standard/conformance-profiles.yaml` (`result_model`):
 
-- A result that reports `conformant` while one or more canonical rules were not decided SHOULD include `evaluation_scope`.
+- Every CP-06 result MUST include `evaluation_scope`. A `conformant` result for any other profile MUST include it when a requirement of that profile remains undecided or its applicability cannot be established. If it is not known whether an undecided rule is required, the result MUST include the field. A consumer MUST NOT treat such a pass as full-profile approval.
+- `completed` describes whether the validation run reached the end of its checks without stopping early. It does not mean all rules were decided. A completed run can still leave professional judgements open.
 - When `evaluation_scope` is present, `rules_decided` and the rules in `rules_not_decided` MUST together list every rule in `standard/rule-executability.yaml` for the declared standard version, each exactly once.
 - A validator MUST NOT list a rule under `rules_decided` when it evaluated only the deterministic part of a hybrid rule.
-- A rule that does not apply to the evaluated artifact (for example a case rule such as `EAI-R027` when an adapter is validated under CP-04) is listed under `rules_not_decided` with reason `not_applicable`, not under `rules_decided`. See open point A for how applicability is determined.
+- Classify each rule using the [scope rules below](#applicability-and-profile-scope). A rule, or a separately scoped requirement within it, cannot be called decided simply because the validator supports it or performed a structural check.
 - `evaluation_scope` does not change `conformance` or `information_state`. It states their coverage.
 
 Proposed addition to CP-06 (`full_interoperability`) in `standard/conformance-profiles.yaml`:
@@ -80,7 +82,7 @@ requires:
   - evaluation_scope_reported
 ```
 
-A CP-06 result therefore MUST include `evaluation_scope`. For every other profile it remains SHOULD.
+The schema can enforce presence for CP-06. For other positive results, coverage also needs a conformance check against the versioned rule and profile definitions; an absent field alone cannot show whether a requirement was left open.
 
 ### 2. Canonical diagnostic for a generic schema failure
 
@@ -131,13 +133,13 @@ After:
 }
 ```
 
-`rules_not_decided` is shortened here: a complete result lists all 33 rules that were not decided (31 hybrid, 2 human-review), so that the two lists together cover all 38 rules. The reader now sees that source-authority overstatement (`EAI-R030`, diagnostic `EAI-D024`) was not decided, which is exactly the problem in this case.
+This example shows only part of the list. A complete report accounts for every rule of the declared version exactly once. The reader now sees that source-authority overstatement (`EAI-R030`, diagnostic `EAI-D024`) was not decided, which is exactly the problem in this case.
 
 ## Compatibility
 
-- **Producers:** the field is optional. Existing 0.5 results stay valid in shape; only `standard_version` changes with the release.
+- **Producers:** the field is conditionally required in 0.6. The published 0.5 contract stays unchanged.
 - **Consumers:** a consumer that validates results against the 0.5 schema rejects a result containing `evaluation_scope`, because the result schema sets `additionalProperties: false`. This is a minor-version addition in the sense of `GOVERNANCE.md` (optional field), but consumers must update their schema copy. The 0.5 result schema also fixes `standard_version` to `0.5.0-candidate`, so a strict consumer must update for any 0.6 result, with or without this field. Version-pinned schema publication already supports this.
-- **CP-06 claims:** an implementation that claims CP-06 must start reporting `evaluation_scope`.
+- **Coverage:** producers must report scope for CP-06 and for positive results that leave a relevant requirement open, including unresolved applicability.
 - **Validators:** the candidate reference validator already reports the same information in an extension (`implementations/reference-validator/`). It would move from the extension to the canonical field.
 - **Adapters, registries, case schema:** unaffected.
 
@@ -147,7 +149,7 @@ On canonisation, the 0.6 release should:
 
 1. State in the CHANGELOG entry and the GitHub release notes that consumers validating results against the 0.5 result schema must switch to the 0.6 schema (published under `releases/0.6.0-candidate/`).
 2. Add `docs/migration-0.5-to-0.6.md` with the field, the coverage rule, the CP-06 requirement, `EAI-D034`, and a before-and-after result.
-3. Add non-normative implementer guidance to `docs/conformance.md`: when the field is expected (any `conformant` result with undecided rules, and every CP-06 result), how to fill `reason`, and that the field reports coverage, not quality.
+3. Add non-normative implementer guidance to `docs/conformance.md`: when the field is required (every CP-06 result and any positive result with applicable or potentially applicable requirements left open), how to fill `reason`, and that the field reports coverage, not quality.
 4. Move the candidate reference validator from its extension to the canonical field, and use `EAI-D034` instead of its local `refval:schema_invalid`.
 
 ## Alternatives considered
@@ -159,7 +161,7 @@ On canonisation, the 0.6 release should:
 
 ## Decisions (27 November 2026)
 
-The maintainer decided the three open points after the external review (condition 1 of the [review](review-2026-11-27.md)):
+The table records the original decisions after external review. The proposed refinement below retains the exhaustive rule list and extends when reporting is required.
 
 | Open point | Decision | Reason |
 |---|---|---|
@@ -167,19 +169,32 @@ The maintainer decided the three open points after the external review (conditio
 | May a profile require `evaluation_scope`? | Yes, **CP-06 only**. SHOULD for all other profiles. | An implementation that claims full interoperability must report its coverage; an optional field nobody fills would not solve the problem. |
 | Code for a generic schema failure? | **`EAI-D034`** (`schema_invalid`), `related_rule` omitted. | Results stay comparable; implementations no longer need local codes. |
 
-## Open points after the decisions
+## Applicability and profile scope
 
-**A. Which rules apply, and does the selected profile limit what is decided?** Two automated reviews on E-AI-MODEL/EAI-standard#15 showed that covering all rules raises two related questions:
+An implementation should first determine whether a rule applies to the artifact, then whether the selected profile requires it, then report what was actually checked. Do not let each validator invent its own mapping.
 
-- *Artifact type.* Some rules do not apply to the evaluated artifact, such as case rules when an adapter is validated under CP-04. `not_applicable` above gives them a place, but the standard does not yet state which rules apply to which artifact type, so two validators can classify the same rule differently.
-- *Profile.* A rule can apply to the artifact while the selected profile does not require it, for example a profile-specific requirement such as CP-07's rationale-or-basis requirement for a delegable protection status when a case is validated under CP-01. None of the current reasons describes that accurately.
+| Situation | Report | Example |
+|---|---|---|
+| The rule is outside the artifact type. | `not_applicable` | `EAI-R027` concerns the anchors of a case, not a standalone CP-04 adapter. |
+| The rule or a separately scoped part applies to the artifact but the chosen profile does not require that check, and the check was not done. | `not_required_by_profile` | Under CP-01 the validator does not have to decide CP-07's rationale-or-basis condition for a delegable protection dimension. This does not imply that every part of `EAI-R029` was skipped. |
+| The selected profile requires a judgement, but review input is missing. | `hybrid_judgement_not_supplied` or `human_review_not_supplied` | Under CP-03 a structural pass does not decide whether the evidence shows independent mastery. |
+| Available information is insufficient to determine applicability. | `applicability_undetermined` | Do not call a rule irrelevant simply because the facts needed to decide applicability are missing. |
 
-Options:
+For a rule with several checks, `rules_decided` means all checks required for that rule by the selected profile have been decided. A check outside the selected profile does not prevent that. If an in-profile check remains open, report the rule under `rules_not_decided`; a structural check alone cannot close a hybrid rule. Use `not_required_by_profile` for the whole-rule entry only if no check of that rule is required by the selected profile and the rule was not decided. A rule blocked by early termination or missing implementation support is not thereby irrelevant.
 
-1. Add an `applies_to` list per rule (artifact types) in `standard/rule-executability.yaml` or `standard/rules.yaml`, and require validators to decide every applicable rule regardless of the selected profile. The profile then only determines which requirements count towards the profile's verdict. One canonical source, consistent with the decision not to create a separate rule-to-profile mapping.
-2. Add the reason `not_required_by_profile` and leave applicability to validators. Simpler, but `not_applicable` and `not_required_by_profile` are then not comparable across implementations until a later release.
+**Before canonisation:** the versioned rule and profile definitions must establish artifact applicability and any profile-specific checks. Prefer annotating the authoritative definitions over maintaining a separate, manually synchronised matrix. The 0.6 result contract must test exact-once rule coverage and reject mutually inconsistent status combinations. The present document does not supply or freeze a complete applicability mapping.
 
-This needs a maintainer decision before canonisation.
+## Independent exchange trial
+
+Use the same pinned candidate and exchange the original input plus the result between the reference implementation and a separately built tool. No real student work, account or personal data is needed.
+
+1. **Artifact boundary:** use the repository's EDI 2.0 adapter under CP-04. Record why structural and schema validation of the adapter cannot count as a decision under the case-only anchor rule `EAI-R027`.
+2. **Profile boundary:** use a synthetic case with a delegable protection dimension, once in CP-01 and once in CP-07. With the rationale and basis omitted, the CP-07-specific check must block where it applies. CP-01 must not claim to have performed it. Compare that specific check, not a blanket classification of `EAI-R029`.
+3. **Review boundary:** run `examples/protection/ai-product-mastery-invalid.yaml` under CP-03. Record the automated pass and leave independent mastery and handback open. Transfer the result to the second tool and confirm it does not display full-profile approval.
+
+For the third case, the two tools must preserve the goal, actor, process position, core action, AI contribution, evidence type and any required re-demonstration. Compare meaning after import and export, not byte order. Record the tool/version, input hash, profile, decision coverage and each difference. Successful internal tests are not evidence of an independent trial.
+
+For a Dutch sector-intake example, [ROSA's Uitvoering domain](https://rosa.wikixl.nl/index.php/Id-21a8d2bcf7c846b88c4144babcaf87d7) gives two possible placements: **Gebruiken leermiddel** for the supported task and **Monitoren voortgang leerproces** when a teacher interprets the resulting evidence. These are working positions, not a ROSA review.
 
 ## Related findings from the reference validator
 
