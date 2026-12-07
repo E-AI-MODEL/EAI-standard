@@ -3,7 +3,7 @@
 **Version:** `0.5.0-candidate` (pre-1.0 candidate)  
 **Licence:** [Apache-2.0](LICENSE) for original EAI material ([scope](LICENSE-SCOPE.md))  
 **Scope:** Model-independent description of human action when AI participates in educational processes.  
-**Status:** Specification and exchange schemas available; reference validator, independent implementation comparison and sector registration are not yet established.
+**Status:** Specification, exchange schemas and a [candidate reference validator](implementations/reference-validator/) are available. The validator only runs automatic checks. Independent implementation comparison and sector registration are not yet established.
 
 The EAI Standard does not prescribe a didactic or pedagogical model. It makes visible which human actions are intended in a concrete educational or learning situation, what role AI takes, what human evidence still matters, which human dimensions should remain protected, and what happens when AI performs an intended human action.
 
