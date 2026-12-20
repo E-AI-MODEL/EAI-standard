@@ -124,7 +124,7 @@ def test_protection_conclusion_without_basis(canon):
     bare = case()
     bare["actors"][0]["core_actions"][0]["protection"] = {"dimensions": [{
         "requirement_id": "PRT-03", "status": "delegable", "bases": [], "rationale": None}]}
-    assert codes(validate_case(bare, "CP-06", canon)) == ["EAI-D023"]  # CP-06 includes CP-07
+    assert codes(validate_case(bare, "CP-06", canon)) == ["refval:artifact_type"]
     for other in ("CP-01", "CP-02", "CP-08"):
         assert codes(validate_case(bare, other, canon)) == [], other  # delegable rule is CP-07 only
     doc = case()
@@ -164,7 +164,10 @@ def test_example_cases_do_not_contradict_expectations(canon):
     for listing in sorted((DEFAULT_ROOT / "tests/conformance").glob("*-cases.yaml")):
         for entry in yaml.safe_load(listing.read_text(encoding="utf-8"))["cases"]:
             path = (listing.parent / entry["case"]).resolve()
-            out = validate_case(yaml.safe_load(path.read_text(encoding="utf-8")), "CP-07", canon)
+            artifact = yaml.safe_load(path.read_text(encoding="utf-8"))
+            profile = "CP-07" if any((a.get("protection") or {}).get("dimensions")
+                                      for actor in artifact["actors"] for a in actor["core_actions"]) else "CP-03"
+            out = validate_case(artifact, profile, canon)
             extra = set(codes(out)) - set(entry["expected_diagnostics"]) - {"EAI-D020"}
             assert not extra, (path.name, sorted(extra))
             assert out["information_state"] == entry["expected_information_state"], (
@@ -224,6 +227,75 @@ def test_supported_rules_are_not_reported_as_reviewed(canon):
         assert supported | outstanding == canon.rules
         assert data["full_profile_evaluated"] is False
         assert data["machine_checks_completed"] == (data["stopped_at"] is None)
+
+
+def test_profile_dispatch(canon):
+    for profile in ("CP-04", "CP-05", "CP-06", "CP-07"):
+        assert validate_case(case(), profile, canon)["conformance"] == "non_conformant"
+    declaration = {"artifact_type": "implementation_declaration", "implementation_id": "unverified-claim",
+                   "standard_version": canon.version, "supported_profiles": ["CP-01","CP-02","CP-03","CP-04","CP-05","CP-07","CP-08"],
+                   "structured_diagnostics": True, "unsupported_optional_semantics": [],
+                   "protection_assessment_schema_support": True}
+    out = validate_case(declaration, "CP-06", canon)
+    assert out["information_state"] == "contains_unknowns"
+    assert out["extensions"][0]["data"]["full_profile_evaluated"] is False
+    declaration["supported_profiles"].pop()
+    assert validate_case(declaration, "CP-06", canon)["conformance"] == "non_conformant"
+    doc = yaml.safe_load((DEFAULT_ROOT / "adapters/edi-2.0/adapter.yaml").read_text())
+    out = validate_case(doc, "CP-04", canon)
+    assert out["conformance"] == "conformant" and out["information_state"] == "contains_unknowns"
+    doc["source_elements"].append(doc["source_elements"][0])
+    assert "refval:source_partition_invalid" in codes(validate_case(doc, "CP-04", canon))
+    skill = yaml.safe_load((DEFAULT_ROOT / "registries/skills/ai-interaction.yaml").read_text())["skills"][0]
+    assert validate_case(skill, "CP-05", canon)["conformance"] == "conformant"
+    del skill["family"]
+    assert validate_case(skill, "CP-05", canon)["conformance"] == "non_conformant"
+
+
+def test_references_and_contradictions(canon):
+    doc = case()
+    doc["primary_process_position"] = "missing"
+    action = doc["actors"][0]["core_actions"][0]
+    action["skill_refs"] = ["LSK-999"]
+    action["microstructures"][0]["evidence_refs"] = ["E-absent"]
+    action["microstructures"][0]["ai_actions"] = ["AIA-00", "AIA-03"]
+    out = validate_case(doc, "CP-02", canon)
+    assert {"EAI-D021", "EAI-D026", "refval:reference_unresolved", "refval:ambiguous_allocation"} <= set(codes(out))
+    assert out["conformance"] == "non_conformant"
+    doc = case()
+    doc["process_positions"].append(doc["process_positions"][0])
+    assert "refval:duplicate_id" in codes(validate_case(doc, "CP-01", canon))
+
+
+def test_receipt_binds_artifact_and_actual_checks(canon):
+    good = validate_case(case(), "CP-01", canon)["extensions"][0]["data"]
+    bad = validate_case(case(goal=None), "CP-01", canon)["extensions"][0]["data"]
+    assert good["artifact_sha256"] != bad["artifact_sha256"]
+    assert good["checks_executed"] and good["machine_rules_evaluated"]
+    assert bad["checks_executed"] == [] and bad["machine_rules_evaluated"] == []
+    assert good["full_profile_evaluated"] is False
+
+
+def test_candidate_receipt_rejects_contradictory_results(canon):
+    sys.path.insert(0, str(DEFAULT_ROOT / "proposals/intent-exchange"))
+    from receipt import validate_receipt
+    out = validate_case(case(goal=None), "CP-01", canon)
+    assert validate_receipt(out, canon)
+    for mutate in ("conformance", "code", "severity", "coverage"):
+        bad = copy.deepcopy(out)
+        if mutate == "conformance":
+            bad["conformance"] = "conformant"
+        elif mutate == "code":
+            bad["diagnostics"][0]["code"] = "EAI-D999"
+        elif mutate == "severity":
+            bad["diagnostics"][0]["severity"] = "info"
+        else:
+            bad["extensions"][0]["data"]["machine_rules_evaluated"] = ["EAI-R020"]
+        try:
+            validate_receipt(bad, canon)
+        except ValueError:
+            continue
+        raise AssertionError(f"contradictory candidate receipt accepted: {mutate}")
 
 
 def main():

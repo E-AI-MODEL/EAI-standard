@@ -15,12 +15,14 @@ The validator follows the processing contract in docs/validator-core-contract.md
 8. determine conformance and information_state separately;
 9. emit a result that validates against conformance-result.schema.json.
 
-It reads only artifacts listed in standard/public-interface.yaml. It contains no
+Canonical artifacts come from standard/public-interface.yaml. Supporting registry and adapter contracts are loaded separately. It contains no
 framework, jurisdiction, model-provider or LLM judgement.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+from collections import Counter
 import copy
 import json
 import re
@@ -28,7 +30,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 VALIDATOR_VERSION = "0.1.0-candidate"
@@ -86,8 +88,18 @@ class Canon:
             schemas[schema["$id"]] = schema
         self.registry = Registry().with_resources(
             (sid, Resource.from_contents(s)) for sid, s in schemas.items())
+        self.supporting_validators = {}
+        for kind in ("adapter", "skill", "microstructure", "remediation"):
+            schema = json.loads((self.root / "schemas" / f"{kind}.schema.json").read_text())
+            self.supporting_validators[kind] = Draft202012Validator(
+                schema, registry=self.registry, format_checker=FormatChecker())
+        for directory, key, kind in (("skills", "skills", "skill"),
+                                     ("microstructures", "microstructures", "microstructure"),
+                                     ("remediation", "interventions", "remediation")):
+            self.ids[kind] = {item["id"] for path in (self.root / "registries" / directory).glob("*.yaml")
+                              for item in self._yaml(path)[key]}
         base = self.manifest_schema_id("case.schema.json")
-        self.case_validator = Draft202012Validator(schemas[base], registry=self.registry)
+        self.case_validator = Draft202012Validator(schemas[base], registry=self.registry, format_checker=FormatChecker())
         self.result_validator = Draft202012Validator(
             schemas[self.manifest_schema_id("conformance-result.schema.json")], registry=self.registry)
 
@@ -209,14 +221,14 @@ class Result:
         self.canon = canon
         self.diagnostics = []
 
-    def add(self, code, path, details=None, message=None):
+    def add(self, code, path, details=None, message=None, *, uncertainty=False):
         canonical = self.canon.diagnostics.get(code)
         if canonical:
             entry = {"code": code, "severity": canonical["severity"], "effect": canonical["effect"],
                      "message": " ".join(canonical["message"].split()),
                      "related_rule": canonical.get("related_rule")}
         else:
-            entry = {"code": code, "severity": "error", "effect": "non_conformance",
+            entry = {"code": code, "severity": "warning" if uncertainty else "error", "effect": "uncertainty" if uncertainty else "non_conformance",
                      "message": message or "Local validator diagnostic.", "related_rule": None}
         entry["path"] = path
         entry["details"] = details
@@ -247,8 +259,19 @@ def check_identifiers(case, canon, result):
         if value is not None and value not in canon.ids[cls]:
             result.add("EAI-D026", json_path(path), {"identifier": value, "identifier_class": cls})
 
+    legacy_local = {
+        ("CASE-PROTECTION-INVALID-001", "MS-EXAMPLE-REASON"),
+        ("CASE-MASTERY-INVALID-001", "MS-EXAMPLE-REASON"),
+        ("CASE-ARG-EI-001", "MS-EXAMPLE-ADJUST-SUPPORT"),
+    }
     for path, _, action in iter_core_actions(case):
+        for i, skill in enumerate(action.get("skill_refs") or []):
+            resolve(skill, "skill", path + ["skill_refs", i])
         for m, micro in enumerate(action.get("microstructures") or []):
+            mpath = path + ["microstructures", m]
+            if (case["id"], micro["id"]) not in legacy_local:
+                resolve(micro["id"], "microstructure", mpath + ["id"])
+            resolve(micro.get("remediation_ref"), "remediation", mpath + ["remediation_ref"])
             for i, aia in enumerate(micro.get("ai_actions") or []):
                 resolve(aia, "ai_action", path + ["microstructures", m, "ai_actions", i])
         for d, dim in enumerate((action.get("protection") or {}).get("dimensions") or []):
@@ -265,13 +288,16 @@ def check_identifiers(case, canon, result):
 
 def check_anchors(case, result):
     """EAI-R027: context, goal, actor and a resolving process position."""
-    if not case.get("goal"):
+    if not (case.get("goal") or "").strip():
         result.add("EAI-D001", "$.goal")
     if not case.get("process_positions"):
         result.add("EAI-D002", "$.process_positions")
-    if not case.get("context"):
+    if not (case.get("context") or "").strip():
         result.add("EAI-D021", "$.context", {"missing_anchor": "context"})
     positions = {p.get("id") for p in case.get("process_positions") or []}
+    primary = case.get("primary_process_position")
+    if primary is not None and primary not in positions:
+        result.add("EAI-D021", "$.primary_process_position", {"unresolved_ref": primary})
     for path, actor, action in iter_core_actions(case):
         if not actor.get("actor"):
             result.add("EAI-D021", json_path(path[:2] + ["actor"]), {"missing_anchor": "actor"})
@@ -280,6 +306,46 @@ def check_anchors(case, result):
         if not refs or unresolved:
             result.add("EAI-D021", json_path(path + ["process_position_refs"]),
                        {"missing_anchor": "process_position", "unresolved_refs": unresolved})
+
+
+def check_local_consistency(case, result):
+    def unique(items, key, path):
+        seen = set()
+        for i, item in enumerate(items):
+            value = item[key]
+            if value in seen:
+                result.add("refval:duplicate_id", json_path(path + [i, key]), {"id": value})
+            seen.add(value)
+    unique(case["process_positions"], "id", ["process_positions"])
+    unique(case.get("evidence_items", []), "id", ["evidence_items"])
+    unique(case.get("concept_meanings", []), "id", ["concept_meanings"])
+    evidence = {e["id"] for e in case.get("evidence_items", [])}
+    def evidence_refs(refs, path):
+        for i, ref in enumerate(refs):
+            if ref not in evidence:
+                result.add("refval:reference_unresolved", json_path(path + [i]), {"id": ref})
+    for i, actor in enumerate(case["actors"]):
+        unique(actor["core_actions"], "id", ["actors", i, "core_actions"])
+    for path, _, action in iter_core_actions(case):
+        unique(action.get("microstructures", []), "id", path + ["microstructures"])
+        unique((action.get("protection") or {}).get("dimensions", []),
+               "requirement_id", path + ["protection", "dimensions"])
+        for i, micro in enumerate(action.get("microstructures", [])):
+            evidence_refs(micro["evidence_refs"], path + ["microstructures", i, "evidence_refs"])
+            if "AIA-00" in micro["ai_actions"] and len(micro["ai_actions"]) > 1:
+                result.add("refval:ambiguous_allocation", json_path(path + ["microstructures", i, "ai_actions"]),
+                           message="Absence and AI participation need separate scoped observations.")
+    control = case.get("human_control")
+    if control is not None:
+        evidence_refs(control.get("evidence_refs", []), ["human_control", "evidence_refs"])
+        if not control:
+            result.add("refval:empty_control", "$.human_control", uncertainty=True,
+                       message="Empty control object establishes no control information.")
+        if control.get("effectiveness") == "demonstrated" and (
+                control.get("decision_authority") == "none" and
+                not any(control.get(k) is True for k in ("can_modify", "can_reject", "can_override", "can_stop", "can_rollback"))):
+            result.add("refval:contradictory_control", "$.human_control",
+                       message="Demonstrated control conflicts with absence of authority and intervention powers.")
 
 
 PROTECTING_STATUSES = {"required", "strongly_recommended", "recommended", "conditional"}
@@ -309,7 +375,21 @@ def check_protection_bases(case, result, cp07_applies):
                 result.add("EAI-D023", json_path(dpath + ["bases"]),
                            {"requirement_id": dim.get("requirement_id"), "status": status,
                             "missing": "typed basis"})
-            elif (cp07_applies and status == "delegable" and not bases
+            elif status == "conditional" and not (dim.get("condition") or "").strip():
+                result.add("EAI-D023", json_path(dpath + ["condition"]), {"missing": "condition"})
+            for b, basis in enumerate(bases or []):
+                if basis["type"] == "scientific_evidence" and basis["bindingness"] in {
+                        "eai_normative", "legally_binding", "locally_binding"}:
+                    result.add("EAI-D024", json_path(dpath + ["bases", b, "bindingness"]))
+            if cp07_applies and status == "required" and bases and not any(
+                    b["applicability"] == "applicable" and
+                    (b["type"], b["bindingness"]) in {("law_or_regulation", "legally_binding"),
+                     ("eai_normative_rule", "eai_normative"), ("institutional_rule", "locally_binding"),
+                     ("professional_standard", "locally_binding")} for b in bases):
+                if not any(d["code"] == "EAI-D024" and d["path"].startswith(json_path(dpath)) for d in result.diagnostics):
+                    result.add("EAI-D024", json_path(dpath + ["bases"]),
+                               {"missing": "applicable binding or EAI normative basis"})
+            if (cp07_applies and status == "delegable" and not bases
                   and not (dim.get("rationale") or "").strip()):
                 result.add("EAI-D023", json_path(dpath),
                            {"requirement_id": dim.get("requirement_id"), "status": status,
@@ -372,6 +452,51 @@ def explicit_unknowns(case):
     return found
 
 
+def check_noncase(artifact, profile, canon, result):
+    if not isinstance(artifact, dict):
+        result.add("refval:artifact_type", "$", message="Expected an object for selected profile.")
+        return "artifact_type"
+    if profile == "CP-04":
+        kind = "adapter"
+    elif profile == "CP-05":
+        key = str(artifact.get("id", ""))
+        kind = next((kind for prefix, kind in (("TSK-", "skill"), ("LSK-", "skill"),
+                    ("AIS-", "skill"), ("MS-", "microstructure"), ("REM-", "remediation"))
+                    if key.startswith(prefix)), None)
+    else:
+        if artifact.get("artifact_type") != "implementation_declaration":
+            result.add("refval:artifact_type", "$",
+                       message="CP-06 requires an implementation declaration, not a case.")
+            return "artifact_type"
+        schema = json.loads((canon.root / "proposals/intent-exchange/implementation-declaration.schema.json").read_text())
+        for error in Draft202012Validator(schema).iter_errors(artifact):
+            result.add(LOCAL_SCHEMA_INVALID, json_path(error.absolute_path), {"schema_message": error.message})
+        if result.diagnostics:
+            return "schema_validation"
+        result.add("refval:declaration_unverified", "$", uncertainty=True,
+                   message="Proposed declaration contract checked; declared capabilities have not been independently demonstrated.")
+        return None
+    if not kind or (profile == "CP-04" and "source_elements" not in artifact):
+        result.add("refval:artifact_type", "$", message="Artifact does not match the selected profile.")
+        return "artifact_type"
+    errors = list(canon.supporting_validators[kind].iter_errors(artifact))
+    if errors:
+        for error in errors:
+            result.add(LOCAL_SCHEMA_INVALID, json_path(error.absolute_path), {"schema_message": error.message})
+        return "schema_validation"
+    if kind == "adapter":
+        source = Counter(x["id"] for x in artifact["source_elements"])
+        partition = Counter(x["source_element_id"] for x in artifact.get("mappings", []))
+        partition.update(artifact.get("unmapped_source_elements", []))
+        if source != partition or any(v != 1 for v in source.values()):
+            result.add("refval:source_partition_invalid", "$.source_elements",
+                       message="Every unique source element must be mapped or retained exactly once.")
+        if artifact.get("standard_version") != canon.version:
+            result.add("refval:artifact_version_unreviewed", "$.standard_version", uncertainty=True,
+                       message="Supporting schema checked; cross-version semantic compatibility not established.")
+    return None
+
+
 def validate_case(case, profile, canon: Canon):
     if profile not in canon.profiles:
         raise ValueError(f"Unknown conformance profile: {profile}")
@@ -381,7 +506,13 @@ def validate_case(case, profile, canon: Canon):
     unknowns = []
     stopped_at = None
     declared = case.get("standard_version") if isinstance(case, dict) else None
-    if declared != canon.version:
+    is_case = profile not in {"CP-04", "CP-05", "CP-06"}
+    evaluated = []
+    if not is_case:
+        stopped_at = check_noncase(case, profile, canon, result)
+        if stopped_at is None:
+            evaluated = ["supporting_schema"] + (["source_partition"] if profile == "CP-04" else [])
+    elif declared != canon.version:
         result.add(LOCAL_UNSUPPORTED_VERSION, "$.standard_version",
                    {"declared": declared, "supported": canon.version},
                    message="The declared standard_version is not supported by this validator.")
@@ -395,6 +526,13 @@ def validate_case(case, profile, canon: Canon):
         check_identifiers(case, canon, result)
         check_anchors(case, result)
         check_learning_action(case, result)
+        check_local_consistency(case, result)
+        if profile == "CP-07" and not any((a.get("protection") or {}).get("dimensions")
+                                           for _, _, a in iter_core_actions(case)):
+            result.add("refval:profile_requirement_missing", "$.actors",
+                       message="CP-07 requires an explicit protection assessment.")
+        evaluated = ["case_schema", "identifier_resolution", "anchors", "local_consistency",
+                     "learner_action_kind", "protection_basis_representation", "explicit_unknowns"]
         check_protection_bases(case, result, profile_includes(canon, profile, "CP-07"))
         unknowns = explicit_unknowns(case)
         if unknowns:
@@ -403,7 +541,7 @@ def validate_case(case, profile, canon: Canon):
     codes = {d["code"] for d in result.diagnostics}
     conformance = "non_conformant" if any(d["effect"] == "non_conformance" for d in result.diagnostics) \
         else "conformant"
-    if codes & ANCHOR_DIAGNOSTICS:
+    if codes & (ANCHOR_DIAGNOSTICS | {"refval:profile_requirement_missing", "refval:artifact_type", "refval:unsupported_artifact_contract"}):
         information_state = "incomplete"
     elif any(d["effect"] == "uncertainty" for d in result.diagnostics):
         information_state = "contains_unknowns"
@@ -425,6 +563,10 @@ def validate_case(case, profile, canon: Canon):
             "data": {
                 "status": "candidate_not_authoritative",
                 "machine_rules_supported": machine,
+                "artifact_type": "case" if is_case else {"CP-04": "adapter", "CP-05": "registry_item", "CP-06": "implementation_declaration"}[profile],
+                "artifact_sha256": hashlib.sha256(json.dumps(case, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(),
+                "checks_executed": evaluated,
+                "machine_rules_evaluated": machine if is_case and stopped_at is None else [],
                 # Kept for existing extension readers. It is not a profile verdict.
                 "evaluation_completed": stopped_at is None,
                 "machine_checks_completed": stopped_at is None,
@@ -449,7 +591,9 @@ def summarize_result(output):
     coverage = output["extensions"][0]["data"]
     if not coverage["machine_checks_completed"]:
         stage = {"standard_version": "unsupported standard version",
-                 "schema_validation": "case schema did not pass"}[coverage["stopped_at"]]
+                 "schema_validation": "artifact schema did not pass",
+                 "artifact_type": "artifact does not match the selected profile",
+                 "unsupported_artifact_contract": "artifact contract not implemented"}[coverage["stopped_at"]]
         result = f"Automatic checks stopped: {stage}."
     elif output["conformance"] == "non_conformant":
         result = "Automatic checks found a blocking issue."
@@ -469,7 +613,7 @@ def summarize_result(output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("case", help="case file (YAML or JSON)")
+    parser.add_argument("case", help="artifact file (YAML or JSON)")
     parser.add_argument("--profile", required=True, help="conformance profile, e.g. CP-01")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="EAI Standard repository root")
     parser.add_argument("--summary", action="store_true",

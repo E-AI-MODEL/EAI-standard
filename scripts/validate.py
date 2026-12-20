@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from referencing import Registry, Resource
 from referencing.exceptions import Unresolvable
@@ -44,6 +44,7 @@ PENDING_FILE = ROOT / "tests" / "schema-migration-pending.txt"
 CASE_SCHEMA = "schemas/case.schema.json"
 DOCUMENT_TARGETS = [
     ("examples/**/*.yaml", CASE_SCHEMA),
+    ("adapters/*/adapter.yaml", "schemas/adapter.schema.json"),
     ("system-profiles/examples/eai-extension-example.yaml", CASE_SCHEMA),
     ("system-profiles/examples/generic-agentic-llm.yaml", "system-profiles/system-profile.schema.json"),
     ("tests/conformance/*-result.json", "schemas/conformance-result.schema.json"),
@@ -132,7 +133,7 @@ def check_refs(registry: Registry, schemas: dict[str, dict]) -> None:
 
 
 def validator_for(schema_file: str, registry: Registry, schemas: dict[str, dict]) -> Draft202012Validator:
-    return Draft202012Validator(schemas[schema_file], registry=registry)
+    return Draft202012Validator(schemas[schema_file], registry=registry, format_checker=FormatChecker())
 
 
 def first_error(validator: Draft202012Validator, instance) -> str | None:
@@ -184,6 +185,39 @@ def check_documents(docs, registry, schemas) -> None:
     for name in sorted(pending - seen_pending):
         errors.append(f"documents: {rel(PENDING_FILE)} lists {name}, which is not a checked document")
     print(f"[documents] {valid} valid, {invalid_pending} known invalid pending migration")
+
+
+def check_supporting_artifacts(docs, registry, schemas):
+    """Check non-normative registries and source-mapping integrity."""
+    groups = [
+        ("registries/skills/*.yaml", "skills", "skill"),
+        ("registries/microstructures/*.yaml", "microstructures", "microstructure"),
+        ("registries/remediation/*.yaml", "interventions", "remediation"),
+    ]
+    seen = set()
+    for pattern, key, schema in groups:
+        validator = validator_for(f"schemas/{schema}.schema.json", registry, schemas)
+        for path in sorted(ROOT.glob(pattern)):
+            doc = docs[path]
+            families = {f["id"] for f in doc.get("families", [])}
+            for item in doc[key]:
+                gap = first_error(validator, item)
+                if gap:
+                    errors.append(f"{rel(path)}: {item.get('id')}: {gap}")
+                if item["id"] in seen:
+                    errors.append(f"duplicate registry identifier: {item['id']}")
+                seen.add(item["id"])
+                if key == "skills" and item.get("family") not in families:
+                    errors.append(f"{rel(path)}: unresolved family for {item['id']}")
+    from collections import Counter
+    for path in sorted(ROOT.glob("adapters/*/adapter.yaml")):
+        doc = docs[path]
+        source = Counter(x["id"] for x in doc["source_elements"])
+        partition = Counter(x["source_element_id"] for x in doc.get("mappings", []))
+        partition.update(doc.get("unmapped_source_elements", []))
+        if source != partition or any(v != 1 for v in source.values()):
+            errors.append(f"{rel(path)}: source elements must be unique and mapped or retained exactly once")
+    print(f"[supporting artifacts] {len(seen)} registry entries and adapter source partitions checked")
 
 
 # ---------------------------------------------------------------- 4. fixtures
@@ -440,6 +474,7 @@ def main() -> int:
     registry, schemas = build_registry(docs)
     check_refs(registry, schemas)
     check_documents(docs, registry, schemas)
+    check_supporting_artifacts(docs, registry, schemas)
     check_fixtures(docs, registry, schemas)
     check_dictionary(docs)
     check_semantic_contract(docs, schemas)

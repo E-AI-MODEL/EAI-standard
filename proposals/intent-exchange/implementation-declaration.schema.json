@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/proposals/intent-exchange/implementation-declaration.schema.json",
+  "title": "Proposed CP-06 implementation declaration",
+  "type": "object",
+  "required": ["artifact_type", "implementation_id", "standard_version", "supported_profiles", "structured_diagnostics", "unsupported_optional_semantics", "protection_assessment_schema_support"],
+  "properties": {
+    "artifact_type": {"const": "implementation_declaration"},
+    "implementation_id": {"type": "string", "minLength": 1},
+    "standard_version": {"const": "0.5.0-candidate"},
+    "supported_profiles": {"type": "array", "uniqueItems": true, "minItems": 7, "items": {"enum": ["CP-01", "CP-02", "CP-03", "CP-04", "CP-05", "CP-07", "CP-08"]}},
+    "structured_diagnostics": {"const": true},
+    "unsupported_optional_semantics": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "protection_assessment_schema_support": {"const": true}
+  },
+  "additionalProperties": false
+}
