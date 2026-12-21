@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/proposals/intent-exchange/intent.schema.json",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0-proposal"
+    },
+    "standard_version": {
+      "const": "0.5.0-candidate"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "learner",
+              "teacher_professional",
+              "multiple_humans"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "source_model",
+          "source_label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_kind": {
+            "enum": [
+              "core_human_action",
+              "core_learning_action",
+              null
+            ]
+          },
+          "microstructure_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "actor_ref",
+          "goal_ref",
+          "position_refs",
+          "description",
+          "action_kind",
+          "microstructure_refs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ai_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "permitted",
+              "prohibited"
+            ]
+          },
+          "condition": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "equals": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fact",
+                  "equals"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "action_ref",
+          "ai_action",
+          "decision",
+          "condition",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "contract_version",
+    "standard_version",
+    "id",
+    "revision",
+    "context",
+    "actors",
+    "goals",
+    "positions",
+    "actions",
+    "rules"
+  ],
+  "additionalProperties": false
+}

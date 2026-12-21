@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/proposals/intent-exchange/return.schema.json",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0-proposal"
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "intent_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "consumer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_origin": {
+      "const": "synthetic"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ai_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "facts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "status": {
+            "enum": [
+              "executed",
+              "blocked",
+              "unsupported",
+              "unresolved"
+            ]
+          },
+          "local_output": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "action_ref",
+          "ai_action",
+          "facts",
+          "status",
+          "local_output"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "event_ref",
+          "evidence_type",
+          "observation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_type": {
+            "enum": [
+              "current_performance",
+              "professional_judgement",
+              "independent_mastery",
+              "retention",
+              "transfer"
+            ]
+          },
+          "assessment_status": {
+            "enum": [
+              "not_assessed",
+              "insufficient",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "actor_ref",
+          "action_ref",
+          "claim_type",
+          "assessment_status",
+          "evidence_refs",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "contract_version",
+    "intent_id",
+    "intent_revision",
+    "intent_sha256",
+    "consumer_id",
+    "observation_origin",
+    "observations",
+    "evidence",
+    "claims"
+  ],
+  "additionalProperties": false
+}
