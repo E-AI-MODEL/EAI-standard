@@ -32,7 +32,7 @@ An implementation may use AI to assist a reviewer, but the resulting judgement m
 
 ## Hardened case representation
 
-The 0.5 candidate case contract retains:
+The current 0.5.1 candidate retains the 0.5 action model:
 
 - `process_positions[]` so a case can occupy more than one relevant process position;
 - `primary_process_position` only as an optional presentation/routing aid;
@@ -42,7 +42,14 @@ The 0.5 candidate case contract retains:
 - structured `human_control` instead of free-text responsibility;
 - optional dimension-specific `protection` under a core human action.
 
-The model does not require every core human action to be decomposed. Microstructures are required only when finer decomposition is necessary to distinguish materially different allocation, evidence, handback, remediation or protection states.
+The model does not require every core human action to be decomposed. Under
+CP-02/03/08, the candidate implementation reports absent allocation detail as
+incomplete unless a scoped `decomposition.status: not_needed` declaration gives
+a rationale. The schema also permits explicit `unknown` and `not_assessed`
+declarations. Their substantive adequacy still requires review. See
+[migration guidance](migration-0.5-to-0.5.1.md).
+
+The contextual requirement remains unchanged: Microstructures are required only when finer decomposition is necessary to distinguish materially different allocation, evidence, handback, remediation or protection states.
 
 ## Protection
 
@@ -52,7 +59,12 @@ A legal source, scientific claim, recognised framework and institutional rule th
 
 ## Conformance versus review
 
-The validator returns only what the supplied representation and canonical rules justify. A structurally conformant case can still contain unknowns. A case that requires unresolved human review may remain `contains_unknowns` or `incomplete` depending on the selected profile and intended claim. The validator must never fill the gap merely to produce a binary answer.
+The validator returns only what the supplied representation and canonical rules justify. A structurally conformant case can still contain unknowns. Unresolved substantive review is reported separately from the case's information
+state. Missing review alone does not make otherwise supplied case information
+unknown or incomplete. Material uncertainty and missing required information can
+still produce `contains_unknowns` or `incomplete`, respectively. The candidate
+implementation records its scope in a namespaced extension; a shared canonical
+scope field remains the existing 0.6 proposal. The validator must never fill the gap merely to produce a binary answer.
 
 ## Framework agnosticism test
 
@@ -82,7 +94,10 @@ The specification-side fixture gate is now satisfied. This does **not** yet mean
 
 A candidate implementation is available in [`implementations/reference-validator/`](../implementations/reference-validator/README.md). It passes every fixture in the matrix and runs in CI, but it is not authoritative until maintainers have reviewed it and the open questions listed in its README are decided.
 
-The next gate is executable implementation verification. A validator may be labelled an authoritative reference validator only after software:
+The candidate already passes the executable checks below. Authoritative status
+still requires maintainer review and resolution of the documented boundaries.
+These checks describe that implementation gate; they do not establish the
+separate two-implementation 0.6 gate. A reference implementation must:
 
 1. loads the canonical manifest and declared standard version;
 2. executes every fixture in the green machine-rule matrix;
@@ -91,7 +106,9 @@ The next gate is executable implementation verification. A validator may be labe
 5. runs the same suite automatically in CI;
 6. introduces no hidden framework, jurisdiction, model-provider or LLM judgement into machine validation.
 
-A green matrix therefore means the validator core can now be implemented against a bounded test contract. It is not a substitute for passing that contract.
+A green fixture matrix establishes the test contract. Passing that contract in
+CI supplies bounded implementation evidence. Neither alone establishes complete
+substantive review or independent interoperability.
 
 ## Semantic alignment
 

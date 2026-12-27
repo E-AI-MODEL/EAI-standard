@@ -63,7 +63,12 @@ A reference validator should validate canonical schemas, resolve references, eva
 
 It must not calculate a total EAI quality score, decide educational effectiveness, infer missing evidence, treat an unknown as failed or safe, or turn an example, adapter, scientific claim, legal overlay, LLM judgement or implementation heuristic into a new normative rule.
 
-See `docs/validator-core-contract.md` for the implementation boundary.
+See [the validator contract](validator-core-contract.md) for the implementation
+boundary. For the working 0.5.1 candidate, CI also runs
+[`check_harmonization.py`](../scripts/check_harmonization.py): it checks complete
+registry consistency, per-skill coverage, current migration and preservation of
+the released snapshots. These checks complement the machine fixtures; they do
+not turn candidate coverage into empirical validation.
 
 ## Release gate
 

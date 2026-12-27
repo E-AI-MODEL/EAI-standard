@@ -2,6 +2,18 @@
 
 This directory contains human-readable documentation for the candidate standard. Unless a document is explicitly listed in `standard/public-interface.yaml`, documentation is explanatory and does not override canonical semantics.
 
+## Current candidate
+
+The working candidate is `0.5.1-candidate`. Start with
+[`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) for the stricter registry
+contracts, scoped decomposition declarations and consumer impact. The published
+0.5.0 snapshot and its versioned schema views remain fixed.
+
+The [candidate reference validator](../implementations/reference-validator/)
+already runs automatic checks in CI. Its results state what was checked; they do
+not establish full-profile review. Shared canonical scope reporting and the
+independent implementation gate remain 0.6 work.
+
 ## Read in this order
 
 File names carry no numbers; the reading order is defined here.
@@ -31,8 +43,9 @@ The original proposal is preserved for change provenance; the public-interface m
 - [`extensions-and-diagnostics.md`](extensions-and-diagnostics.md) — extensions and diagnostic behaviour.
 - [`standard-publication-model.md`](standard-publication-model.md) — specification, machine contracts, conformance and implementation guidance.
 - [`versioning-and-identifiers.md`](versioning-and-identifiers.md) — version and identifier strategy.
-- [`conformance-suite.md`](conformance-suite.md) — requirements for executable conformance testing and the future reference validator.
-- [`validator-core-contract.md`](validator-core-contract.md) — framework-agnostic contract for a future validator core.
+- [`conformance-suite.md`](conformance-suite.md) — the executable machine fixtures, broader review requirements and 0.6 release gate.
+- [`validator-core-contract.md`](validator-core-contract.md) — framework-agnostic contract and boundaries of the candidate implementation.
+- [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) — current contract changes and preservation of released snapshots.
 - [`migration-0.3-to-0.4.md`](migration-0.3-to-0.4.md) — migration of conformance serialization, diagnostics and version metadata.
 - [`registry-coverage-audit.md`](registry-coverage-audit.md) — current depth of skill and microstructure coverage and the priority build order.
 - [`edustandaard-readiness.md`](edustandaard-readiness.md) — development path toward possible Edustandaard registration.
@@ -56,7 +69,7 @@ Context overlays live under `../context/`. They may refine expectations or carry
 
 ## Registries
 
-Reusable skills, microstructures and remediation patterns live under `../registries/`. The presence of a skill does not imply that it already has deep microstructure coverage. The initial audit is stored in `../registries/coverage/skill-microstructure-coverage.yaml`; accepted changes are tracked in `../registries/coverage/resolution-log.yaml`, and the current coverage position is stored in `../registries/coverage/current-status.yaml`.
+Reusable skills, microstructures and remediation patterns live under `../registries/`. The presence of a skill does not imply that it already has deep microstructure coverage. The initial audit is stored in `../registries/coverage/skill-microstructure-coverage.yaml`; accepted changes are tracked in `../registries/coverage/resolution-log.yaml`, the exhaustive [per-skill view](../registries/coverage/skill-status.yaml) records current statuses and new item-level links. [Current totals](../registries/coverage/current-status.yaml) are checked against it. New candidate links remain partial until their depth is separately reviewed.
 
 ## Adapters and examples
 
