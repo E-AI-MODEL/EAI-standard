@@ -2,7 +2,19 @@
 
 All notable changes to the EAI Standard are recorded here.
 
-## Unreleased
+## 0.5.1-candidate — Pre-0.6 harmonization (working, unpinned)
+
+- Preserve the exact published 0.5.0 and 0.4.0 source pins and historical schema views. No release tag is moved or added.
+- Normalize live registry standard/artifact versions, registry focus metadata and actor declarations; preserve original identifiers and legacy focus IDs.
+- Validate complete registry files, family/group membership, references and exhaustive per-skill coverage. The historical audit remains unchanged.
+- Close skill and intervention item contracts; custom fields must use namespaced extensions. This intentionally rejects previously accepted direct fields and typos.
+- Add optional scoped decomposition declarations. CP-02/03/08 automatic results no longer report missing allocation detail as complete without a rationale. CP-01 stays usable at broad action level.
+- Make missing CP-03 evidence explicit without overriding preserved uncertainty or claiming substantive evidence review.
+- Add 23 candidate operations in the four existing priority domains; new skill coverage remains partial.
+- Document schema fields and update validator implementation reporting. The existing 0.6 canonical evaluation-scope proposal remains unadopted; detailed coverage stays in the validator namespace.
+- Add historical and current migration/regression checks to CI. See `docs/migration-0.5-to-0.5.1.md` for the intentional candidate contract changes and consumer impact.
+
+## Earlier implementation changes after the 0.5.0 pin
 
 - The candidate reference validator exposes machine-check coverage, provides a plain-language summary and can return a separate exit code when full review is required. The canonical 0.5 result schema and default exit codes are unchanged.
 

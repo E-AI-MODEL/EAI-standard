@@ -1,7 +1,10 @@
-version: 0.3.0-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
-skill:
-  id: LSK-RETRIEVE-INDEPENDENT
+registry_focus:
+  primary_skills: [LSK-002, LSK-043, LSK-044, LSK-047, LSK-070, LSK-071, LSK-072, LSK-073]
+  id: REG-MS-LEARNER-RETRIEVAL
+  legacy_id: LSK-RETRIEVE-INDEPENDENT
   label: retrieval_and_independent_reperformance
   actor: learner
   description: Reconstructing and executing previously learned knowledge or operations without answer-level support, both immediately and after delay.

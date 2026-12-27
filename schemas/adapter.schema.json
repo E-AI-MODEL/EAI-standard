@@ -3,82 +3,236 @@
   "$id": "https://e-ai-model.github.io/EAI-standard/schemas/adapter.schema.json",
   "title": "EAI Source-Preserving Model Adapter",
   "type": "object",
-  "required": ["id", "model_name", "source_reference", "source_elements"],
+  "required": [
+    "id",
+    "model_name",
+    "source_reference",
+    "source_elements"
+  ],
   "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "standard_version": {"type": ["string", "null"]},
-    "artifact_version": {"type": ["string", "null"]},
-    "model_name": {"type": "string", "minLength": 1},
-    "model_family": {"type": ["string", "null"]},
-    "source_reference": {"type": "string", "minLength": 1},
-    "source_version": {"type": ["string", "null"]},
-    "source_license": {"type": ["string", "null"]},
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for this artifact or referenced registry entry."
+    },
+    "standard_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
+    },
+    "artifact_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Revision of this supporting artifact, independent of the standard release."
+    },
+    "model_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the external source model, preserved without rewriting its meaning."
+    },
+    "model_family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional source-model family, not a claim that related models are equivalent."
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reference to the source used to construct the adapter."
+    },
+    "source_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Edition or version of the external source model."
+    },
+    "source_license": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recorded rights information for the external source."
+    },
     "source_elements": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "source_type", "source_label"],
+        "required": [
+          "id",
+          "source_type",
+          "source_label"
+        ],
         "properties": {
-          "id": {"type": "string", "minLength": 1},
-          "source_type": {"enum": ["process_position", "action", "principle", "relation", "evidence_point", "other"]},
-          "source_label": {"type": "string", "minLength": 1},
-          "source_definition": {"type": ["string", "null"]},
-          "source_order": {"type": ["number", "string", "null"]},
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "enum": [
+              "process_position",
+              "action",
+              "principle",
+              "relation",
+              "evidence_point",
+              "other"
+            ]
+          },
+          "source_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_definition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_order": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
           "source_relations": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["type", "target"],
+              "required": [
+                "type",
+                "target"
+              ],
               "properties": {
-                "type": {"type": "string", "minLength": 1},
-                "target": {"type": "string", "minLength": 1}
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "additionalProperties": false
             }
           },
-          "source_metadata": {"type": "object", "additionalProperties": true}
+          "source_metadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
         },
         "additionalProperties": false
-      }
+      },
+      "description": "Original source elements retained before EAI mappings are added."
     },
     "mappings": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["source_element_id", "mapping_type", "eai_targets"],
+        "required": [
+          "source_element_id",
+          "mapping_type",
+          "eai_targets"
+        ],
         "properties": {
-          "source_element_id": {"type": "string", "minLength": 1},
-          "mapping_type": {"enum": ["equivalent", "partial_overlap", "broader_than", "narrower_than", "related", "none"]},
+          "source_element_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mapping_type": {
+            "enum": [
+              "equivalent",
+              "partial_overlap",
+              "broader_than",
+              "narrower_than",
+              "related",
+              "none"
+            ]
+          },
           "eai_targets": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["type", "id_or_label"],
+              "required": [
+                "type",
+                "id_or_label"
+              ],
               "properties": {
-                "type": {"enum": ["process_position", "skill", "microstructure", "core_human_action", "ai_action", "evidence_point", "relation"]},
-                "id_or_label": {"type": "string", "minLength": 1},
-                "actor": {"enum": ["teacher_professional", "learner", "multiple_humans", null]}
+                "type": {
+                  "enum": [
+                    "process_position",
+                    "skill",
+                    "microstructure",
+                    "core_human_action",
+                    "ai_action",
+                    "evidence_point",
+                    "relation"
+                  ]
+                },
+                "id_or_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actor": {
+                  "enum": [
+                    "teacher_professional",
+                    "learner",
+                    "multiple_humans",
+                    null
+                  ]
+                }
               },
               "additionalProperties": false
             }
           },
-          "rationale": {"type": ["string", "null"]},
-          "confidence": {"enum": ["high", "medium", "low", "unknown", null]}
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown",
+              null
+            ]
+          }
         },
         "additionalProperties": false
-      }
+      },
+      "description": "EAI interpretation recorded separately from original source content."
     },
     "unmapped_source_elements": {
       "type": "array",
-      "items": {"type": "string"},
+      "items": {
+        "type": "string"
+      },
       "description": "Source element IDs deliberately retained without an EAI mapping."
     },
     "extensions": {
       "type": "array",
-      "items": {"$ref": "extension.schema.json"}
+      "items": {
+        "$ref": "extension.schema.json"
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
     },
-    "notes": {"type": ["string", "null"]}
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional explanation that does not override the structured fields."
+    }
   },
   "additionalProperties": false
 }

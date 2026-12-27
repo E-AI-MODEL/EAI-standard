@@ -4,7 +4,7 @@
 
 *Begrippen voor AI, leren en professioneel handelen* · Hans Visser / EAI
 
-Standard version: `0.5.0-candidate`
+Standard version: `0.5.1-candidate`
 
 English version: [en.md](en.md)
 

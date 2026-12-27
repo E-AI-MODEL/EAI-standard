@@ -1,0 +1,140 @@
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-LEARNER-INQUIRY
+  label: inquiry_and_source_evaluation
+  actor: learner
+  primary_skills:
+  - LSK-060
+  - LSK-061
+  - LSK-062
+  - LSK-063
+  - LSK-064
+  - LSK-065
+  - LSK-066
+  - LSK-067
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
+    in inquiry and source evaluation.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps. Their exact boundaries
+    have not been independently or empirically validated. No effectiveness, automatic protection or complete skill
+    coverage is claimed.
+groups:
+- id: LIQ-G1
+  label: inquiry_and_source_evaluation
+microstructures:
+- id: MS-LIQ-01
+  group: LIQ-G1
+  actor: learner
+  label: bound_inquiry_question
+  description: State a question that can be investigated and identify what would count as an answer.
+  ai_takeover_risk: AI frames the question and its assumptions without human examination.
+  observable_signal: The learner cannot explain what would answer the question.
+  diagnostic_prompt: What are you trying to establish, and what would count as an answer?
+  remediation_hint: Restate the question and identify an observable answer condition.
+  relations:
+  - type: contributes_to
+    target: LSK-060
+- id: MS-LIQ-02
+  group: LIQ-G1
+  actor: learner
+  label: judge_source_fit
+  description: Judge a source’s relevance, origin, context and limits for the specific question.
+  ai_takeover_risk: AI ranking substitutes for a reasoned choice of sources or method.
+  observable_signal: The learner can name sources but cannot explain their fit.
+  diagnostic_prompt: Why is this source suitable for this particular question?
+  remediation_hint: Compare a relevant and a poorly fitting source and justify their different use.
+  relations:
+  - type: contributes_to
+    target: LSK-062
+- id: MS-LIQ-03
+  group: LIQ-G1
+  actor: learner
+  label: trace_claim_to_original_source
+  description: Locate the original passage or observation and check whether it supports the stated claim.
+  ai_takeover_risk: AI supplies a citation or quotation that is accepted without source inspection.
+  observable_signal: The claim cannot be located in the original material.
+  diagnostic_prompt: Where does the source establish this particular claim?
+  remediation_hint: Open the original material and separate its observation from interpretation.
+  relations:
+  - type: contributes_to
+    target: LSK-062
+  - type: contributes_to
+    target: LSK-064
+- id: MS-LIQ-04
+  group: LIQ-G1
+  actor: learner
+  label: collect_and_compare_observations
+  description: Record relevant observations with provenance and compare them without hiding disagreement.
+  ai_takeover_risk: AI merges sources and drops conflicting observations.
+  observable_signal: The learner cannot trace a conclusion back to its observations.
+  diagnostic_prompt: Which observations agree, which conflict, and where did they come from?
+  remediation_hint: Rebuild a small source-linked comparison and retain contrary observations.
+  relations:
+  - type: contributes_to
+    target: LSK-064
+  - type: contributes_to
+    target: LSK-065
+- id: MS-LIQ-05
+  group: LIQ-G1
+  actor: learner
+  label: draw_bounded_inquiry_conclusion
+  description: Answer the question within the limits of the method and observations, preserving uncertainty.
+  ai_takeover_risk: AI writes a broader or more certain conclusion than the observations permit.
+  observable_signal: The conclusion introduces an unobserved effect or omits a material limitation.
+  diagnostic_prompt: Which part of your conclusion follows from which observation?
+  remediation_hint: Narrow the conclusion and state the unresolved question explicitly.
+  relations:
+  - type: contributes_to
+    target: LSK-066
+  - type: contributes_to
+    target: LSK-067
+- id: MS-LIQ-06
+  group: LIQ-G1
+  actor: learner
+  label: search_and_revise_query
+  description: Choose search terms, inspect the retrieved material and revise the search in response to what is
+    missing.
+  ai_takeover_risk: AI selects all searches and results while the learner receives only a final source list.
+  observable_signal: The learner cannot explain a search choice or revise an unproductive search.
+  diagnostic_prompt: What is missing from these results, and how would you change the search?
+  remediation_hint: Require a revised search and a reason for accepting or rejecting a result.
+  relations:
+  - type: contributes_to
+    target: LSK-061
+- id: MS-LIQ-07
+  group: LIQ-G1
+  actor: learner
+  label: choose_and_bound_method
+  description: Compare possible inquiry methods and justify a method against the question, available observations
+    and constraints.
+  ai_takeover_risk: AI selects a method whose assumptions or limits the learner cannot explain.
+  observable_signal: The learner follows a method but cannot state what it can establish.
+  diagnostic_prompt: What can this method establish, and which alternative would answer a different question?
+  remediation_hint: Compare two methods and explain the limits of the selected one.
+  relations:
+  - type: contributes_to
+    target: LSK-063
+relations:
+- type: contributes_to
+  target: LSK-060
+- type: contributes_to
+  target: LSK-061
+- type: contributes_to
+  target: LSK-062
+- type: contributes_to
+  target: LSK-063
+- type: contributes_to
+  target: LSK-064
+- type: contributes_to
+  target: LSK-065
+- type: contributes_to
+  target: LSK-066
+- type: contributes_to
+  target: LSK-067
+boundary_notes:
+- Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
+  action is the same.
+- Select operations only where they distinguish materially different allocation, evidence or handback conditions.

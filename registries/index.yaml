@@ -1,71 +1,163 @@
-standard_version: 0.4.0-candidate
-artifact_version: 0.2.2-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.3.0-candidate
 status: candidate
-
 skill_registries:
-  - id: REG-SKILL-TEACHER
-    actor: teacher_professional
-    path: skills/teacher.yaml
-  - id: REG-SKILL-LEARNER
-    actor: learner
-    path: skills/learner.yaml
-  - id: REG-SKILL-AI-INTERACTION
-    actor: cross_cutting
-    applies_to: [teacher_professional, learner]
-    path: skills/ai-interaction.yaml
-
+- id: REG-SKILL-TEACHER
+  actor: teacher_professional
+  path: skills/teacher.yaml
+- id: REG-SKILL-LEARNER
+  actor: learner
+  path: skills/learner.yaml
+- id: REG-SKILL-AI-INTERACTION
+  actor: cross_cutting
+  applies_to:
+  - teacher_professional
+  - learner
+  path: skills/ai-interaction.yaml
 microstructure_registries:
-  - id: REG-MS-ARGUMENTATION
-    actor: learner
-    skill: argumentation
-    path: microstructures/argumentation.yaml
-  - id: REG-MS-LEARNER-SELFREG
-    actor: learner
-    skills: [LSK-040, LSK-041, LSK-042, LSK-043, LSK-044, LSK-045, LSK-046, LSK-047, LSK-048]
-    path: microstructures/learner-self-regulation-and-metacognition.yaml
-  - id: REG-MS-TEACHER-DIAGNOSTIC
-    actor: teacher_professional
-    skill: diagnostic_professional_judgement
-    path: microstructures/teacher-diagnostic-judgement.yaml
-  - id: REG-MS-TEACHER-SCAFFOLD
-    actor: teacher_professional
-    skill: scaffolding_and_feedback_regulation
-    path: microstructures/teacher-scaffolding-and-feedback.yaml
-  - id: REG-MS-TEACHER-PEDAGOGICAL
-    actor: teacher_professional
-    skill: pedagogical_relational_judgement
-    path: microstructures/teacher-pedagogical-judgement.yaml
-  - id: REG-MS-LEARNER-RETRIEVAL
-    actor: learner
-    skill: retrieval_and_independent_reperformance
-    path: microstructures/learner-retrieval-and-independent-performance.yaml
-
+- id: REG-MS-ARGUMENTATION
+  actor: learner
+  path: microstructures/argumentation.yaml
+  skills:
+  - LSK-025
+- id: REG-MS-LEARNER-SELFREG
+  actor: learner
+  skills:
+  - LSK-040
+  - LSK-041
+  - LSK-042
+  - LSK-043
+  - LSK-044
+  - LSK-045
+  - LSK-046
+  - LSK-047
+  - LSK-048
+  path: microstructures/learner-self-regulation-and-metacognition.yaml
+- id: REG-MS-TEACHER-DIAGNOSTIC
+  actor: teacher_professional
+  path: microstructures/teacher-diagnostic-judgement.yaml
+  skills:
+  - TSK-030
+  - TSK-031
+  - TSK-032
+  - TSK-033
+  - TSK-034
+  - TSK-035
+  - TSK-036
+  - TSK-055
+  - TSK-056
+  - TSK-057
+- id: REG-MS-TEACHER-SCAFFOLD
+  actor: teacher_professional
+  path: microstructures/teacher-scaffolding-and-feedback.yaml
+  skills:
+  - TSK-040
+  - TSK-041
+  - TSK-042
+  - TSK-043
+  - TSK-044
+  - TSK-045
+- id: REG-MS-TEACHER-PEDAGOGICAL
+  actor: teacher_professional
+  path: microstructures/teacher-pedagogical-judgement.yaml
+  skills:
+  - TSK-055
+  - TSK-056
+  - TSK-057
+  - TSK-060
+  - TSK-061
+  - TSK-062
+  - TSK-063
+  - TSK-064
+  - TSK-066
+  - TSK-067
+  - TSK-068
+  - TSK-071
+  - TSK-073
+  - TSK-080
+  - TSK-081
+- id: REG-MS-LEARNER-RETRIEVAL
+  actor: learner
+  path: microstructures/learner-retrieval-and-independent-performance.yaml
+  skills:
+  - LSK-002
+  - LSK-043
+  - LSK-044
+  - LSK-047
+  - LSK-070
+  - LSK-071
+  - LSK-072
+  - LSK-073
+- id: REG-MS-TEACHER-ASSESS
+  actor: teacher_professional
+  skills:
+  - TSK-050
+  - TSK-051
+  - TSK-052
+  - TSK-053
+  - TSK-054
+  path: microstructures/teacher-assessment-and-evidence.yaml
+- id: REG-MS-LEARNER-REASON
+  actor: learner
+  skills:
+  - LSK-003
+  - LSK-020
+  - LSK-021
+  - LSK-022
+  - LSK-023
+  - LSK-024
+  - LSK-026
+  - LSK-027
+  path: microstructures/learner-reasoning-and-problem-solving.yaml
+- id: REG-MS-TEACHER-DESIGN
+  actor: teacher_professional
+  skills:
+  - TSK-001
+  - TSK-003
+  - TSK-004
+  - TSK-005
+  - TSK-006
+  - TSK-007
+  - TSK-008
+  - TSK-010
+  path: microstructures/teacher-task-and-evidence-design.yaml
+- id: REG-MS-LEARNER-INQUIRY
+  actor: learner
+  skills:
+  - LSK-060
+  - LSK-061
+  - LSK-062
+  - LSK-063
+  - LSK-064
+  - LSK-065
+  - LSK-066
+  - LSK-067
+  path: microstructures/learner-inquiry-and-source-evaluation.yaml
 human_action_maps:
-  - id: REG-HUMAN-ACTION-MAP-NL
-    actor: learner
-    language: nl
-    status: candidate
-    path: human-actions/
-    purpose: >-
-      Non-hierarchical semantic map for identifying and precisely formulating a possible learner core learning action in context.
-
+- id: REG-HUMAN-ACTION-MAP-NL
+  actor: learner
+  language: nl
+  status: candidate
+  path: human-actions/
+  purpose: Non-hierarchical semantic map for identifying and precisely formulating a possible learner core learning
+    action in context.
 remediation_registries:
-  - id: REG-REM-INTERVENTIONS
-    path: remediation/interventions.yaml
-
+- id: REG-REM-INTERVENTIONS
+  path: remediation/interventions.yaml
 coverage_audits:
-  - id: AUDIT-SKILL-MS-COVERAGE-001
-    path: coverage/skill-microstructure-coverage.yaml
-    status: candidate_audit
-    purpose: >-
-      Makes current skill-to-microstructure coverage and priority gaps explicit without treating absence of a dedicated decomposition as a conformance failure.
-    resolution_log: coverage/resolution-log.yaml
-    current_status: coverage/current-status.yaml
-
+- id: AUDIT-SKILL-MS-COVERAGE-001
+  path: coverage/skill-microstructure-coverage.yaml
+  status: candidate_audit
+  purpose: Makes current skill-to-microstructure coverage and priority gaps explicit without treating absence of
+    a dedicated decomposition as a conformance failure.
+  resolution_log: coverage/resolution-log.yaml
+  current_status: coverage/current-status.yaml
 rules:
-  - Registry entries instantiate or refine reusable content but do not redefine canonical EAI vocabulary.
-  - A registry skill or microstructure becomes a core human action only in a concrete case.
-  - Registry identifiers should remain stable within a major standard version once promoted from candidate status.
-  - A skill does not require a dedicated microstructure registry merely because it exists in the skill inventory.
-  - Microstructure decomposition should be added when it materially improves human-AI allocation, evidence interpretation, handback or remediation.
-  - Cross-cutting AI-interaction skills should reuse existing human-action microstructures where possible instead of creating a parallel decomposition automatically.
+- Registry entries instantiate or refine reusable content but do not redefine canonical EAI vocabulary.
+- A registry skill or microstructure becomes a core human action only in a concrete case.
+- Registry identifiers should remain stable within a major standard version once promoted from candidate status.
+- A skill does not require a dedicated microstructure registry merely because it exists in the skill inventory.
+- Microstructure decomposition should be added when it materially improves human-AI allocation, evidence interpretation,
+  handback or remediation.
+- Cross-cutting AI-interaction skills should reuse existing human-action microstructures where possible instead
+  of creating a parallel decomposition automatically.

@@ -195,10 +195,14 @@ def check_supporting_artifacts(docs, registry, schemas):
         ("registries/remediation/*.yaml", "interventions", "remediation"),
     ]
     seen = set()
+    container_validator = validator_for("schemas/registry.schema.json", registry, schemas)
     for pattern, key, schema in groups:
         validator = validator_for(f"schemas/{schema}.schema.json", registry, schemas)
         for path in sorted(ROOT.glob(pattern)):
             doc = docs[path]
+            container_gap = first_error(container_validator, doc)
+            if container_gap:
+                errors.append(f"{rel(path)}: registry envelope: {container_gap}")
             families = {f["id"] for f in doc.get("families", [])}
             for item in doc[key]:
                 gap = first_error(validator, item)

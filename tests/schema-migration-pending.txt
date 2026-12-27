@@ -5,4 +5,4 @@
 # coordinated breaking schema change, and remove a line as soon as the case is
 # migrated. New examples must validate.
 #
-# The list is empty: all examples validate against the 0.4 schemas.
+# The list is empty: all examples validate against the current candidate schemas.

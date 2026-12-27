@@ -3,15 +3,61 @@
   "$id": "https://e-ai-model.github.io/EAI-standard/schemas/diagnostic.schema.json",
   "title": "EAI Diagnostic",
   "type": "object",
-  "required": ["code", "severity", "effect", "message"],
+  "required": [
+    "code",
+    "severity",
+    "effect",
+    "message"
+  ],
   "properties": {
-    "code": {"type": "string", "minLength": 1},
-    "severity": {"enum": ["info", "warning", "error"]},
-    "effect": {"enum": ["none", "uncertainty", "non_conformance"]},
-    "message": {"type": "string", "minLength": 1},
-    "path": {"type": ["string", "null"]},
-    "related_rule": {"type": ["string", "null"]},
-    "details": {"type": ["object", "null"], "additionalProperties": true}
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical or explicitly namespaced implementation diagnostic identifier."
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "description": "Presentation urgency of the finding; distinct from its conformance effect."
+    },
+    "effect": {
+      "enum": [
+        "none",
+        "uncertainty",
+        "non_conformance"
+      ],
+      "description": "Whether the finding blocks conformance, preserves uncertainty or informs the reader."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable explanation of the finding."
+    },
+    "path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Location of the relevant value in the evaluated artifact."
+    },
+    "related_rule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical rule associated with this finding, where one exists."
+    },
+    "details": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true,
+      "description": "Structured supporting details for the diagnostic."
+    }
   },
   "additionalProperties": false
 }

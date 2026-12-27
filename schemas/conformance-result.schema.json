@@ -21,42 +21,49 @@
         "CP-06",
         "CP-07",
         "CP-08"
-      ]
+      ],
+      "description": "Conformance profile whose requirements the result addresses."
     },
     "standard_version": {
-      "const": "0.5.0-candidate"
+      "const": "0.5.1-candidate",
+      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
     },
     "conformance": {
       "enum": [
         "conformant",
         "non_conformant"
-      ]
+      ],
+      "description": "Outcome within the explicitly declared evaluation scope; never educational certification."
     },
     "information_state": {
       "enum": [
         "complete",
         "contains_unknowns",
         "incomplete"
-      ]
+      ],
+      "description": "Whether required information is present, explicitly uncertain or incomplete within the evaluation scope."
     },
     "diagnostics": {
       "type": "array",
       "items": {
         "$ref": "diagnostic.schema.json"
-      }
+      },
+      "description": "Findings with severity and effect kept separate."
     },
     "retained_unknowns": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": true
-      }
+      },
+      "description": "Unresolved information preserved by the evaluator with its source location."
     },
     "extensions": {
       "type": "array",
       "items": {
         "$ref": "extension.schema.json"
-      }
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
     }
   },
   "additionalProperties": false

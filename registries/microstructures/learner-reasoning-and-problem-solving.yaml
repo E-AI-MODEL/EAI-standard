@@ -1,0 +1,128 @@
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-LEARNER-REASON
+  label: reasoning_and_problem_solving
+  actor: learner
+  primary_skills:
+  - LSK-003
+  - LSK-020
+  - LSK-021
+  - LSK-022
+  - LSK-023
+  - LSK-024
+  - LSK-026
+  - LSK-027
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
+    in reasoning and problem solving.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps. Their exact boundaries
+    have not been independently or empirically validated. No effectiveness, automatic protection or complete skill
+    coverage is claimed.
+groups:
+- id: LRP-G1
+  label: reasoning_and_problem_solving
+microstructures:
+- id: MS-LRP-01
+  group: LRP-G1
+  actor: learner
+  label: represent_problem_and_constraints
+  description: Formulate the problem, relevant information and constraints before accepting a proposed route.
+  ai_takeover_risk: AI chooses the problem representation and the learner only executes steps.
+  observable_signal: The learner cannot explain a constraint or why an input matters.
+  diagnostic_prompt: What has to be solved, and which constraints limit a solution?
+  remediation_hint: Hide the proposed solution and reconstruct the problem.
+  relations:
+  - type: contributes_to
+    target: LSK-003
+  - type: contributes_to
+    target: LSK-020
+  - type: contributes_to
+    target: LSK-024
+- id: MS-LRP-02
+  group: LRP-G1
+  actor: learner
+  label: derive_and_justify_inference
+  description: Derive a conclusion from stated premises and explain the inferential step.
+  ai_takeover_risk: AI supplies the inference while the learner repeats its conclusion.
+  observable_signal: The learner cannot identify the premise that warrants the conclusion.
+  diagnostic_prompt: Which premise allows that step?
+  remediation_hint: Use new premises and require a fresh inference with justification.
+  relations:
+  - type: contributes_to
+    target: LSK-021
+- id: MS-LRP-03
+  group: LRP-G1
+  actor: learner
+  label: test_causal_explanation
+  description: Compare a proposed causal explanation with an alternative and an observation that would distinguish
+    them.
+  ai_takeover_risk: AI-generated causal language is accepted without considering an alternative.
+  observable_signal: An association is repeated as proof of causation.
+  diagnostic_prompt: What other explanation fits, and which observation would separate them?
+  remediation_hint: State two explanations and identify a discriminating observation.
+  relations:
+  - type: contributes_to
+    target: LSK-022
+- id: MS-LRP-04
+  group: LRP-G1
+  actor: learner
+  label: select_and_execute_solution_step
+  description: Choose and carry out a solution step while explaining its fit to the problem.
+  ai_takeover_risk: AI selects every substantive step and the learner copies the sequence.
+  observable_signal: The learner cannot continue after a small change in the problem.
+  diagnostic_prompt: Why is this the next useful step?
+  remediation_hint: Present a varied problem and let the learner choose the next step.
+  relations:
+  - type: contributes_to
+    target: LSK-024
+- id: MS-LRP-05
+  group: LRP-G1
+  actor: learner
+  label: check_solution_against_constraints
+  description: Check a proposed result against the original question, constraints and possible counterexamples.
+  ai_takeover_risk: AI verifies its own answer and the learner accepts the assurance.
+  observable_signal: The learner cannot identify a condition that would make the answer fail.
+  diagnostic_prompt: Which original constraint or counterexample could disprove this result?
+  remediation_hint: Test the result against a boundary case and record any failure.
+  relations:
+  - type: contributes_to
+    target: LSK-023
+  - type: contributes_to
+    target: LSK-026
+- id: MS-LRP-06
+  group: LRP-G1
+  actor: learner
+  label: choose_between_alternatives
+  description: Choose between alternatives using explicit criteria and identify the uncertainty remaining in the
+    choice.
+  ai_takeover_risk: AI ranks alternatives and supplies a rationale that is accepted without weighing the trade-offs.
+  observable_signal: The learner cannot explain why the rejected alternative is less suitable.
+  diagnostic_prompt: Which criterion changes the choice, and what is still uncertain?
+  remediation_hint: Compare the alternatives without the AI ranking and justify the choice.
+  relations:
+  - type: contributes_to
+    target: LSK-027
+relations:
+- type: contributes_to
+  target: LSK-003
+- type: contributes_to
+  target: LSK-020
+- type: contributes_to
+  target: LSK-021
+- type: contributes_to
+  target: LSK-022
+- type: contributes_to
+  target: LSK-023
+- type: contributes_to
+  target: LSK-024
+- type: contributes_to
+  target: LSK-026
+- type: contributes_to
+  target: LSK-027
+boundary_notes:
+- Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
+  action is the same.
+- Select operations only where they distinguish materially different allocation, evidence or handback conditions.

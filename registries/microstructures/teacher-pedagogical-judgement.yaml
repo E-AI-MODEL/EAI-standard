@@ -1,8 +1,10 @@
-standard_version: 0.4.0-candidate
-artifact_version: 0.3.1-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
-skill:
-  id: TSK-PED-JUDGEMENT
+registry_focus:
+  primary_skills: [TSK-055, TSK-056, TSK-057, TSK-060, TSK-061, TSK-062, TSK-063, TSK-064, TSK-066, TSK-067, TSK-068, TSK-071, TSK-073, TSK-080, TSK-081]
+  id: REG-MS-TEACHER-PEDAGOGICAL
+  legacy_id: TSK-PED-JUDGEMENT
   label: pedagogical_relational_judgement
   actor: teacher_professional
   description: Interpreting a learner's expressed meaning, behaviour, needs and context in a relational educational situation and deciding a proportionate professional response.

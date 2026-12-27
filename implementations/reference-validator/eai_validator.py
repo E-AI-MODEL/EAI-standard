@@ -33,7 +33,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
-VALIDATOR_VERSION = "0.1.0-candidate"
+VALIDATOR_VERSION = "0.2.0-candidate"
 NAMESPACE = "https://e-ai-model.github.io/EAI-standard/implementations/reference-validator"
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -403,6 +403,22 @@ def check_learning_action(case, result):
             result.add("EAI-D029", json_path(path + ["action_kind"]), {"actor": actor.get("actor")})
 
 
+def check_profile_information(case, profile, result):
+    """Check explicit representation gaps, never infer educational adequacy."""
+    if profile in {"CP-02", "CP-03", "CP-08"}:
+        for path, _, action in iter_core_actions(case):
+            declaration = action.get("decomposition") or {}
+            if not action.get("microstructures") and declaration.get("status") != "not_needed":
+                result.add("refval:profile_information_missing", json_path(path),
+                           message="No allocation operations or scoped rationale for omitting decomposition supplied.",
+                           uncertainty=True)
+    if (profile == "CP-03" and case["claim_type"] != "none"
+            and not case.get("evidence_items") and not case.get("unknowns")):
+        result.add("refval:profile_information_missing", "$.evidence_items",
+                   message="No observations supplied for the declared assessment claim; substantive support remains unreviewed.",
+                   uncertainty=True)
+
+
 # Canonical enum fields whose value "unknown" is an explicit unknown marker,
 # taken from the canonical schemas (case, protection assessment, evidence item,
 # human control). Boolean nulls in human_control are not counted, because the
@@ -430,6 +446,8 @@ def explicit_unknowns(case):
     found += [json_path(["unknowns", i]) for i, _ in enumerate(case.get("unknowns") or [])]
     for path, _, action in iter_core_actions(case):
         enum_unknowns(action, "core_action", path)
+        if (action.get("decomposition") or {}).get("status") in {"unknown", "not_assessed"}:
+            found.append(json_path(path + ["decomposition", "status"]))
         if "action_kind" in action and action["action_kind"] is None:
             found.append(json_path(path + ["action_kind"]))
         for m, micro in enumerate(action.get("microstructures") or []):
@@ -527,12 +545,14 @@ def validate_case(case, profile, canon: Canon):
         check_anchors(case, result)
         check_learning_action(case, result)
         check_local_consistency(case, result)
+        check_profile_information(case, profile, result)
         if profile == "CP-07" and not any((a.get("protection") or {}).get("dimensions")
                                            for _, _, a in iter_core_actions(case)):
             result.add("refval:profile_requirement_missing", "$.actors",
                        message="CP-07 requires an explicit protection assessment.")
         evaluated = ["case_schema", "identifier_resolution", "anchors", "local_consistency",
-                     "learner_action_kind", "protection_basis_representation", "explicit_unknowns"]
+                     "learner_action_kind", "protection_basis_representation", "explicit_unknowns",
+                     "profile_information"]
         check_protection_bases(case, result, profile_includes(canon, profile, "CP-07"))
         unknowns = explicit_unknowns(case)
         if unknowns:
@@ -541,7 +561,7 @@ def validate_case(case, profile, canon: Canon):
     codes = {d["code"] for d in result.diagnostics}
     conformance = "non_conformant" if any(d["effect"] == "non_conformance" for d in result.diagnostics) \
         else "conformant"
-    if codes & (ANCHOR_DIAGNOSTICS | {"refval:profile_requirement_missing", "refval:artifact_type", "refval:unsupported_artifact_contract"}):
+    if codes & (ANCHOR_DIAGNOSTICS | {"refval:profile_information_missing", "refval:profile_requirement_missing", "refval:artifact_type", "refval:unsupported_artifact_contract"}):
         information_state = "incomplete"
     elif any(d["effect"] == "uncertainty" for d in result.diagnostics):
         information_state = "contains_unknowns"
@@ -562,6 +582,19 @@ def validate_case(case, profile, canon: Canon):
             "schema": None,
             "data": {
                 "status": "candidate_not_authoritative",
+                "evaluation_scope": {
+                    "completed": stopped_at is None,
+                    "stopped_at": stopped_at,
+                    "rules_decided": machine if is_case and stopped_at is None else [],
+                    "rules_not_decided": [
+                        {"rule": r, "reason": ("evaluation_stopped" if stopped_at is not None
+                          else "applicability_undetermined" if not is_case
+                          else "hybrid_judgement_not_supplied" if c == "hybrid"
+                          else "human_review_not_supplied")}
+                        for r, c in sorted(canon.executability.items())
+                        if not is_case or stopped_at is not None or c != "machine"
+                    ],
+                },
                 "machine_rules_supported": machine,
                 "artifact_type": "case" if is_case else {"CP-04": "adapter", "CP-05": "registry_item", "CP-06": "implementation_declaration"}[profile],
                 "artifact_sha256": hashlib.sha256(json.dumps(case, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(),

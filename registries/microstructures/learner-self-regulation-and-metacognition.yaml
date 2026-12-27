@@ -1,5 +1,5 @@
-standard_version: 0.4.0-candidate
-artifact_version: 0.1.1-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 
 registry_focus:
@@ -250,7 +250,7 @@ microstructures:
     relations:
       - {type: contributes_to, target: LSK-048}
 
-registry_relations:
+relations:
   - {type: contributes_to, target: LSK-040}
   - {type: contributes_to, target: LSK-041}
   - {type: contributes_to, target: LSK-042}

@@ -58,14 +58,22 @@ Their microstructure coverage should therefore reuse existing human-action micro
 
 ## Version metadata
 
-Registries are non-canonical supporting artifacts and may have an artifact lifecycle separate from the EAI Standard release. New or materially revised registry files should prefer:
+Every live skill, microstructure and intervention registry declares
+`standard_version: 0.5.1-candidate` and a separate `artifact_version`.
+The artifact revision changes when its container or content changes; it is not
+forced to equal the standard release. Microstructure containers use
+`registry_focus` with the index registry ID. Older bundle identifiers are retained
+as `legacy_id`. Original operation IDs and meanings are preserved.
 
-```yaml
-standard_version: 0.4.0-candidate
-artifact_version: x.y.z-candidate
-```
+Complete files validate against `schemas/registry.schema.json`. Skills and
+interventions reject undeclared direct fields; local metadata belongs in
+namespaced `extensions`. Field absence does not mean evidence of absence.
 
-Some earlier candidate registry files still use a generic top-level `version` field. In those files that value denotes the registry artifact revision, not the EAI Standard release. These files can be migrated when they are substantively revised; their legacy metadata does not redefine canonical version semantics.
+The initial coverage audit and human-action source partitions remain historical
+or separately versioned source artifacts. Their old version labels are retained.
+The exhaustive current per-skill view is
+[`coverage/skill-status.yaml`](coverage/skill-status.yaml). The current totals are
+checked against it, rather than maintained as an unverified second account.
 
 ## Stability
 

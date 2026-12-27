@@ -1,7 +1,10 @@
-version: 0.3.0-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
-skill:
-  id: TSK-SCAFFOLD-FEEDBACK
+registry_focus:
+  primary_skills: [TSK-040, TSK-041, TSK-042, TSK-043, TSK-044, TSK-045]
+  id: REG-MS-TEACHER-SCAFFOLD
+  legacy_id: TSK-SCAFFOLD-FEEDBACK
   label: scaffolding_and_feedback_regulation
   actor: teacher_professional
   description: Selecting, delivering, adjusting and withdrawing support so that progress remains possible while the intended human action returns to the learner.

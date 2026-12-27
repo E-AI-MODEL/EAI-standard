@@ -1,7 +1,10 @@
-version: 0.3.0-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
-skill:
-  id: TSK-DIAG-JUDGEMENT
+registry_focus:
+  primary_skills: [TSK-030, TSK-031, TSK-032, TSK-033, TSK-034, TSK-035, TSK-036, TSK-055, TSK-056, TSK-057]
+  id: REG-MS-TEACHER-DIAGNOSTIC
+  legacy_id: TSK-DIAG-JUDGEMENT
   label: diagnostic_professional_judgement
   actor: teacher_professional
   description: Gathering, interpreting and testing evidence about learner understanding or performance before selecting a professional response.
