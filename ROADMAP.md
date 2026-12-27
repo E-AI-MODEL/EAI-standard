@@ -62,9 +62,29 @@ Exit condition:
 
 An external implementer can distinguish human, educational and technical constructs before allocation analysis, can preserve the learner-specific meaning of the core learning action, and can implement the same semantic sequence without treating tool capability or output volume as educational meaning.
 
+## 0.5.1 candidate — Pre-0.6 harmonization
+
+Implemented in the working, unpinned candidate:
+
+- uniform live registry envelopes and separate standard/artifact revisions;
+- strict complete-registry and supporting-item validation;
+- exhaustive per-skill coverage with checked references and totals;
+- 23 candidate operations in the four previously documented priority domains;
+- scoped handling of missing allocation detail and evidence;
+- migration checks preserving the published 0.4/0.5 sources and examples.
+
+New links remain partial. Candidate operations do not establish empirical
+validation. See [migration guidance](docs/migration-0.5-to-0.5.1.md).
+
 ## 0.6.x — Executable conformance and reference implementation
 
 Goal: make interpretation differences detectable by machines after semantic alignment.
+
+Already running before 0.6: schema/reference checks, machine fixtures, candidate
+reference-validator regressions and versioned publication checks in CI. These
+provide implementation evidence for the tested automatic behaviour. The full
+release still needs independent implementation comparison and the outstanding
+[scope/applicability decisions](proposals/0.6-evaluation-scope/).
 
 Deliverables:
 

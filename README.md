@@ -23,6 +23,8 @@ The same grammar applies to two primary actors:
 | Work with an existing educational model | [Source-preserving adapters](adapters/README.md) |
 | Look up an EAI term | [English dictionary](dictionary/en.md) or [Dutch dictionary](dictionary/nl.md) |
 | Update a 0.4 implementation | [Migration from 0.4 to 0.5](docs/migration-0.4-to-0.5.md) |
+| Update a 0.5.0 implementation | [Migration to the working 0.5.1 candidate](docs/migration-0.5-to-0.5.1.md) |
+| Read an automatic validation result | [Validator usage and review scope](implementations/reference-validator/README.md#reading-a-passing-result) |
 | Propose a change | [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md) and [roadmap](ROADMAP.md) |
 
 ## Semantic order before allocation
@@ -261,7 +263,7 @@ These checks validate schema structure, local references, repository metadata, e
 
 ## Schema publication
 
-The [EAI Standard Portal](https://e-ai-model.github.io/EAI-standard/) is a browsable view of the pinned repository sources: concepts, relations, schemas, rules, evidence, cases, adapters and versions. The [publication workflow](.github/workflows/publish-schemas.yml) generates it, validates schema references and publishes Git tags and pre-releases from the source pins. It does not add normative content. When GitHub Pages is enabled with GitHub Actions as its publishing source, the intended site is `https://e-ai-model.github.io/EAI-standard/`.
+The [EAI Standard Portal](https://e-ai-model.github.io/EAI-standard/) is a browsable view of the working candidate and pinned historical repository sources: concepts, relations, schemas, rules, evidence, cases, adapters and versions. The [publication workflow](.github/workflows/publish-schemas.yml) generates it, validates schema references and publishes Git tags and pre-releases from the source pins. It does not add normative content. When GitHub Pages is enabled with GitHub Actions as its publishing source, the intended site is `https://e-ai-model.github.io/EAI-standard/`.
 
 - `schemas/`, `system-profiles/` and `dictionary/` serve the current candidate schema views.
 - `releases/0.5.1-candidate/` serves the working candidate views.

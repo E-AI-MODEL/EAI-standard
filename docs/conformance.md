@@ -29,6 +29,20 @@ The same rule applies to protection assessment. A case may conform while legal a
 
 The result dimensions above do not say which checks were performed. In particular, `information_state: complete` is not evidence that review took place. The [candidate reference validator](../implementations/reference-validator/) reports automatic checks. An automatic pass is not a full-profile verdict or a finding about the learner. When coverage is absent or partial, do not display an unqualified full-profile approval. A claim about independent mastery, for example, still needs evidence that fits the claim and any applicable review.
 
+In 0.5.1, the reference validator's extension includes an `evaluation_scope`
+object with decided/undecided rule lists and reasons. Each canonical rule is
+accounted for exactly once. Structural checks do not close a complete hybrid
+rule, and a stopped run does not claim that machine rules were decided. This
+reporting is implementation-specific; the existing
+[0.6 proposal](../proposals/0.6-evaluation-scope/) remains unadopted.
+
+Missing review and missing case information are different. Under CP-02/03/08,
+absent allocation operations need a scoped reason before the automatic result
+can report complete information. Under CP-03, absent observations for a claim
+need explicit uncertainty or yield incomplete information. Those representation
+checks do not decide whether a rationale or evidence is substantively adequate.
+See [migration guidance](migration-0.5-to-0.5.1.md).
+
 ## Diagnostics
 
 Validators return structured diagnostics rather than only a Boolean result. Canonical diagnostic codes are defined in `standard/diagnostics.yaml` and exchanged using `schemas/diagnostic.schema.json` and `schemas/conformance-result.schema.json`.
@@ -118,7 +132,11 @@ Non-canonical information is allowed only through namespaced extensions. A confo
 
 `tests/conformance/` contains machine-readable expected outcomes for conformant, conformant-with-unknowns and non-conformant cases. Domain fixtures add expected diagnostics for instructional and pedagogical cases.
 
-The fixtures are candidate release artifacts for the future executable conformance suite. A reference validator should be built against these semantics, not used to define them retrospectively.
+The machine fixtures are executed by the candidate reference validator in CI.
+The broader domain expectations also contain hybrid and human-review findings;
+those are not all automatic decisions. Implementation code must follow the
+published semantics rather than redefine them from its own outputs. The
+independent 0.6 implementation comparison remains open.
 
 ## Semantic alignment profile (CP-08)
 
