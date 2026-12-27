@@ -1,6 +1,7 @@
 # EAI Standard
 
-**Version:** `0.5.0-candidate` (pre-1.0 candidate)  
+**Version:** `0.5.1-candidate` (pre-1.0 candidate)
+
 **Licence:** [Apache-2.0](LICENSE) for original EAI material ([scope](LICENSE-SCOPE.md))  
 **Scope:** Model-independent description of human action when AI participates in educational processes.  
 **Status:** Specification, exchange schemas and a [candidate reference validator](implementations/reference-validator/) are available. The validator only runs automatic checks. Independent implementation comparison and sector registration are not yet established.
@@ -35,6 +36,16 @@ For learner cases, **core learning action** is a learner-specific specialization
 Version 0.5 formalises **EAI Concept Positioning**: Education-native, Education-led, Shared, Technology-led and Technology-native. Positions describe where meaning comes from; they are not a quality scale. The same word may refer to different constructs and those meanings must be positioned separately.
 
 The canonical definitions, positions, relations and rules are listed in [`standard/public-interface.yaml`](standard/public-interface.yaml). See [semantic alignment](docs/semantic-alignment.md) and [migration from 0.4](docs/migration-0.4-to-0.5.md). The [original proposal](proposals/0.5-semantic-alignment/) and [dictionary](dictionary/) retain their non-normative status.
+
+## Pre-0.6 harmonization
+
+The working 0.5.1 candidate normalizes live registry metadata, validates complete
+registry files, rejects unknown skill/intervention fields and records scoped
+reasons for missing allocation detail. It adds 23 candidate operations only in
+four documented priority domains. The published 0.5.0 snapshot stays fixed.
+See [migration guidance](docs/migration-0.5-to-0.5.1.md) and the
+[current coverage view](registries/coverage/current-status.yaml). The existing
+[0.6 evaluation-scope proposal](proposals/0.6-evaluation-scope/) remains a proposal.
 
 ## What changed in 0.5
 
@@ -239,11 +250,12 @@ Use Python 3.12 (the CI version) and a Git checkout with full history:
 python -m pip install -r scripts/requirements.txt
 python scripts/validate.py
 python scripts/check_migration_0_5.py
+python scripts/check_harmonization.py
 python scripts/render_dictionary.py --check
 python scripts/build_schema_site.py
 ```
 
-These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The reference validator and independent implementation comparison remain roadmap work.
+These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The candidate reference validator executes machine checks separately; independent implementation comparison remains roadmap work.
 
 [CI results](https://github.com/E-AI-MODEL/EAI-standard/actions) | [Conformance suite](docs/conformance-suite.md)
 
@@ -252,7 +264,8 @@ These checks validate schema structure, local references, repository metadata, e
 The [EAI Standard Portal](https://e-ai-model.github.io/EAI-standard/) is a browsable view of the pinned repository sources: concepts, relations, schemas, rules, evidence, cases, adapters and versions. The [publication workflow](.github/workflows/publish-schemas.yml) generates it, validates schema references and publishes Git tags and pre-releases from the source pins. It does not add normative content. When GitHub Pages is enabled with GitHub Actions as its publishing source, the intended site is `https://e-ai-model.github.io/EAI-standard/`.
 
 - `schemas/`, `system-profiles/` and `dictionary/` serve the current candidate schema views.
-- `releases/0.5.0-candidate/` serves the 0.5 candidate views.
+- `releases/0.5.1-candidate/` serves the working candidate views.
+- `releases/0.5.0-candidate/` serves the immutable published 0.5 views.
 - `releases/0.4.0-candidate/` serves the pinned 0.4 schema views.
 
 The generated site includes the licence text, scope and attribution notices at its root and alongside the version-specific schema collections. Use the [pinned source map](schema-snapshots.json) when HTTP publication is unavailable. Version selection must follow the declared standard version, not successful validation against an arbitrary schema. A successful site build is not evidence of a live deployment; concept identifier URLs under `id/` are a separate publication concern.

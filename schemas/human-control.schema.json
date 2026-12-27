@@ -5,22 +5,105 @@
   "type": "object",
   "properties": {
     "responsible_actor": {
-      "enum": ["teacher_professional", "learner", "multiple_humans", "organisation", "unknown"]
+      "enum": [
+        "teacher_professional",
+        "learner",
+        "multiple_humans",
+        "organisation",
+        "unknown"
+      ],
+      "description": "Human or organisation assigned responsibility for the recorded control."
     },
-    "decision_authority": {"enum": ["none", "advisory", "shared", "final", "unknown"]},
-    "information_available": {"enum": ["insufficient", "partial", "sufficient", "unknown"]},
-    "timing": {"enum": ["before", "during", "after", "continuous", "multiple", "unknown"]},
-    "can_modify": {"type": ["boolean", "null"]},
-    "can_reject": {"type": ["boolean", "null"]},
-    "can_override": {"type": ["boolean", "null"]},
-    "can_stop": {"type": ["boolean", "null"]},
-    "can_rollback": {"type": ["boolean", "null"]},
-    "effectiveness": {"enum": ["demonstrated", "available_not_tested", "nominal_only", "absent", "unknown"]},
+    "decision_authority": {
+      "enum": [
+        "none",
+        "advisory",
+        "shared",
+        "final",
+        "unknown"
+      ],
+      "description": "Declared authority to advise, share or make the final decision."
+    },
+    "information_available": {
+      "enum": [
+        "insufficient",
+        "partial",
+        "sufficient",
+        "unknown"
+      ],
+      "description": "Whether the responsible human has enough information to intervene."
+    },
+    "timing": {
+      "enum": [
+        "before",
+        "during",
+        "after",
+        "continuous",
+        "multiple",
+        "unknown"
+      ],
+      "description": "When human control can be exercised relative to the action and its consequences."
+    },
+    "can_modify": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the human can modify the action; null is unresolved, not false."
+    },
+    "can_reject": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the human can reject the action; null is unresolved, not false."
+    },
+    "can_override": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the human can override the action; null is unresolved, not false."
+    },
+    "can_stop": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the human can stop the action; null is unresolved, not false."
+    },
+    "can_rollback": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the human can rollback the action; null is unresolved, not false."
+    },
+    "effectiveness": {
+      "enum": [
+        "demonstrated",
+        "available_not_tested",
+        "nominal_only",
+        "absent",
+        "unknown"
+      ],
+      "description": "Evidence state of control, distinct from the mere presence of a human."
+    },
     "evidence_refs": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Identifiers of evidence items in this case; every supplied reference must resolve."
     },
-    "notes": {"type": ["string", "null"]}
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional explanation that does not override the structured fields."
+    }
   },
   "additionalProperties": false
 }

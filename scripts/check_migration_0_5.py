@@ -20,7 +20,7 @@ def main():
     snapshots = json.loads((ROOT / "schema-snapshots.json").read_text(encoding="utf-8"))
     commit = snapshots["0.4.0-candidate"]
     before = validator(source_schemas(commit))
-    after = validator(source_schemas())
+    after = validator(source_schemas(snapshots["0.5.0-candidate"]))
     paths = [p for p in git("ls-tree", "-r", "--name-only", commit).splitlines()
              if (p.startswith("examples/") and p.endswith(".yaml"))
              or p == "system-profiles/examples/eai-extension-example.yaml"]
@@ -28,7 +28,7 @@ def main():
         raise ValueError("Missing predecessor examples")
     for path in paths:
         old = yaml.safe_load(git("show", f"{commit}:{path}"))
-        new = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
+        new = yaml.safe_load(git("show", f"{snapshots['0.5.0-candidate']}:{path}"))
         before.validate(old)
         after.validate(new)
         if new != dict(old, standard_version="0.5.0-candidate"):
@@ -36,7 +36,7 @@ def main():
         if after.is_valid(old):
             raise ValueError(f"0.5 schema unexpectedly accepts old version: {path}")
     print(f"[migration] {len(paths)} examples validated against both versions; only version changed")
-    semantic = yaml.safe_load((ROOT / "examples/semantic-alignment/meaning-split-valid.yaml").read_text(encoding="utf-8"))
+    semantic = yaml.safe_load(git("show", f"{snapshots['0.5.0-candidate']}:examples/semantic-alignment/meaning-split-valid.yaml"))
     after.validate(semantic)
     if before.is_valid(dict(semantic, standard_version="0.4.0-candidate")):
         raise ValueError("0.4 schema unexpectedly accepts 0.5 semantic fields")

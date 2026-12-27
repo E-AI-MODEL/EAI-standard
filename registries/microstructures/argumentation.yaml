@@ -1,7 +1,10 @@
-version: 0.1.0-candidate
+standard_version: 0.5.1-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
-skill:
-  id: SK-ARG
+registry_focus:
+  primary_skills: [LSK-025]
+  id: REG-MS-ARGUMENTATION
+  legacy_id: SK-ARG
   label: argumentation
   actor: learner
   description: Building, testing, structuring and justifying a reasoned position.
@@ -22,6 +25,7 @@ groups:
 
 microstructures:
   - id: MS-ARG-01
+    actor: learner
     group: ARG-G1
     label: analyse_issue
     description: Determine what the issue, question or disagreement is actually about.
@@ -31,6 +35,7 @@ microstructures:
     remediation_hint: Remove the AI framing and require a new human problem description before continuing.
 
   - id: MS-ARG-02
+    actor: learner
     group: ARG-G1
     label: distinguish_fact_and_opinion
     description: Distinguish factual claims from opinions or value statements.
@@ -40,6 +45,7 @@ microstructures:
     remediation_hint: Give fresh statements and require classification with justification.
 
   - id: MS-ARG-03
+    actor: learner
     group: ARG-G1
     label: identify_standpoint
     description: Recognise or formulate the position that is being defended.
@@ -49,6 +55,7 @@ microstructures:
     remediation_hint: Require the learner to formulate the position again without the AI wording.
 
   - id: MS-ARG-04
+    actor: learner
     group: ARG-G1
     label: formulate_explicit_thesis
     description: Formulate a clear and defensible thesis or claim.
@@ -58,6 +65,7 @@ microstructures:
     remediation_hint: Return to the issue and require two human formulations followed by a reasoned choice.
 
   - id: MS-ARG-05
+    actor: learner
     group: ARG-G1
     label: distinguish_objective_and_subjective_language
     description: Recognise relevant differences between objective presentation, subjective judgement and personal valuation.
@@ -67,6 +75,7 @@ microstructures:
     remediation_hint: Use a new passage and require evidence from the wording.
 
   - id: MS-ARG-06
+    actor: learner
     group: ARG-G1
     label: identify_implicit_assumption
     description: Make an unstated premise or assumption in a line of reasoning explicit.
@@ -76,6 +85,7 @@ microstructures:
     remediation_hint: Present a fresh argument and require the learner to complete the missing premise.
 
   - id: MS-ARG-07
+    actor: learner
     group: ARG-G2
     label: generate_main_argument
     description: Generate a reason that supports the chosen standpoint.
@@ -85,6 +95,7 @@ microstructures:
     remediation_hint: Hide prior AI suggestions and require a new argument from source material or prior knowledge.
 
   - id: MS-ARG-08
+    actor: learner
     group: ARG-G2
     label: determine_argument_relevance
     description: Judge whether an argument actually bears on the standpoint.
@@ -94,6 +105,7 @@ microstructures:
     remediation_hint: Compare one relevant and one weakly related argument and require a criterion-based choice.
 
   - id: MS-ARG-09
+    actor: learner
     group: ARG-G2
     label: identify_argument_indicator
     description: Recognise linguistic indicators that signal reasons, conclusions or argumentative relations.
@@ -103,6 +115,7 @@ microstructures:
     remediation_hint: Annotate a new short passage without AI assistance.
 
   - id: MS-ARG-10
+    actor: learner
     group: ARG-G2
     label: distinguish_argument_type
     description: Distinguish relevant types of arguments or grounds used to support a standpoint.
@@ -112,6 +125,7 @@ microstructures:
     remediation_hint: Classify fresh examples and require a short justification for each.
 
   - id: MS-ARG-11
+    actor: learner
     group: ARG-G2
     label: identify_argumentation_structure
     description: Determine how multiple arguments and subarguments relate to the standpoint and to each other.
@@ -121,6 +135,7 @@ microstructures:
     remediation_hint: Reconstruct the argument as a simple map from an unseen example.
 
   - id: MS-ARG-12
+    actor: learner
     group: ARG-G2
     label: find_supporting_example
     description: Select or construct an example that meaningfully supports or illustrates an argument.
@@ -130,6 +145,7 @@ microstructures:
     remediation_hint: Require a different example from the learner's own knowledge or context.
 
   - id: MS-ARG-13
+    actor: learner
     group: ARG-G2
     label: evaluate_source_for_argument
     description: Judge whether a source is sufficiently reliable and relevant for the claim it is used to support.
@@ -139,6 +155,7 @@ microstructures:
     remediation_hint: Compare two sources and require a reasoned selection using explicit criteria.
 
   - id: MS-ARG-14
+    actor: learner
     group: ARG-G2
     label: connect_evidence_to_standpoint
     description: Make the inferential or causal link between information and the defended standpoint explicit.
@@ -148,6 +165,7 @@ microstructures:
     remediation_hint: Require a because-therefore explanation without reusing the AI sentence.
 
   - id: MS-ARG-15
+    actor: learner
     group: ARG-G3
     label: recognise_counterargument
     description: Identify a plausible reason against the current standpoint or reasoning.
@@ -157,6 +175,7 @@ microstructures:
     remediation_hint: Use role reversal or peer perspective before allowing AI-generated counterarguments.
 
   - id: MS-ARG-16
+    actor: learner
     group: ARG-G3
     label: weigh_multiple_perspectives
     description: Consider materially different perspectives before settling or revising a judgement.
@@ -166,6 +185,7 @@ microstructures:
     remediation_hint: Require an explicit comparison table followed by a human judgement.
 
   - id: MS-ARG-17
+    actor: learner
     group: ARG-G3
     label: formulate_rebuttal
     description: Respond to a counterargument with a reasoned rebuttal rather than simple rejection.
@@ -175,6 +195,7 @@ microstructures:
     remediation_hint: Remove the AI rebuttal and require a fresh response to a similar counterargument.
 
   - id: MS-ARG-18
+    actor: learner
     group: ARG-G3
     label: recognise_fallacy_or_reasoning_error
     description: Detect a flaw in reasoning and explain why it weakens the argument.
@@ -184,6 +205,7 @@ microstructures:
     remediation_hint: Present a new example and require explanation before naming the fallacy.
 
   - id: MS-ARG-19
+    actor: learner
     group: ARG-G3
     label: test_assumption
     description: Examine whether a premise or assumption is warranted and what happens if it is false.
@@ -193,6 +215,7 @@ microstructures:
     remediation_hint: Require one supporting and one disconfirming check from the learner.
 
   - id: MS-ARG-20
+    actor: learner
     group: ARG-G3
     label: analyse_complex_reasoning
     description: Decompose a multi-step or layered line of reasoning and judge how the parts interact.
@@ -202,6 +225,7 @@ microstructures:
     remediation_hint: Reconstruct a fresh complex argument step by step before using AI analysis.
 
   - id: MS-ARG-21
+    actor: learner
     group: ARG-G4
     label: order_arguments_logically
     description: Arrange claims, reasons and responses in an order that makes the reasoning coherent.
@@ -211,6 +235,7 @@ microstructures:
     remediation_hint: Give the components unordered and require the learner to sequence and justify them.
 
   - id: MS-ARG-22
+    actor: learner
     group: ARG-G4
     label: draw_conclusion
     description: Derive a conclusion that follows from the preceding reasoning and evidence.
@@ -220,6 +245,7 @@ microstructures:
     remediation_hint: Remove the AI ending and require a new conclusion from the preceding argument only.
 
   - id: MS-ARG-23
+    actor: learner
     group: ARG-G4
     label: summarise_argumentation
     description: Compress the line of reasoning while preserving its essential structure.
@@ -229,6 +255,7 @@ microstructures:
     remediation_hint: Require an oral or written three-step summary without AI access.
 
   - id: MS-ARG-24
+    actor: learner
     group: ARG-G5
     label: motivate_personal_position
     description: Explain why the chosen position is endorsed after considering reasons and alternatives.
@@ -238,6 +265,7 @@ microstructures:
     remediation_hint: Require a brief first-person justification based on the learner's selected reasons.
 
   - id: MS-ARG-25
+    actor: learner
     group: ARG-G5
     label: formulate_substantiated_value_judgement
     description: Reach and justify a value judgement after analysing relevant reasoning, evidence and perspectives.
@@ -247,6 +275,7 @@ microstructures:
     remediation_hint: Require explicit criteria, weighting and a fresh judgement on a related case.
 
   - id: MS-ARG-26
+    actor: learner
     group: ARG-G5
     label: explain_how_position_was_formed
     description: Reconstruct the path from information and arguments to the final standpoint.
@@ -256,6 +285,7 @@ microstructures:
     remediation_hint: Reconstruct the decision path from notes, sources or a fresh related task.
 
   - id: MS-ARG-27
+    actor: learner
     group: ARG-G5
     label: reflect_on_argumentation_process
     description: Evaluate the reasoning process, including difficulty, strategy, revision and remaining uncertainty.

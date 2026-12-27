@@ -1,0 +1,696 @@
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-candidate
+status: candidate_status
+baseline_audit: skill-microstructure-coverage.yaml
+interpretation: Coverage is a development status, not conformance or empirical validation. An empty microstructure_refs
+  list means no new item-level mapping was added in this round; earlier bundle-level coverage remains in the baseline
+  and resolution log.
+skills:
+- skill_ref: TSK-001
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-002
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-003
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-004
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-02
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-005
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-02
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-006
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-03
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-007
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-008
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-009
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-010
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-020
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-021
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-022
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-023
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-024
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-025
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-026
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-030
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-031
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-032
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-033
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-034
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-035
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-036
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-040
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-041
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-042
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-043
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-044
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-045
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-046
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-050
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-051
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-02
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-052
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-03
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-053
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-054
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: TSK-055
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-056
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-057
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-060
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-061
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-062
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-063
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-064
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-065
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-066
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-067
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-068
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-070
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-071
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-072
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-073
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-080
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-081
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-082
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-083
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: TSK-084
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-001
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-002
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-003
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-004
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-005
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-010
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-011
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-012
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-013
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-014
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-015
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-016
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-017
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-020
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-021
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-02
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-022
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-03
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-023
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-024
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-01
+  - MS-LRP-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-025
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-026
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-027
+  coverage: partial
+  microstructure_refs:
+  - MS-LRP-06
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-028
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement; ethical reasoning is not treated as covered by a generic choice
+    operation.
+- skill_ref: LSK-029
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-030
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-031
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-032
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-033
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-034
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-040
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-041
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-042
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-043
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-044
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-045
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-046
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-047
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-048
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-050
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-051
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-052
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-053
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-054
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-055
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-056
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-060
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-01
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-061
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-06
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-062
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-02
+  - MS-LIQ-03
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-063
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-07
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-064
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-03
+  - MS-LIQ-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-065
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-04
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-066
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-067
+  coverage: partial
+  microstructure_refs:
+  - MS-LIQ-05
+  rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
+- skill_ref: LSK-070
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-071
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-072
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: LSK-073
+  coverage: deep
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-001
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-002
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-003
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-004
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-005
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-006
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-007
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-008
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-009
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-010
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-011
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-012
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-013
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-014
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-015
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-016
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-017
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-018
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-019
+  coverage: none
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-020
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-021
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-022
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-023
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.
+- skill_ref: AIS-024
+  coverage: partial
+  microstructure_refs: []
+  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
+    baseline basis for this skill.

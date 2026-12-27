@@ -1,0 +1,115 @@
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-TEACHER-DESIGN
+  label: task_and_evidence_design
+  actor: teacher_professional
+  primary_skills:
+  - TSK-001
+  - TSK-003
+  - TSK-004
+  - TSK-005
+  - TSK-006
+  - TSK-007
+  - TSK-008
+  - TSK-010
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
+    in task and evidence design.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps. Their exact boundaries
+    have not been independently or empirically validated. No effectiveness, automatic protection or complete skill
+    coverage is claimed.
+groups:
+- id: TDE-G1
+  label: task_and_evidence_design
+microstructures:
+- id: MS-TDE-01
+  group: TDE-G1
+  actor: teacher_professional
+  label: select_goal_and_content
+  description: Select the intended human capability and the content needed to practise it.
+  ai_takeover_risk: AI-generated activity content silently replaces the intended goal.
+  observable_signal: Success is described only as finishing the activity.
+  diagnostic_prompt: Which human capability must this content let the learner practise?
+  remediation_hint: Restate the goal and remove content that does not serve it.
+  relations:
+  - type: contributes_to
+    target: TSK-001
+  - type: contributes_to
+    target: TSK-003
+- id: MS-TDE-02
+  group: TDE-G1
+  actor: teacher_professional
+  label: sequence_task_dependencies
+  description: Choose tasks and their order from the human operations and prerequisites they require.
+  ai_takeover_risk: A generated sequence is accepted because it appears coherent.
+  observable_signal: The teacher cannot explain why one step must precede another.
+  diagnostic_prompt: Which prerequisite makes this order necessary?
+  remediation_hint: Map the prerequisite operations before selecting the sequence.
+  relations:
+  - type: contributes_to
+    target: TSK-004
+  - type: contributes_to
+    target: TSK-005
+- id: MS-TDE-03
+  group: TDE-G1
+  actor: teacher_professional
+  label: design_varied_practice
+  description: Choose practice variations that elicit the target operation rather than recognition of a repeated
+    answer.
+  ai_takeover_risk: AI generates superficial variants that preserve the same answer route.
+  observable_signal: Correct responses depend on repeated wording or copied patterns.
+  diagnostic_prompt: What changes between items, and which operation must remain human?
+  remediation_hint: Vary a meaningful condition and inspect the resulting human action.
+  relations:
+  - type: contributes_to
+    target: TSK-006
+- id: MS-TDE-04
+  group: TDE-G1
+  actor: teacher_professional
+  label: locate_support_and_handback
+  description: Specify where support may assist and where the learner must resume the intended operation.
+  ai_takeover_risk: AI supplies the decisive operation while support is described only as a hint.
+  observable_signal: No point for reducing support or observing resumed execution is specified.
+  diagnostic_prompt: Where must the learner continue without that assistance?
+  remediation_hint: State a handback point and a subsequent human performance.
+  relations:
+  - type: contributes_to
+    target: TSK-007
+  - type: contributes_to
+    target: TSK-008
+- id: MS-TDE-05
+  group: TDE-G1
+  actor: teacher_professional
+  label: design_claim_matched_observation
+  description: Build an observation opportunity whose task and support conditions fit the intended claim.
+  ai_takeover_risk: A polished final artifact is the only planned evidence.
+  observable_signal: The task cannot distinguish AI production from the learner performing the target operation.
+  diagnostic_prompt: Which observation could distinguish supported output from human performance?
+  remediation_hint: Add a scoped performance opportunity and record its support conditions.
+  relations:
+  - type: contributes_to
+    target: TSK-010
+relations:
+- type: contributes_to
+  target: TSK-001
+- type: contributes_to
+  target: TSK-003
+- type: contributes_to
+  target: TSK-004
+- type: contributes_to
+  target: TSK-005
+- type: contributes_to
+  target: TSK-006
+- type: contributes_to
+  target: TSK-007
+- type: contributes_to
+  target: TSK-008
+- type: contributes_to
+  target: TSK-010
+boundary_notes:
+- Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
+  action is the same.
+- Select operations only where they distinguish materially different allocation, evidence or handback conditions.

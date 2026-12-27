@@ -243,7 +243,10 @@ def test_profile_dispatch(canon):
     assert validate_case(declaration, "CP-06", canon)["conformance"] == "non_conformant"
     doc = yaml.safe_load((DEFAULT_ROOT / "adapters/edi-2.0/adapter.yaml").read_text())
     out = validate_case(doc, "CP-04", canon)
-    assert out["conformance"] == "conformant" and out["information_state"] == "contains_unknowns"
+    assert out["conformance"] == "conformant" and out["information_state"] == "complete"
+    doc["standard_version"] = "0.5.0-candidate"
+    assert validate_case(doc, "CP-04", canon)["information_state"] == "contains_unknowns"
+    doc["standard_version"] = canon.version
     doc["source_elements"].append(doc["source_elements"][0])
     assert "refval:source_partition_invalid" in codes(validate_case(doc, "CP-04", canon))
     skill = yaml.safe_load((DEFAULT_ROOT / "registries/skills/ai-interaction.yaml").read_text())["skills"][0]

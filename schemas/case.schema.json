@@ -15,32 +15,38 @@
   "properties": {
     "id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Stable identifier for this artifact or referenced registry entry."
     },
     "standard_version": {
-      "const": "0.5.0-candidate"
+      "const": "0.5.1-candidate",
+      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
     },
     "context": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Concrete circumstances needed to interpret the intended human action."
     },
     "goal": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Intended learning or professional outcome, distinct from merely producing an artifact."
     },
     "process_positions": {
       "type": "array",
       "minItems": 1,
       "items": {
         "$ref": "#/$defs/processPosition"
-      }
+      },
+      "description": "Positions in the source process or educational model used by the case."
     },
     "primary_process_position": {
       "type": [
         "string",
         "null"
       ],
-      "minLength": 1
+      "minLength": 1,
+      "description": "Optional narrative anchor; does not suppress other active process positions."
     },
     "actors": {
       "type": "array",
@@ -182,9 +188,63 @@
                     null
                   ],
                   "description": "Learner-only specialization of this same core action; null preserves an unresolved designation. Omission does not imply either kind."
+                },
+                "decomposition": {
+                  "description": "Records why smaller operations are supplied, unnecessary at this scope, unresolved or not assessed. A declaration is not a substantive review.",
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "rationale"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "provided",
+                        "not_needed",
+                        "unknown",
+                        "not_assessed"
+                      ]
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "decomposition": {
+                        "properties": {
+                          "status": {
+                            "const": "provided"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "decomposition"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "microstructures"
+                    ],
+                    "properties": {
+                      "microstructures": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              ]
             }
           }
         },
@@ -222,7 +282,8 @@
             }
           }
         ]
-      }
+      },
+      "description": "Human roles and their contextual actions; technical system capabilities belong in system profiles."
     },
     "claim_type": {
       "enum": [
@@ -232,13 +293,15 @@
         "retention",
         "transfer",
         "none"
-      ]
+      ],
+      "description": "Kind of claim being considered. This label does not establish that the evidence supports it."
     },
     "evidence_items": {
       "type": "array",
       "items": {
         "$ref": "evidence-item.schema.json"
-      }
+      },
+      "description": "Supplied observations. An empty list supplies no human-performance evidence."
     },
     "human_control": {
       "oneOf": [
@@ -248,26 +311,30 @@
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Recorded control information; null means no assessment supplied, not absence of control."
     },
     "unknowns": {
       "type": "array",
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "description": "Explicit material unknowns; an empty list does not prove that the case is fully known."
     },
     "extensions": {
       "type": "array",
       "items": {
         "$ref": "extension.schema.json"
-      }
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
     },
     "notes": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "Additional explanation that does not override the structured fields."
     },
     "concept_meanings": {
       "description": "Distinct concept meanings where interpretation depends on the human, educational or technical boundary. Not a quality scale.",

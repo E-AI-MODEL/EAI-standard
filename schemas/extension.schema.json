@@ -3,7 +3,10 @@
   "$id": "https://e-ai-model.github.io/EAI-standard/schemas/extension.schema.json",
   "title": "EAI Namespaced Extension",
   "type": "object",
-  "required": ["namespace", "data"],
+  "required": [
+    "namespace",
+    "data"
+  ],
   "properties": {
     "namespace": {
       "type": "string",
@@ -11,9 +14,26 @@
       "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
       "description": "Globally unique URI namespace controlled by the extension publisher. The pattern makes URI-scheme presence an asserted structural constraint even in validators that treat JSON Schema format as annotation."
     },
-    "version": {"type": ["string", "null"]},
-    "schema": {"type": ["string", "null"], "format": "uri"},
-    "data": {"type": "object", "additionalProperties": true}
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Revision of the extension format, not the EAI Standard release."
+    },
+    "schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Optional URI identifying a contract for the extension data."
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Publisher-defined content preserved within this extension namespace."
+    }
   },
   "additionalProperties": false
 }

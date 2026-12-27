@@ -3,33 +3,99 @@
   "$id": "https://e-ai-model.github.io/EAI-standard/schemas/remediation.schema.json",
   "title": "EAI Remediation Registry Entry",
   "type": "object",
-  "required": ["id", "label", "purpose", "pattern"],
+  "required": [
+    "id",
+    "label",
+    "purpose",
+    "pattern"
+  ],
   "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "label": {"type": "string", "minLength": 1},
-    "purpose": {"type": "string", "minLength": 1},
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for this artifact or referenced registry entry.",
+      "pattern": "^REM-[0-9]{2}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the operation or artifact."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What this intervention is intended to make possible; not a demonstrated effect."
+    },
     "applies_to": {
       "oneOf": [
-        {"enum": ["teacher_professional", "learner", "multiple_humans"]},
+        {
+          "enum": [
+            "teacher_professional",
+            "learner",
+            "multiple_humans"
+          ]
+        },
         {
           "type": "array",
-          "items": {"enum": ["teacher_professional", "learner", "multiple_humans"]},
+          "items": {
+            "enum": [
+              "teacher_professional",
+              "learner",
+              "multiple_humans"
+            ]
+          },
           "uniqueItems": true
         }
-      ]
+      ],
+      "description": "Human actors for whom this reusable entry may be relevant."
     },
     "trigger": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Declared circumstances in which the intervention may be considered."
     },
     "pattern": {
       "type": "array",
       "minItems": 2,
-      "items": {"type": "string", "minLength": 1}
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Ordered intervention steps; contextual selection and human judgement remain necessary."
     },
-    "required_end_state": {"type": "string"},
-    "evidence_type": {"type": "string"},
-    "notes": {"type": ["string", "array"]}
+    "required_end_state": {
+      "type": "string",
+      "description": "Intended observable condition after the intervention."
+    },
+    "evidence_type": {
+      "type": "string",
+      "description": "Canonical evidence type for the supplied observation or intervention."
+    },
+    "notes": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "description": "Additional explanation that does not override the structured fields."
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "extension.schema.json"
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

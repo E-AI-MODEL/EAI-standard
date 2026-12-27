@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/schemas/registry.schema.json",
+  "title": "EAI Supporting Registry Document",
+  "description": "Non-normative registry container. Source content and historical audit files have separate lifecycles.",
+  "type": "object",
+  "required": [
+    "standard_version",
+    "artifact_version",
+    "status"
+  ],
+  "properties": {
+    "artifact_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Revision of this supporting artifact, independent of the standard release."
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Declared language of this supporting registry."
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Declared scope of this supporting registry."
+    },
+    "standard_version": {
+      "const": "0.5.1-candidate",
+      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
+    },
+    "status": {
+      "const": "candidate",
+      "description": "Declared candidate lifecycle or observation state, as defined by this field\u2019s allowed values."
+    },
+    "actor": {
+      "enum": [
+        "learner",
+        "teacher_professional",
+        "multiple_humans"
+      ],
+      "description": "Human actor performing the operation, not the AI tool."
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Declared principles of this supporting registry."
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Declared constraints of this supporting registry."
+    },
+    "boundary_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Declared boundary notes of this supporting registry."
+    },
+    "registry_focus": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "actor",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "enum": [
+            "learner",
+            "teacher_professional",
+            "multiple_humans"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(TSK|LSK|AIS)-[0-9]{3}$"
+          }
+        },
+        "legacy_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Earlier bundle/focus identifier retained for migration; not a current skill identifier."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Declared registry focus of this supporting registry."
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Explicit typed links; a relation does not redefine its target."
+    },
+    "scientific_status": {
+      "type": "object",
+      "required": [
+        "classification",
+        "statement"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_claims": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^CLM-[0-9]{3}$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Declared scientific status of this supporting registry."
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Declared families of this supporting registry."
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Declared groups of this supporting registry."
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "extension.schema.json"
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "skill.schema.json"
+      },
+      "description": "Declared skills of this supporting registry."
+    },
+    "microstructures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "microstructure.schema.json"
+      },
+      "description": "Declared microstructures of this supporting registry."
+    },
+    "interventions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "remediation.schema.json"
+      },
+      "description": "Declared interventions of this supporting registry."
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "skills",
+        "families",
+        "language"
+      ]
+    },
+    {
+      "required": [
+        "microstructures",
+        "groups",
+        "registry_focus"
+      ]
+    },
+    {
+      "required": [
+        "interventions"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

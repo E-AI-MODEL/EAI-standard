@@ -3,25 +3,89 @@
   "$id": "https://e-ai-model.github.io/EAI-standard/schemas/skill.schema.json",
   "title": "EAI Skill Registry Entry",
   "type": "object",
-  "required": ["id", "family", "label", "description"],
+  "required": [
+    "id",
+    "family",
+    "label",
+    "description"
+  ],
   "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "family": {"type": "string", "minLength": 1},
-    "label": {"type": "string", "minLength": 1},
-    "description": {"type": "string", "minLength": 1},
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for this artifact or referenced registry entry.",
+      "pattern": "^(TSK|LSK|AIS)-[0-9]{3}$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the family declared in the containing skill registry."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the operation or artifact."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bounded definition; does not establish educational effectiveness."
+    },
     "applies_to": {
       "type": "array",
-      "items": {"enum": ["teacher_professional", "learner", "multiple_humans"]},
-      "uniqueItems": true
+      "items": {
+        "enum": [
+          "teacher_professional",
+          "learner",
+          "multiple_humans"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Human actors for whom this reusable entry may be relevant."
     },
     "observable_examples": {
       "type": "array",
-      "items": {"type": "string", "minLength": 1},
-      "uniqueItems": true
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Illustrative observable human actions; not automatic classification criteria."
     },
-    "microstructure_registry": {"type": "string"},
-    "status": {"enum": ["candidate", "stable", "deprecated"]},
-    "notes": {"type": ["string", "array"]}
+    "microstructure_registry": {
+      "type": "string",
+      "description": "Optional path to a reusable decomposition; absence does not mean complete coverage."
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "stable",
+        "deprecated"
+      ],
+      "description": "Declared candidate lifecycle or observation state, as defined by this field’s allowed values."
+    },
+    "notes": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "description": "Additional explanation that does not override the structured fields."
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "extension.schema.json"
+      },
+      "description": "Additional data held under a publisher-controlled URI namespace."
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

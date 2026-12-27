@@ -1,0 +1,101 @@
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-TEACHER-ASSESS
+  label: assessment_and_evidence_judgement
+  actor: teacher_professional
+  primary_skills:
+  - TSK-050
+  - TSK-051
+  - TSK-052
+  - TSK-053
+  - TSK-054
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
+    in assessment and evidence judgement.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps. Their exact boundaries
+    have not been independently or empirically validated. No effectiveness, automatic protection or complete skill
+    coverage is claimed.
+groups:
+- id: TAE-G1
+  label: assessment_and_evidence_judgement
+microstructures:
+- id: MS-TAE-01
+  group: TAE-G1
+  actor: teacher_professional
+  label: define_bounded_assessment_claim
+  description: Specify whose performance is being judged, which action and which support conditions the claim covers.
+  ai_takeover_risk: AI supplies a generic mastery label without specifying the observed human action.
+  observable_signal: The teacher cannot state which performance the judgement concerns.
+  diagnostic_prompt: What exactly are you judging, for whom and under which support conditions?
+  remediation_hint: Restate the claim before inspecting the AI score.
+  relations:
+  - type: contributes_to
+    target: TSK-050
+- id: MS-TAE-02
+  group: TAE-G1
+  actor: teacher_professional
+  label: inspect_original_performance
+  description: Inspect the original learner performance and separate it from AI edits, summaries and interpretations.
+  ai_takeover_risk: The AI summary replaces inspection of the original performance.
+  observable_signal: The judgement cites only the generated summary.
+  diagnostic_prompt: Which original observation supports that interpretation?
+  remediation_hint: Reopen the original work and identify the observed action.
+  relations:
+  - type: contributes_to
+    target: TSK-051
+- id: MS-TAE-03
+  group: TAE-G1
+  actor: teacher_professional
+  label: compare_evidence_sources
+  description: Compare sources for relevance, independence, support conditions and disagreement before combining
+    them.
+  ai_takeover_risk: Repeated AI summaries of one observation appear to be several independent sources.
+  observable_signal: The same underlying performance is counted more than once.
+  diagnostic_prompt: Which sources are independent, and where do they disagree?
+  remediation_hint: Group repeated sources by origin and retain unresolved disagreement.
+  relations:
+  - type: contributes_to
+    target: TSK-052
+- id: MS-TAE-04
+  group: TAE-G1
+  actor: teacher_professional
+  label: apply_quality_criteria
+  description: Apply stated criteria to specific features of the original performance and explain the judgement.
+  ai_takeover_risk: AI assigns a score and supplies the criteria after the decision.
+  observable_signal: The teacher cannot connect a criterion to a feature of the work.
+  diagnostic_prompt: Which feature meets or fails which criterion?
+  remediation_hint: Judge a selected feature without the AI score, then compare.
+  relations:
+  - type: contributes_to
+    target: TSK-053
+- id: MS-TAE-05
+  group: TAE-G1
+  actor: teacher_professional
+  label: bound_mastery_decision
+  description: Decide what the available human evidence supports, distinguishing supported performance, independence,
+    retention and transfer.
+  ai_takeover_risk: An assisted product is treated as independent or durable mastery.
+  observable_signal: The judgement is broader than the conditions under which performance was observed.
+  diagnostic_prompt: What does this evidence establish, and what remains untested?
+  remediation_hint: Narrow the judgement or arrange a fitting independent performance.
+  relations:
+  - type: contributes_to
+    target: TSK-054
+relations:
+- type: contributes_to
+  target: TSK-050
+- type: contributes_to
+  target: TSK-051
+- type: contributes_to
+  target: TSK-052
+- type: contributes_to
+  target: TSK-053
+- type: contributes_to
+  target: TSK-054
+boundary_notes:
+- Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
+  action is the same.
+- Select operations only where they distinguish materially different allocation, evidence or handback conditions.

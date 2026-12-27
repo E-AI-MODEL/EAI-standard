@@ -4,7 +4,7 @@
 
 dictionary: EAI Dictionary
 status: non_normative
-standard_version: 0.5.0-candidate
+standard_version: 0.5.1-candidate
 edition: concept
 author: Hans Visser / EAI
 source_editions:
