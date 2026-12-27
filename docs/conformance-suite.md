@@ -69,6 +69,10 @@ See `docs/validator-core-contract.md` for the implementation boundary.
 
 The specification-side fixture gate is satisfied: the machine-rule matrix contains no required `pending` entries.
 
-The implementation-side gate remains open until validator software executes the complete matrix and reproduces the expected schema validity, conformance, information state and diagnostics in CI. A green specification matrix is therefore permission to implement against a bounded contract, not evidence that a reference validator already passes it.
+The candidate reference validator runs the complete machine-rule fixture matrix in [CI](../.github/workflows/validate.yml). Its [fixture runner](../implementations/reference-validator/run_fixtures.py) checks schema validity, conformance, information state and diagnostics against the expected results. CI also runs the validator's regression tests. A passing run shows that this implementation agrees with the published machine fixtures for that commit.
+
+This does not show that the full profile was reviewed. A passing automatic result does not decide the remaining parts of hybrid rules or any rules reserved for human review. See [Reading a passing result](../implementations/reference-validator/README.md#reading-a-passing-result).
+
+The 0.6 interoperability gate is separate: two independent implementations must represent the same cases and obtain compatible results against the published suite. The reference validator's CI run does not satisfy that gate.
 
 A release should be blocked if a change to canonical semantics causes an unexplained change in expected conformance behaviour. Intentional breaking candidate changes before 1.0 must update expected fixtures, migration guidance and `CHANGELOG.md` together.
