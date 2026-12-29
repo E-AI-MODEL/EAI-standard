@@ -14,6 +14,7 @@ All notable changes to the EAI Standard are recorded here.
 - Document schema fields and update validator implementation reporting. The existing 0.6 canonical evaluation-scope proposal remains unadopted; detailed coverage stays in the validator namespace.
 - Add historical and current migration/regression checks to CI. See `docs/migration-0.5-to-0.5.1.md` for the intentional candidate contract changes and consumer impact.
 - Add a non-canonical draft that annotates all 38 rules with artifact applicability and the profile requirements that check them (`proposals/0.6-evaluation-scope/applicability-draft.yaml`), with a CI check. It shows 14 rules no profile requirement checks, 6 profile requirements that check no rule, and two artifact types without a schema.
+- Propose resolutions for those gaps in the 0.6 evaluation-scope proposal: rules that no profile requirement checks become profile-independent, `evaluation_scope` also reports profile requirements that check no rule, and implementations use the candidate declaration from `proposals/intent-exchange/`. Context overlays still lack a contract, so `EAI-R015` remains undetermined.
 
 ## Earlier implementation changes after the 0.5.0 pin
 

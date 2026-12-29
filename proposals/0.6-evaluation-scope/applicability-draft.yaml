@@ -15,14 +15,26 @@ artifact_types:
   adapter: A source-preserving model adapter (schemas/adapter.schema.json).
   registry_item: A reusable skill, microstructure or remediation pattern (registry, skill, microstructure and remediation schemas).
   protection_assessment: A protection assessment, standalone or embedded in a case core action (schemas/protection-assessment.schema.json).
-  implementation: A system or validator and what it declares or claims about conformance. No canonical declaration schema exists yet.
+  implementation: "A system or validator and what it declares or claims about conformance. Candidate contract: proposals/intent-exchange/implementation-declaration.schema.json (non-canonical)."
   context_overlay: An overlay for level, age, subject, curriculum or jurisdiction (non-canonical context layer). No canonical schema exists yet.
 
 fields:
   applies_to: Artifact types the rule can apply to. Outside these, report not_applicable.
   when: Optional condition inside the artifact. If the condition is structurally absent, the rule is not_applicable for that artifact; if it cannot be established, report applicability_undetermined.
-  profile_checks: Profile requirement keys (profile:key) from standard/conformance-profiles.yaml that check part or all of the rule.
+  profile_checks: Profile requirement keys (profile:key) from standard/conformance-profiles.yaml that check part or all of the rule. An empty list makes the rule profile-independent (see below).
   confidence: clear, or uncertain with a note on what needs a decision.
+
+resolutions:
+  profile_independent_rules: >-
+    A rule that no profile requirement checks applies wherever its artifact type and condition apply,
+    under every profile. It is reported by its executability class (decided, hybrid_judgement_not_supplied
+    or human_review_not_supplied) and never as not_required_by_profile.
+  requirements_without_rule: >-
+    A profile requirement that checks no rule is reported in evaluation_scope under requirements_decided or
+    requirements_not_decided, keyed profile:key. They are listed below under profile_requirements_without_rule.
+  missing_contracts: >-
+    implementation uses the candidate implementation declaration from the intent-exchange proposal.
+    context_overlay has no contract yet, so EAI-R015 stays applicability_undetermined until one exists.
 
 rules:
   - id: EAI-R001
@@ -32,8 +44,8 @@ rules:
   - id: EAI-R002
     applies_to: [case]
     profile_checks: [CP-01:at_least_one_process_position]
-    confidence: uncertain
-    note: Adapters also carry process terminology, but preserving it is covered by EAI-R014. Decide whether EAI-R002 applies to adapters too.
+    confidence: clear
+    note: Applies to cases only; an adapter's preservation of source terminology is EAI-R014.
   - id: EAI-R003
     applies_to: [case, registry_item]
     profile_checks: [CP-01:at_least_one_core_action_or_unknown_marker, CP-05:registry_item_not_globally_core]
@@ -50,8 +62,8 @@ rules:
   - id: EAI-R006
     applies_to: [case]
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it, although CP-08 task_density_not_output_volume_or_universal_percentage covers a related point for EAI-R036.
+    confidence: clear
+    note: Profile-independent. CP-08 task_density_not_output_volume_or_universal_percentage covers the related point for EAI-R036.
   - id: EAI-R007
     applies_to: [case]
     when: The case makes a claim other than none.
@@ -66,8 +78,8 @@ rules:
     applies_to: [case]
     when: The case records human control or claims professional judgement.
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it; EAI-D009 exists as a diagnostic.
+    confidence: clear
+    note: Profile-independent; diagnosed with EAI-D009.
   - id: EAI-R010
     applies_to: [case]
     when: AI materially performed or obscured a core action and a mastery or professional-judgement claim is made.
@@ -77,8 +89,8 @@ rules:
     applies_to: [case, registry_item]
     when: Remediation is referenced or described.
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it. Decide whether remediation registry items are in scope.
+    confidence: clear
+    note: Profile-independent. Remediation registry items are in scope because a remediation pattern must itself end in new human evidence.
   - id: EAI-R012
     applies_to: [case, adapter, registry_item, protection_assessment]
     profile_checks: [CP-02:unknowns_preserved, CP-03:unknown_coerced_to_judgement, CP-07:unknowns_preserved, CP-08:unknowns_preserved]
@@ -87,8 +99,8 @@ rules:
     applies_to: [case]
     when: The situation involves more than one human actor.
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it.
+    confidence: clear
+    note: Profile-independent.
   - id: EAI-R014
     applies_to: [adapter]
     profile_checks: [CP-04:source_elements, CP-04:original_source_labels, CP-04:retained_unmapped_elements, CP-04:silent_source_element_deletion, CP-04:source_terminology_replacement]
@@ -97,28 +109,29 @@ rules:
     applies_to: [context_overlay]
     profile_checks: []
     confidence: uncertain
-    note: Context overlays have no canonical schema or profile, so a validator cannot type the artifact.
+    note: Remaining open point. Context overlays have no contract or profile, so a validator cannot type the artifact; report applicability_undetermined until an overlay contract exists. context/eu-regulatory-protection.yaml is a possible starting point.
   - id: EAI-R016
     applies_to: [implementation]
     profile_checks: []
-    confidence: uncertain
-    note: rule-executability.yaml already says this needs an implementation-declaration contract that does not exist yet.
+    when: An implementation declaration or conformance claim is supplied.
+    confidence: clear
+    note: Profile-independent. The candidate declaration has no field for aggregate-score dependence, so the rule stays hybrid and is reported as hybrid_judgement_not_supplied until review input or a field exists.
   - id: EAI-R017
     applies_to: [case]
     when: A claim depends on the degree of human independence.
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it.
+    confidence: clear
+    note: Profile-independent.
   - id: EAI-R018
     applies_to: [case]
     profile_checks: []
-    confidence: uncertain
-    note: SHOULD rule; no profile requirement checks it.
+    confidence: clear
+    note: Profile-independent SHOULD rule.
   - id: EAI-R019
     applies_to: [case]
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it.
+    confidence: clear
+    note: Profile-independent.
   - id: EAI-R020
     applies_to: [case, adapter, registry_item, protection_assessment]
     profile_checks: [CP-02:explicit_canonical_ai_actions, CP-05:stable_item_identifier]
@@ -135,24 +148,25 @@ rules:
   - id: EAI-R023
     applies_to: [case, implementation]
     profile_checks: []
-    confidence: uncertain
-    note: rule-executability.yaml notes that treating an AI action as inherently permitted is implementation behaviour without a canonical field.
+    confidence: clear
+    note: Profile-independent. For an implementation it needs review input, because the candidate declaration has no field for how AI actions are treated.
   - id: EAI-R024
     applies_to: [case]
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it.
+    confidence: clear
+    note: Profile-independent.
   - id: EAI-R025
     applies_to: [case]
     when: The case concerns learner vulnerability, wellbeing, relational meaning or sensitive pedagogical judgement.
     profile_checks: []
-    confidence: uncertain
-    note: Human-review rule; no profile requirement checks it.
+    confidence: clear
+    note: Profile-independent human-review rule.
   - id: EAI-R026
     applies_to: [implementation]
     profile_checks: []
-    confidence: uncertain
-    note: Concerns claims about conformance; no declaration contract exists yet.
+    when: An implementation declaration or conformance claim is supplied.
+    confidence: clear
+    note: Profile-independent. Effectiveness claims are not a declaration field, so the rule needs review input.
   - id: EAI-R027
     applies_to: [case]
     profile_checks: [CP-01:context, CP-01:actor, CP-01:each_core_action_references_its_relevant_process_position_or_positions, CP-01:core_action_interpretable_through_context_goal_actor_and_process_position]
@@ -205,5 +219,23 @@ rules:
     applies_to: [case]
     when: AI contributes materially to a product and a claim about human thinking or learning is made.
     profile_checks: []
-    confidence: uncertain
-    note: No profile requirement checks it.
+    confidence: clear
+    note: Profile-independent.
+
+profile_requirements_without_rule:
+  - key: CP-05:human_readable_label
+    applies_to: [registry_item]
+  - key: CP-05:definition_or_description
+    applies_to: [registry_item]
+  - key: CP-06:structured_diagnostics
+    applies_to: [implementation]
+    contract_field: structured_diagnostics
+  - key: CP-06:declared_standard_version
+    applies_to: [implementation]
+    contract_field: standard_version
+  - key: CP-06:declared_unsupported_optional_semantics
+    applies_to: [implementation]
+    contract_field: unsupported_optional_semantics
+  - key: CP-06:protection_assessment_schema_support
+    applies_to: [implementation]
+    contract_field: protection_assessment_schema_support
