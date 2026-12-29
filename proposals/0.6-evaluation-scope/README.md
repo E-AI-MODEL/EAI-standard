@@ -60,17 +60,37 @@ Add an optional object to `schemas/conformance-result.schema.json`:
         },
         "additionalProperties": false
       }
+    },
+    "requirements_decided": {
+      "type": "array", "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^CP-[0-9]{2}:[a-z0-9_]+$"}
+    },
+    "requirements_not_decided": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requirement", "reason"],
+        "properties": {
+          "requirement": {"type": "string", "pattern": "^CP-[0-9]{2}:[a-z0-9_]+$"},
+          "reason": {"enum": ["evaluation_stopped", "not_supported", "not_applicable",
+                              "not_required_by_profile", "applicability_undetermined"]}
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false
 }
 ```
 
+`requirements_decided` and `requirements_not_decided` cover only profile requirements that check no rule (for example CP-06 `structured_diagnostics`). Every other profile requirement is reported through the rule it checks.
+
 Proposed normative text for `standard/conformance-profiles.yaml` (`result_model`):
 
 - Every CP-06 result MUST include `evaluation_scope`. A `conformant` result for any other profile MUST include it when a requirement of that profile remains undecided or its applicability cannot be established. If it is not known whether an undecided rule is required, the result MUST include the field. A consumer MUST NOT treat such a pass as full-profile approval.
 - `completed` describes whether the validation run reached the end of its checks without stopping early. It does not mean all rules were decided. A completed run can still leave professional judgements open.
 - When `evaluation_scope` is present, `rules_decided` and the rules in `rules_not_decided` MUST together list every rule in `standard/rule-executability.yaml` for the declared standard version, each exactly once.
+- When `evaluation_scope` is present, `requirements_decided` and the requirements in `requirements_not_decided` MUST together list every profile requirement that checks no rule, each exactly once.
 - A validator MUST NOT list a rule under `rules_decided` when it evaluated only the deterministic part of a hybrid rule.
 - Classify each rule using the [scope rules below](#applicability-and-profile-scope). A rule, or a separately scoped requirement within it, cannot be called decided simply because the validator supports it or performed a structural check.
 - `evaluation_scope` does not change `conformance` or `information_state`. It states their coverage.
@@ -180,6 +200,8 @@ An implementation should first determine whether a rule applies to the artifact,
 | The selected profile requires a judgement, but review input is missing. | `hybrid_judgement_not_supplied` or `human_review_not_supplied` | Under CP-03 a structural pass does not decide whether the evidence shows independent mastery. |
 | Available information is insufficient to determine applicability. | `applicability_undetermined` | Do not call a rule irrelevant simply because the facts needed to decide applicability are missing. |
 
+A rule that no profile requirement checks is **profile-independent**: it applies wherever its artifact type and condition apply, under every profile, and is reported by its executability class (`rules_decided`, `hybrid_judgement_not_supplied` or `human_review_not_supplied`). It is never `not_required_by_profile`. This keeps CP-06 meaningful: a rule that no profile names cannot fall outside every profile.
+
 For a rule with several checks, `rules_decided` means all checks required for that rule by the selected profile have been decided. A check outside the selected profile does not prevent that. If an in-profile check remains open, report the rule under `rules_not_decided`; a structural check alone cannot close a hybrid rule. Use `not_required_by_profile` for the whole-rule entry only if no check of that rule is required by the selected profile and the rule was not decided. A rule blocked by early termination or missing implementation support is not thereby irrelevant.
 
 **Before canonisation:** the versioned rule and profile definitions must establish artifact applicability and any profile-specific checks. Prefer annotating the authoritative definitions over maintaining a separate, manually synchronised matrix. The 0.6 result contract must test exact-once rule coverage and reject mutually inconsistent status combinations. The present document does not supply or freeze a complete applicability mapping.
@@ -188,11 +210,13 @@ For a rule with several checks, `rules_decided` means all checks required for th
 
 [`applicability-draft.yaml`](applicability-draft.yaml) annotates all 38 rules with the artifact types they apply to, an optional condition, and the profile requirements that check them. It is a test of the approach above, not a mapping to freeze: nothing in it is canonical. [`check_applicability_draft.py`](check_applicability_draft.py) fails when a rule is missing or duplicated, or when an artifact type or profile requirement does not exist, and runs in CI.
 
-Result: 23 rules annotate clearly, 15 are marked uncertain. The draft makes three gaps visible that need a decision before canonisation:
+The first version of the draft showed three gaps. The draft now records a proposed resolution for each; the checker fails if one of them stops holding:
 
-1. **14 rules are checked by no profile requirement:** `EAI-R006`, `R009`, `R011`, `R013`, `R015`, `R016`, `R017`, `R018`, `R019`, `R023`, `R024`, `R025`, `R026`, `R038`. Under the reasons above they would be `not_required_by_profile` for every profile, including CP-06 (full interoperability). Either profiles gain requirements for them, or the standard states that a rule applies wherever its artifact type and condition apply, regardless of profile.
-2. **6 profile requirements check no rule:** CP-05 `human_readable_label` and `definition_or_description`, and CP-06 `structured_diagnostics`, `declared_standard_version`, `declared_unsupported_optional_semantics` and `protection_assessment_schema_support`. An `evaluation_scope` that lists only rules cannot report whether these were checked. Either the scope also covers profile requirements, or these requirements get rules.
-3. **Two artifact types have no canonical schema:** `implementation` (for `EAI-R016`, `R023`, `R026`) and `context_overlay` (for `EAI-R015`). A validator cannot type such an artifact, so these rules stay `applicability_undetermined` until a declaration contract and an overlay contract exist.
+1. **14 rules were checked by no profile requirement** (`EAI-R006`, `R009`, `R011`, `R013`, `R015`, `R016`, `R017`, `R018`, `R019`, `R023`, `R024`, `R025`, `R026`, `R038`). Resolution: they are profile-independent, as defined [above](#applicability-and-profile-scope). Without this, they would be `not_required_by_profile` under every profile, including CP-06.
+2. **6 profile requirements checked no rule** (CP-05 `human_readable_label` and `definition_or_description`; CP-06 `structured_diagnostics`, `declared_standard_version`, `declared_unsupported_optional_semantics` and `protection_assessment_schema_support`). Resolution: `evaluation_scope` reports them in `requirements_decided` / `requirements_not_decided`. The draft lists them under `profile_requirements_without_rule`, and the checker fails if any profile requirement is covered neither by a rule nor by that list.
+3. **Two artifact types had no contract.** Resolution for `implementation`: use the candidate implementation declaration from [`intent-exchange`](../intent-exchange/implementation-declaration.schema.json), which has a field for each CP-06 requirement above; the checker verifies those fields exist. `EAI-R016`, `R023` and `R026` then apply to an implementation declaration but still need review input, because the declaration has no field for their substance. **Still open:** `context_overlay` has no contract, so `EAI-R015` stays `applicability_undetermined`. `context/eu-regulatory-protection.yaml` is a possible starting point for an overlay contract.
+
+Result: 37 rules annotate clearly; `EAI-R015` is the one uncertain entry.
 
 The draft treats a protection assessment embedded in a case as a `protection_assessment`: `EAI-R029` to `R031` apply to the case through the embedded assessment, and are `not_applicable` for a case without one.
 
