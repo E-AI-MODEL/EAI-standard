@@ -16,7 +16,7 @@ artifact_types:
   registry_item: A reusable skill, microstructure or remediation pattern (registry, skill, microstructure and remediation schemas).
   protection_assessment: A protection assessment, standalone or embedded in a case core action (schemas/protection-assessment.schema.json).
   implementation: "A system or validator and what it declares or claims about conformance. Candidate contract: proposals/intent-exchange/implementation-declaration.schema.json (non-canonical)."
-  context_overlay: An overlay for level, age, subject, curriculum or jurisdiction (non-canonical context layer). No canonical schema exists yet.
+  context_overlay: "An overlay for level, age, subject, curriculum or jurisdiction (non-canonical context layer). Candidate contract: proposals/context-overlay/context-overlay.schema.json (non-canonical)."
 
 fields:
   applies_to: Artifact types the rule can apply to. Outside these, report not_applicable.
@@ -34,7 +34,8 @@ resolutions:
     requirements_not_decided, keyed profile:key. They are listed below under profile_requirements_without_rule.
   missing_contracts: >-
     implementation uses the candidate implementation declaration from the intent-exchange proposal.
-    context_overlay has no contract yet, so EAI-R015 stays applicability_undetermined until one exists.
+    context_overlay uses the candidate contract from the context-overlay proposal, so EAI-R015 is applicable
+    to an overlay and is reported by its executability class.
 
 rules:
   - id: EAI-R001
@@ -108,8 +109,8 @@ rules:
   - id: EAI-R015
     applies_to: [context_overlay]
     profile_checks: []
-    confidence: uncertain
-    note: Remaining open point. Context overlays have no contract or profile, so a validator cannot type the artifact; report applicability_undetermined until an overlay contract exists. context/eu-regulatory-protection.yaml is a possible starting point.
+    confidence: clear
+    note: Profile-independent. The candidate overlay contract makes the structural part decidable (targets resolve, closed refinement kinds, no redefinition fields); whether an expectation still shifts meaning needs review input, so the rule stays hybrid.
   - id: EAI-R016
     applies_to: [implementation]
     profile_checks: []
