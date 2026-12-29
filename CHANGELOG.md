@@ -13,6 +13,7 @@ All notable changes to the EAI Standard are recorded here.
 - Add 23 candidate operations in the four existing priority domains; new skill coverage remains partial.
 - Document schema fields and update validator implementation reporting. The existing 0.6 canonical evaluation-scope proposal remains unadopted; detailed coverage stays in the validator namespace.
 - Add historical and current migration/regression checks to CI. See `docs/migration-0.5-to-0.5.1.md` for the intentional candidate contract changes and consumer impact.
+- Add a non-canonical draft that annotates all 38 rules with artifact applicability and the profile requirements that check them (`proposals/0.6-evaluation-scope/applicability-draft.yaml`), with a CI check. It shows 14 rules no profile requirement checks, 6 profile requirements that check no rule, and two artifact types without a schema.
 
 ## Earlier implementation changes after the 0.5.0 pin
 

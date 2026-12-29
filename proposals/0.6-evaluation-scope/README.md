@@ -184,6 +184,18 @@ For a rule with several checks, `rules_decided` means all checks required for th
 
 **Before canonisation:** the versioned rule and profile definitions must establish artifact applicability and any profile-specific checks. Prefer annotating the authoritative definitions over maintaining a separate, manually synchronised matrix. The 0.6 result contract must test exact-once rule coverage and reject mutually inconsistent status combinations. The present document does not supply or freeze a complete applicability mapping.
 
+## Draft applicability annotation
+
+[`applicability-draft.yaml`](applicability-draft.yaml) annotates all 38 rules with the artifact types they apply to, an optional condition, and the profile requirements that check them. It is a test of the approach above, not a mapping to freeze: nothing in it is canonical. [`check_applicability_draft.py`](check_applicability_draft.py) fails when a rule is missing or duplicated, or when an artifact type or profile requirement does not exist, and runs in CI.
+
+Result: 23 rules annotate clearly, 15 are marked uncertain. The draft makes three gaps visible that need a decision before canonisation:
+
+1. **14 rules are checked by no profile requirement:** `EAI-R006`, `R009`, `R011`, `R013`, `R015`, `R016`, `R017`, `R018`, `R019`, `R023`, `R024`, `R025`, `R026`, `R038`. Under the reasons above they would be `not_required_by_profile` for every profile, including CP-06 (full interoperability). Either profiles gain requirements for them, or the standard states that a rule applies wherever its artifact type and condition apply, regardless of profile.
+2. **6 profile requirements check no rule:** CP-05 `human_readable_label` and `definition_or_description`, and CP-06 `structured_diagnostics`, `declared_standard_version`, `declared_unsupported_optional_semantics` and `protection_assessment_schema_support`. An `evaluation_scope` that lists only rules cannot report whether these were checked. Either the scope also covers profile requirements, or these requirements get rules.
+3. **Two artifact types have no canonical schema:** `implementation` (for `EAI-R016`, `R023`, `R026`) and `context_overlay` (for `EAI-R015`). A validator cannot type such an artifact, so these rules stay `applicability_undetermined` until a declaration contract and an overlay contract exist.
+
+The draft treats a protection assessment embedded in a case as a `protection_assessment`: `EAI-R029` to `R031` apply to the case through the embedded assessment, and are `not_applicable` for a case without one.
+
 ## Independent exchange trial
 
 Use the same pinned candidate and exchange the original input plus the result between the reference implementation and a separately built tool. No real student work, account or personal data is needed.

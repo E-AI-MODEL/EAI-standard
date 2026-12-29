@@ -28,3 +28,4 @@ jobs:
       - run: python implementations/reference-validator/run_fixtures.py
       - run: python implementations/reference-validator/self_tests.py
       - run: python proposals/intent-exchange/test_exchange.py
+      - run: python proposals/0.6-evaluation-scope/check_applicability_draft.py
