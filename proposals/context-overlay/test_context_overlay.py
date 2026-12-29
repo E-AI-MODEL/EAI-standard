@@ -42,7 +42,7 @@ def validator():
     return Draft202012Validator(SCHEMA, registry=registry)
 
 
-def known_identifiers():
+def collect_ids(paths):
     ids = set()
 
     def walk(node):
@@ -55,11 +55,25 @@ def known_identifiers():
             for value in node:
                 walk(value)
 
-    for path in glob.glob(str(ROOT / "registries/**/*.yaml"), recursive=True):
+    for path in paths:
         walk(load_yaml(path))
-    for name in ("protection.yaml", "evidence-types.yaml", "ai-actions.yaml"):
-        walk(load_yaml(ROOT / "standard" / name))
     return ids
+
+
+def known_identifiers():
+    """Identifiers per target class, each from the file that defines that class."""
+    reg = ROOT / "registries"
+    shapes = {"skill": ("TSK-", "LSK-", "AIS-"), "microstructure": ("MS-",), "remediation": ("REM-",),
+              "protection_requirement": ("PRT-",), "evidence_type": ("EV-",), "ai_action": ("AIA-",)}
+    sources = {
+        "skill": glob.glob(str(reg / "skills/*.yaml")),
+        "microstructure": glob.glob(str(reg / "microstructures/*.yaml")),
+        "remediation": glob.glob(str(reg / "remediation/*.yaml")),
+        "protection_requirement": [ROOT / "standard/protection.yaml"],
+        "evidence_type": [ROOT / "standard/evidence-types.yaml"],
+        "ai_action": [ROOT / "standard/ai-actions.yaml"],
+    }
+    return {cls: {i for i in collect_ids(paths) if i.startswith(shapes[cls])} for cls, paths in sources.items()}
 
 
 def problems(overlay, check, ids):
@@ -68,8 +82,9 @@ def problems(overlay, check, ids):
         return found
     sources = {s["id"] for s in overlay.get("sources") or []}
     for item in overlay.get("refinements") or []:
-        if item["target"]["ref"] not in ids:
-            found.append(f"{item['id']}: target {item['target']['ref']} does not resolve")
+        cls, ref = item["target"]["class"], item["target"]["ref"]
+        if ref not in ids[cls]:
+            found.append(f"{item['id']}: target {ref} does not resolve as a {cls}")
         if item.get("source_ref") and item["source_ref"] not in sources:
             found.append(f"{item['id']}: source_ref {item['source_ref']} is not a listed source")
     return found
@@ -125,6 +140,12 @@ def main() -> int:
     unknown_target = copy.deepcopy(example)
     unknown_target["refinements"][0]["target"]["ref"] = "MS-ARG-999"
     negatives["target that does not resolve"] = unknown_target
+    wrong_class = copy.deepcopy(example)
+    wrong_class["refinements"][0]["target"]["class"] = "skill"
+    negatives["known identifier with the wrong class"] = wrong_class
+    wrong_registry = copy.deepcopy(example)
+    wrong_registry["refinements"][0]["target"] = {"class": "skill", "ref": "LSK-999"}
+    negatives["skill identifier that no skill registry defines"] = wrong_registry
     for label, overlay in negatives.items():
         if not problems(overlay, check, ids):
             failures.append(f"not rejected: {label}")

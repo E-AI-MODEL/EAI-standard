@@ -28,7 +28,7 @@ With the contract, a validator can recognise an overlay, so `EAI-R015` becomes *
 1. the schema is valid and resolves against the canonical schemas;
 2. [`example-age-band.yaml`](example-age-band.yaml), which works out the `recognise_counterargument` example from `context/README.md`, validates and its targets resolve;
 3. the existing EU overlay fits the contract without losing or changing content. It is converted in memory: fields map one-to-one, and the AI Act scope note moves into a namespaced extension. The test fails if the conversion would drop a field;
-4. four invalid overlays are rejected: a refinement with a `definition` field, a refinement kind outside the list, a legal basis marked `applicable`, and a target that does not resolve.
+4. six invalid overlays are rejected: a refinement with a `definition` field, a refinement kind outside the list, a legal basis marked `applicable`, a target that does not resolve, a known identifier with the wrong class (`skill` for a microstructure), and a skill identifier that no skill registry defines. A target resolves only within the registry or vocabulary of its declared class.
 
 ## Compatibility
 
