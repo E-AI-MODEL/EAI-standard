@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/proposals/context-overlay/context-overlay.schema.json",
+  "title": "Proposed EAI context overlay",
+  "description": "Non-canonical proposal. A context overlay refines expectations for canonical concepts in a context. It has no field that defines or redefines a canonical concept; local concepts belong in namespaced extensions.",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "overlay_id",
+    "standard_version",
+    "artifact_version",
+    "status",
+    "purpose",
+    "dimensions"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "context_overlay"
+    },
+    "overlay_id": {
+      "type": "string",
+      "pattern": "^OVL-[A-Z0-9-]+$"
+    },
+    "standard_version": {
+      "const": "0.5.1-candidate"
+    },
+    "artifact_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimensions": {
+      "description": "The context dimensions this overlay refines (context/README.md).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "age_band",
+          "education_sector",
+          "education_level",
+          "subject_or_domain",
+          "curriculum_reference",
+          "learning_objective_reference",
+          "assessment_context",
+          "jurisdiction",
+          "external_legal_or_policy_requirement",
+          "support_needs"
+        ]
+      }
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "authority",
+          "title",
+          "bindingness"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "official_uri": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "bindingness": {
+            "enum": [
+              "eai_normative",
+              "legally_binding",
+              "locally_binding",
+              "non_binding",
+              "evidence_only",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "refinements": {
+      "description": "Expectation refinements. kind is closed: an overlay can change expected complexity, independence, evidence threshold, protection basis or examples, never meaning.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "target",
+          "dimension",
+          "condition",
+          "kind",
+          "expectation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "object",
+            "required": [
+              "class",
+              "ref"
+            ],
+            "properties": {
+              "class": {
+                "enum": [
+                  "skill",
+                  "microstructure",
+                  "evidence_type",
+                  "protection_requirement",
+                  "ai_action",
+                  "remediation"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "skill"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^(TSK|LSK|AIS)-[0-9]{3}$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "microstructure"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^MS-[A-Z0-9-]+$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "evidence_type"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^EV-[0-9]{2}$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "protection_requirement"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^PRT-[0-9]{2}$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "ai_action"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^AIA-[0-9]{2}$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "class": {
+                      "const": "remediation"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "ref": {
+                      "pattern": "^REM-[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "ref must have the identifier shape of its class; the test also resolves it within that class."
+          },
+          "dimension": {
+            "$ref": "#/properties/dimensions/items"
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "expected_complexity",
+              "expected_independence",
+              "evidence_threshold",
+              "protection_basis",
+              "example"
+            ]
+          },
+          "expectation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "protection_mappings": {
+      "description": "Candidate protection bases for a context. A legal basis stays potentially_applicable or unknown here, because applicability depends on the concrete deployment (EAI-R030).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "when",
+          "requirement_id",
+          "suggested_status",
+          "basis",
+          "applicability_condition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_id": {
+            "enum": [
+              "PRT-01",
+              "PRT-02",
+              "PRT-03",
+              "PRT-04",
+              "PRT-05",
+              "PRT-06",
+              "PRT-07",
+              "PRT-08"
+            ]
+          },
+          "suggested_status": {
+            "enum": [
+              "required",
+              "strongly_recommended",
+              "recommended",
+              "conditional",
+              "delegable",
+              "unknown"
+            ]
+          },
+          "basis": {
+            "$ref": "https://e-ai-model.github.io/EAI-standard/schemas/protection-assessment.schema.json#/properties/dimensions/items/properties/bases/items"
+          },
+          "applicability_condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interpretation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "basis": {
+                  "properties": {
+                    "type": {
+                      "const": "law_or_regulation"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "basis": {
+                  "properties": {
+                    "applicability": {
+                      "enum": [
+                        "potentially_applicable",
+                        "unknown"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "boundary_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://e-ai-model.github.io/EAI-standard/schemas/extension.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

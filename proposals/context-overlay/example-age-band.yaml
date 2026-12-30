@@ -1,0 +1,31 @@
+artifact_type: context_overlay
+overlay_id: OVL-ARGUMENTATION-AGE-BANDS
+standard_version: 0.5.1-candidate
+artifact_version: 0.1.0-proposal
+status: proposal_example
+language: en
+purpose: >-
+  Illustrates the example in context/README.md: recognise_counterargument (MS-ARG-15) stays one microstructure
+  across contexts while expected performance differs by education level. Not empirically validated.
+dimensions: [education_level]
+refinements:
+  - id: OVL-ARG-AGE-01
+    target: {class: microstructure, ref: MS-ARG-15}
+    dimension: education_level
+    condition: early primary
+    kind: expected_complexity
+    expectation: Names one plausible reason someone could disagree, with teacher prompting.
+  - id: OVL-ARG-AGE-02
+    target: {class: microstructure, ref: MS-ARG-15}
+    dimension: education_level
+    condition: upper secondary
+    kind: expected_independence
+    expectation: Formulates a credible objection independently before any AI-generated counterargument is shown.
+  - id: OVL-ARG-AGE-03
+    target: {class: microstructure, ref: MS-ARG-15}
+    dimension: education_level
+    condition: university
+    kind: evidence_threshold
+    expectation: The objection is supported by a source the learner located and can explain, not only stated.
+boundary_rules:
+  - The meaning of MS-ARG-15 is unchanged in every condition; only the expected performance differs.
