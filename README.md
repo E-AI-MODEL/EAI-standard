@@ -1,12 +1,11 @@
+<p align="center"><a href="https://e-ai-model.github.io/EAI-standard/"><strong>Open the live EAI Standard portal ↗</strong></a></p>
+
 <p align="center">
   <a href="https://e-ai-model.github.io/EAI-standard/"><img src="docs/images/eai-standard-hero.svg" alt="EAI Standard: human action, AI contribution and evidence" width="100%"></a>
 </p>
-
-<h1 align="center">EAI Standard</h1>
 <p align="center"><strong>Open, model-independent specification for human action in education when AI participates.</strong></p>
 
 <p align="center">
-  <a href="https://e-ai-model.github.io/EAI-standard/"><strong>Explore the live Standard portal ↗</strong></a> ·
   <a href="https://github.com/E-AI-MODEL/EAI-standard/releases/tag/v0.6.0">Release 0.6.0</a> ·
   <a href="implementations/rest-api/">REST API</a> ·
   <a href="docs/independent-conformance-0.6.md">Interoperability</a>
