@@ -1,0 +1,46 @@
+name: Independent EAI conformance (Node)
+on:
+  pull_request:
+    paths:
+      - 'implementations/independent-node/**'
+      - '.github/workflows/independent-conformance.yml'
+      - 'standard/**'
+      - 'schemas/**'
+      - 'registries/**'
+      - 'tests/conformance/**'
+      - 'proposals/0.6-evaluation-scope/**'
+      - 'examples/**'
+      - 'adapters/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements.txt
+      - working-directory: implementations/independent-node
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run own validator against machine fixture expectations
+        working-directory: implementations/independent-node
+        run: npm run --silent test > machine-result.json
+      - name: Run independent exchange and compare with reference CLI
+        if: always()
+        working-directory: implementations/independent-node
+        run: npm run --silent compare > comparison-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-conformance-receipts
+          path: |
+            implementations/independent-node/machine-result.json
+            implementations/independent-node/comparison-result.json
+        if: always()
