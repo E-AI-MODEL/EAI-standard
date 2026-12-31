@@ -34,3 +34,5 @@ The `--root` option in the CLI selects a different standard checkout. The fixtur
 ## Build and evidence
 
 This is a release-development implementation. Do not claim fixture agreement or readiness on the basis of its source alone. The fixture runner executes the published base+mutation cases (including their exact expected code sets), and the independent comparison runs both CLIs and exercises the three trial scenarios in the evaluation-scope proposal, reporting every discrepancy. CI runs both when the files or standard change. Compare generated receipts, not only the workflow status.
+
+The frozen pre-release comparison is retained in [BASELINE-0.5.1.md](BASELINE-0.5.1.md) and its machine-readable summary. The 0.6.0 comparison reruns against the canonical release branch rather than treating those earlier, non-agreeing results as a release receipt.
