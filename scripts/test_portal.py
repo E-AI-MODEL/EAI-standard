@@ -48,7 +48,7 @@ def main():
             page = browser.new_page(viewport={"width": 1440, "height": 1000}, color_scheme="light")
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(url)
-            expect(page.locator("#main h1")).to_have_text("What should someone still do themselves when using AI?")
+            expect(page.locator("#main h1")).to_have_text("A new open standard for education and AI")
             expect(page.locator(".stat").first).to_be_visible()
             current = data["versions"][data["current"]]
             if "implementations/rest-api/README.md" in current["files"] and "docs/independent-conformance-0.6.md" in current["files"]:
@@ -56,6 +56,13 @@ def main():
                     pinned_url = data["repository"] + "/blob/" + current["commit"] + "/" + path
                     expect(page.locator(f'#main a[href="{pinned_url}"]')).to_be_visible()
             if current["version"] == "0.6.0":
+                expect(page.locator('[data-home-jump="begin-use"]')).to_be_visible()
+                expect(page.locator("#begin-use h2")).to_have_text("Why would you use it?")
+                page.locator('[data-home-jump="begin-use"]').click()
+                expect(page.locator("#begin-use h2")).to_be_focused()
+                page.locator('[data-home-jump="software-use"]').click()
+                expect(page.locator("#software-use h2")).to_be_focused()
+                expect(page.locator("#software-use")).to_contain_text("Returns structured information")
                 expect(page.locator('[data-intro-case="EX-EDI-GP-001"]')).to_have_attribute("aria-pressed", "true")
                 expect(page.locator("#intro-case-detail")).to_contain_text("not yet independent mastery")
                 page.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
@@ -86,6 +93,7 @@ def main():
             assert_no_overflow(page, "desktop concepts")
             snapshot(page, "desktop-concepts")
             page.locator("#nav a[href='#overview']").click()
+            page.locator(".reference-positions summary").click()
             page.locator(".position[data-position='education_native']").click()
             expect(page.locator("#position-filter")).to_have_value("education_native")
             assert page.locator(".items .item:visible").count() < data["versions"][data["current"]]["dictionary"].__len__()
@@ -113,7 +121,7 @@ def main():
             if len(data["versions"]) > 1:
                 older = sorted(data["versions"])[0]
                 page.locator("#version").select_option(older)
-                expect(page.locator("#main h1")).to_have_text("What should someone still do themselves when using AI?")
+                expect(page.locator("#main h1")).to_have_text("A new open standard for education and AI")
                 expect(page.locator("#version")).to_have_value(older)
                 expect(page.locator("[data-intro-case]")).to_have_count(0)
                 older_source = data["versions"][older]
@@ -123,6 +131,7 @@ def main():
             page.locator("#language").click()
             expect(page.locator("html")).to_have_attribute("lang", "nl")
             expect(page.locator("#nav")).to_contain_text("Woordenboek")
+            expect(page.locator("#main h1")).to_have_text("Een nieuwe open standaard voor onderwijs en AI")
             if data["current"] == "0.6.0":
                 expect(page.locator("[data-intro-case]").first).to_have_text("AI geeft een hint")
             page.locator("#theme").click()
@@ -135,8 +144,11 @@ def main():
                                       is_mobile=True, has_touch=True, color_scheme="light")
             mobile.on("pageerror", lambda e: errors.append(str(e)))
             mobile.goto(url)
-            expect(mobile.locator("#main h1")).to_have_text("What should someone still do themselves when using AI?")
+            expect(mobile.locator("#main h1")).to_have_text("A new open standard for education and AI")
+            snapshot(mobile, "mobile-first-visit")
             if data["current"] == "0.6.0":
+                mobile.locator('[data-home-jump="begin-use"]').click()
+                expect(mobile.locator("#begin-use h2")).to_be_focused()
                 mobile.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
                 expect(mobile.locator("#intro-case-detail")).to_contain_text("The answer alone does not establish independent mastery")
                 assert_no_overflow(mobile, "mobile example selection")
