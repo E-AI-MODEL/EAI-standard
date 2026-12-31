@@ -19,8 +19,8 @@
       "description": "Stable identifier for this artifact or referenced registry entry."
     },
     "standard_version": {
-      "const": "0.5.1-candidate",
-      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
+      "const": "0.6.0",
+      "description": "EAI Standard release implemented by this document; not the artifact revision."
     },
     "context": {
       "type": "string",

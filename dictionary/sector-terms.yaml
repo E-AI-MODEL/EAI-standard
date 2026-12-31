@@ -3,7 +3,7 @@
 # a sector term used as an entry point for a canonical construct is recorded
 # explicitly, together with any difference in scope.
 
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 status: non_normative
 scope_values:
   equivalent: The sector term and the referenced construct mean the same thing.

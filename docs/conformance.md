@@ -152,8 +152,10 @@ The machine fixtures are executed by the candidate reference validator in CI.
 The broader domain expectations also contain hybrid and human-review findings;
 those are not all automatic decisions. Implementation code must follow the
 published semantics rather than redefine them from its own outputs. The
-independent 0.6 implementation comparison remains open.
+independent implementation exchange is documented separately; implementation tests do not establish educational correctness.
 
 ## Semantic alignment profile (CP-08)
 
 CP-08 adds semantic interpretation to human-AI allocation. The case can represent separate concept meanings and a learner-only action specialization. A schema check cannot determine whether a meaning is correct or whether the selected learner action carries the learning. Report unresolved interpretation as unknown and distinguish structural, hybrid and human-review rules. CP-06 includes CP-08 in 0.5. A result must identify the actual standard version and profile; a valid result JSON object is not proof that the validator executed its rules.
+
+Optional null override/rollback capability values remain unresolved, not false. A null optional capability alone does not establish a material information gap. An explicit unresolved control condition or absent required detail may do so.

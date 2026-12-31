@@ -4,7 +4,7 @@ This directory contains human-readable documentation for the candidate standard.
 
 ## Current candidate
 
-The working candidate is `0.5.1-candidate`. Start with
+The current official pre-1.0 release is `0.6.0`. [Migration from 0.5 to 0.6](migration-0.5-to-0.6.md) explains the exchange changes. Start with
 [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) for the stricter registry
 contracts, scoped decomposition declarations and consumer impact. The published
 0.5.0 snapshot and its versioned schema views remain fixed.

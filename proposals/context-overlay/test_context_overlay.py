@@ -15,6 +15,7 @@ import copy
 import glob
 import json
 import sys
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -123,7 +124,11 @@ def main() -> int:
     if found := problems(example, check, ids):
         failures.append(f"age-band example: {found}")
 
-    eu = convert_eu_overlay(load_yaml(EU_OVERLAY))
+    # Keep the proposal schema and example tied to their historical source.
+    historical_version = SCHEMA["properties"]["standard_version"]["const"]
+    pin = json.loads((ROOT / "schema-snapshots.json").read_text(encoding="utf-8")).get(historical_version)
+    original = yaml.safe_load(subprocess.check_output(["git", "show", f"{pin}:context/eu-regulatory-protection.yaml"], cwd=ROOT, text=True)) if pin else load_yaml(EU_OVERLAY)
+    eu = convert_eu_overlay(original)
     if found := problems(eu, check, ids):
         failures.append(f"EU overlay: {found}")
 

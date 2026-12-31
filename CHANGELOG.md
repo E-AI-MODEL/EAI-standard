@@ -2,7 +2,15 @@
 
 All notable changes to the EAI Standard are recorded here.
 
-## 0.5.1-candidate — Pre-0.6 harmonization (working, unpinned)
+## 0.6.0 — Executable conformance (pre-1.0)
+
+- Canonical version-bound evaluation scope, exhaustive coverage and explicit undecided reasons; CP-06 declaration reporting.
+- Canonical `EAI-D034` for otherwise unclassified schema errors, and explicit local namespace for case-local constituent operations.
+- Reference automatic checks preserve unknowns and distinguish structural findings from unresolved human judgement. See [migration guidance](docs/migration-0.5-to-0.6.md).
+- Historical `0.5.1-candidate`, `0.5.0-candidate`, and `0.4.0-candidate` source views remain separately pinned. Consumers must select the matching schema version.
+- This release is pre-1.0, not educational or legal certification and not sector registration. Independent exchange results and REST scope are documented by their implementation test reports.
+
+## 0.5.1-candidate — Pre-0.6 harmonization (historical snapshot)
 
 - Preserve the exact published 0.5.0 and 0.4.0 source pins and historical schema views. No release tag is moved or added.
 - Normalize live registry standard/artifact versions, registry focus metadata and actor declarations; preserve original identifiers and legacy focus IDs.

@@ -1,6 +1,6 @@
 # Governance
 
-EAI Standard is developed and maintained as a public, inspectable candidate standard.
+EAI Standard is developed and maintained as a public, inspectable standard. The official 0.6.0 release remains pre-1.0: it is not stable 1.0 or a registered sector standard, and individual non-canonical entries may still be candidates.
 
 The governance model is designed to support open standardisation, balanced stakeholder participation, transparent change management and sustainable maintenance.
 

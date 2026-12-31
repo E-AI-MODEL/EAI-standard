@@ -9,7 +9,7 @@ EAI Standard separates the version of the standard from versions of supporting a
 Example:
 
 ```yaml
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 ```
 
 A canonical artifact should not use an ambiguous top-level `version` field when that field could be read as either a standard version or an artifact revision.

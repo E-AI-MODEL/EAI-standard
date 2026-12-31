@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 purpose: >-
   Defines the canonical identifier and URI strategy for concepts exchanged under the EAI Standard without requiring every artifact to duplicate its URI explicitly.
@@ -49,13 +49,7 @@ identifier_classes:
     uri_template: 'https://e-ai-model.github.io/EAI-standard/id/adapter/{id}'
 
 case_local_microstructure:
-  id_pattern: '^LOCAL-MS-[A-Z0-9-]+  - A canonical identifier MUST be unique within its identifier class for a released standard version.
-  - A canonical URI identifies the semantic concept, not the repository file that currently contains it.
-  - A canonical identifier MUST NOT be reassigned to incompatible semantics after stable 1.0.
-  - Before 1.0 an identifier change MUST be recorded in release migration information.
-  - Local or third-party identifiers MUST use their own namespace and MUST NOT use reserved EAI identifier patterns as if canonical.
-  - URI use does not require JSON-LD, RDF or another semantic-web representation.
-
+  id_pattern: '^LOCAL-MS-[A-Z0-9-]+$'
   namespace: Only within a single case core human action; the ID is not a registry identifier.
   rule: >-
     A concrete case MAY identify a constituent operation not represented by a registry microstructure with

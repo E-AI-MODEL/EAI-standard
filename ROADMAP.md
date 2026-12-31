@@ -64,7 +64,7 @@ An external implementer can distinguish human, educational and technical constru
 
 ## 0.5.1 candidate — Pre-0.6 harmonization
 
-Implemented in the working, unpinned candidate:
+Implemented in the historical candidate:
 
 - uniform live registry envelopes and separate standard/artifact revisions;
 - strict complete-registry and supporting-item validation;

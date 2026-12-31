@@ -1,6 +1,6 @@
 # Implementation guide
 
-For developers who build a validator, exporter or other tool that reads or writes EAI artifacts. Non-normative: where this guide and a canonical artifact in [`standard/public-interface.yaml`](../standard/public-interface.yaml) disagree, the canonical artifact wins. Written for the working `0.5.1-candidate`, with the 0.6 proposals marked as such.
+For developers who build a validator, exporter or other tool that reads or writes EAI artifacts. Non-normative: where this guide and a canonical artifact in [`standard/public-interface.yaml`](../standard/public-interface.yaml) disagree, the canonical artifact wins. Written for `0.6.0`; proposal artifacts remain non-canonical.
 
 The 0.6 exit condition asks for at least two **independent** implementations that represent the same cases and reach compatible results. This guide is meant to make a second implementation possible without reading the reference validator's code.
 
@@ -28,7 +28,7 @@ A sensible order is CP-01, then CP-02 and CP-07, then CP-03 and CP-08. CP-04 and
 ## 3. Load the standard
 
 1. **Read the manifest.** `standard/public-interface.yaml` lists every canonical vocabulary, rule, conformance and schema file. Load only those as authority. Registries, adapters, examples, evidence, context overlays and proposals are non-canonical layers (`non_canonical_layers` in the manifest).
-2. **Pin a version.** Every case, result and registry envelope carries `standard_version`. The current schemas fix it with `const: 0.5.1-candidate`. Reject an artifact that declares a version you do not implement, rather than reading it as the current one. Released views live under `releases/<version>/` on the published site; their `$id` values are version-specific. See [versioning and identifiers](versioning-and-identifiers.md).
+2. **Pin a version.** Every case, result and registry envelope carries `standard_version`. The current schemas fix it with `const: 0.6.0`. Reject an artifact that declares a version you do not implement, rather than reading it as the current one. Released views live under `releases/<version>/` on the published site; their `$id` values are version-specific. See [versioning and identifiers](versioning-and-identifiers.md).
 3. **Resolve schemas locally.** Every `$id` starts with `https://e-ai-model.github.io/EAI-standard/schemas/`. Register all schemas from the pinned version in your JSON Schema library's resolver and resolve `$ref` locally. Do not fetch `$id` URLs at validation time: the unversioned URLs follow the current candidate and can change under you.
 4. **Load identifiers.** [`standard/identifiers.yaml`](../standard/identifiers.yaml) gives one pattern per identifier class (`AIA-`, `EV-`, `PRT-`, `POS-`, `EAI-R`, `EAI-D`, `CP-`, skills, `MS-`, `REM-`, `ADP-`). Canonical identifiers resolve against the vocabulary files (`ai-actions.yaml`, `evidence-types.yaml`, `protection.yaml`, `concept-positioning.yaml`); skill, microstructure and remediation identifiers resolve against `registries/`.
 
@@ -102,3 +102,5 @@ From the contract and the conformance suite, collected in one place:
 - let an LLM, classifier or heuristic decide a hybrid or human-review rule;
 - treat a law as applicable because a context overlay or education label mentions it (`EAI-R030`);
 - add meaning to a canonical field, or use an EAI-shaped identifier for local semantics (`EAI-R021`).
+
+For 0.6, read the canonical evaluation coverage before treating a result as approval. A null optional override or rollback capability is retained as unresolved; it does not alone establish missing material information. Explicit material unknowns still affect `information_state`. CP-04 permits the informational EAI-D015 for unmapped source elements but it is not required for a valid result.

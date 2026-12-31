@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 result_model:
   conformance:
@@ -111,7 +111,7 @@ profiles:
 
   - id: CP-06
     label: full_interoperability
-    purpose: Declare broad implementation support for the candidate standard.
+    purpose: Declare broad implementation support for the standard.
     requires:
       - CP-01
       - CP-02

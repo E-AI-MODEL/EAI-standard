@@ -22,7 +22,7 @@
       "minLength": 1
     },
     "standard_version": {
-      "const": "0.5.1-candidate"
+      "const": "0.6.0"
     },
     "supported_profiles": {
       "type": "array",

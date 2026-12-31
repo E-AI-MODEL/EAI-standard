@@ -1,4 +1,4 @@
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 artifact_version: 0.1.0-candidate
 status: candidate
 
@@ -21,7 +21,7 @@ mutation_contract:
 
 base_artifact:
   id: CASE-MACHINE-BASE-001
-  standard_version: 0.5.1-candidate
+  standard_version: 0.6.0
   context: A learner explains a chosen strategy while bounded AI questioning is available.
   goal: Make the learner's strategy choice observable without AI performing that choice.
   process_positions:

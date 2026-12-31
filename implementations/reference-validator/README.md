@@ -1,7 +1,7 @@
 # Candidate reference validator
 
 Status: **candidate, not authoritative.** Implementation version
-`0.2.0-candidate`, implementing EAI Standard `0.5.1-candidate`.
+`0.3.0`, implementing EAI Standard `0.6.0`.
 
 The validator executes the machine-checkable parts of the
 [validator contract](../../docs/validator-core-contract.md). It is non-normative
@@ -82,7 +82,7 @@ additionally checks families, groups, relations, versions and coverage counts.
   has been adequately qualified.
 - The canonical result contract still needs the 0.6 applicability/profile work
   before shared evaluation scope can be adopted. Generic schema errors retain
-  the namespaced `refval:schema_invalid` code.
+  the namespaced `EAI-D034` code.
 - A case's protection-basis representation is checked, but applicability of law,
   scientific support and professional judgements are not established by that check.
 - The proposal-level CP-06 declaration does not demonstrate the declared capability.
@@ -95,3 +95,7 @@ additionally checks families, groups, relations, versions and coverage counts.
 
 See [migration guidance](../../docs/migration-0.5-to-0.5.1.md) for contract changes
 and preservation of the released 0.5 snapshot.
+
+## 0.6 coverage
+
+The reference result reports canonical `evaluation_scope` at the top level and mirrors it in its existing extension for migration. Validation of a declaration does not demonstrate declared implementation capability. `conformant` never means educational approval or full human-review completion. Historical contracts remain version-specific.

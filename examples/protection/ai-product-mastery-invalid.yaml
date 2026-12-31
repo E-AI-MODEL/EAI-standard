@@ -1,5 +1,5 @@
 id: CASE-MASTERY-INVALID-001
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 context: >-
   Hypothetical case. Learner uses generative AI during practice. Independent mastery is later claimed from the AI-supported product.
 goal: >-
