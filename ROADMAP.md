@@ -95,7 +95,7 @@ Deliverables:
 - identifier uniqueness and reference-resolution checks;
 - version consistency checks;
 - first reference validator after 0.5 semantics are sufficiently fixed;
-- implementation guide for developers.
+- implementation guide for developers (first version: [`docs/implementation-guide.md`](docs/implementation-guide.md); to be updated when the 0.6 proposals are adopted).
 
 Exit condition:
 
