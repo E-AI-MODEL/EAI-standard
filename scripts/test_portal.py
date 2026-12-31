@@ -63,6 +63,13 @@ def main():
                 page.locator('[data-home-jump="software-use"]').click()
                 expect(page.locator("#software-use h2")).to_be_focused()
                 expect(page.locator("#software-use")).to_contain_text("Returns structured information")
+                page.locator("#nav a[href='#api']").click()
+                expect(page.locator("#main h1")).to_have_text("REST API")
+                page.locator(".api-contract summary").click()
+                expect(page.locator(".api-contract")).to_contain_text("POST /validate/profile/CP-03")
+                expect(page.locator(".api-contract")).to_contain_text("GET /standard/rules")
+                assert_no_overflow(page, "REST API overview")
+                page.locator("#nav a[href='#overview']").click()
                 expect(page.locator('[data-intro-case="EX-EDI-GP-001"]')).to_have_attribute("aria-pressed", "true")
                 expect(page.locator("#intro-case-detail")).to_contain_text("not yet independent mastery")
                 page.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
@@ -124,6 +131,7 @@ def main():
                 expect(page.locator("#main h1")).to_have_text("A new open standard for education and AI")
                 expect(page.locator("#version")).to_have_value(older)
                 expect(page.locator("[data-intro-case]")).to_have_count(0)
+                expect(page.locator("#nav a[href='#api']")).to_have_count(0)
                 older_source = data["versions"][older]
                 if "implementations/rest-api/README.md" not in older_source["files"]:
                     expect(page.locator('#main a[href$="/implementations/rest-api/README.md"]')).to_have_count(0)
