@@ -1,0 +1,7 @@
+# Browser workbench (non-normative)
+
+[Open the workbench](https://e-ai-model.github.io/EAI-standard/#try/check). The published 0.6.0 reference validator runs in a browser worker using Pyodide 314.0.8. No model is called, and case data is never sent over HTTP. The browser retrieves the static EAI source bundle and pinned Pyodide runtime/dependencies from jsDelivr. The source bundle is built from the released Git commit and each file is verified by SHA-256 before use. The browser bridge verifies the direct schema dependencies PyYAML 6.0.3 and jsonschema 4.26.0; the WebAssembly runtime has its own transitive packages and Python version, so the browser tests compare exact result envelopes with the reference output, including coverage and unknowns.
+
+The initial example result is a recorded result generated from the pinned Python reference validator at build time; it is labeled as such. Clicking the checker (or opening its initial example) runs a fresh local check. The policy worksheet and integration instructions are editable/copyable starter material, not automatic policy or educational judgement. The REST API runs separately.
+
+The browser limits JSON to 256 KiB and bounds depth and node count. Duplicate keys, non-finite numbers, wrong versions and invalid artifacts are rejected or reported by the reference validator. Machine checks do not establish full educational or implementation conformance. The browser workbench does not change the existing release or canonical contract.

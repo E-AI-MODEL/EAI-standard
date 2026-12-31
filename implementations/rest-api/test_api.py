@@ -50,6 +50,13 @@ class RESTTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.client_context.__exit__(None, None, None)
 
+    def test_browser_examples_match_rest_reference(self):
+        if self.source.version != "0.6.0":
+            self.skipTest("Browser workbench is pinned to 0.6.0")
+        for path in ("examples/edi-2.0/guided-practice-valid.yaml", "examples/edi-2.0/small-closure-ai-takeover.yaml", "examples/pedagogical/mentor-conversation-valid.yaml"):
+            with self.subTest(path=path):
+                self.equivalent("CP-03", read_yaml(path))
+
     def equivalent(self, profile, document):
         expected = self.source.validator.validate_case(
             document, profile, self.source.canon,

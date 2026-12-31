@@ -142,6 +142,8 @@ def main():
         '</ul></html>', encoding="utf-8")
     from build_portal import build_portal
     build_portal(site, version, snapshots, collections)
+    from build_browser_validator import build_browser_validator
+    build_browser_validator(site, version, snapshots)
     print(f"Built {len(links)} schema publication files.")
 
 
