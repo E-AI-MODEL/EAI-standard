@@ -54,11 +54,27 @@ function compare(id,artifact,profile,trial=false){
     differences.push(d);
   }
  }
- const result={id,profile,source_commit:sourceCommit,input_sha256:sha256(artifact),
+ const result={id,profile,source_commit:sourceCommit,input_sha256:sha256(artifact),input_file_sha256:sha256(readFileSync(name)),
   input_exchange_lossless:true,result_exchange_lossless:true,reference_result_schema_valid:validates,
   reference_cli_exit:other.exit,independent:x,reference:y,differences,
   independent_view:decisionView(own),reference_view:decisionView(incoming)};
- if(trial)result.meaning_retained={...nameMeaning(roundTrip),all_input_fields_equal:true};
+ if(trial){
+   // A real interchange is tested through both CLIs, including the independent tool's YAML export.
+   // The reference CLI is a validator, not an artifact exporter; do not claim that it exported input.
+   const yamlName=join(directory,id+".yaml"),yamlText=stringify(roundTrip);
+   writeFileSync(yamlName,yamlText);
+   const fromYAML=readArtifact(yamlName),ownYAML=validate(fromYAML,profile,std),refYAML=reference(yamlName,profile);
+   result.meaning_retained={...nameMeaning(roundTrip),all_input_fields_equal:true};
+   result.exchange={
+      input:artifact,independent_result:own,reference_result:incoming,
+      independent_yaml_export_sha256:sha256(readFileSync(yamlName)),
+      imported_reference_result_schema_valid:validates,
+      original_and_yaml_meaning_equal:canonicalJSON(artifact)===canonicalJSON(fromYAML),
+      independent_yaml_and_json_outcomes_equal:canonicalJSON(normalized(ownYAML))===canonicalJSON(x),
+      reference_yaml_and_json_outcomes_equal:canonicalJSON(normalized(refYAML.result))===canonicalJSON(y),
+      reference_cli_does_not_export_artifact:true
+   };
+ }
  return result;
 }
 try{
@@ -89,7 +105,8 @@ try{
    profile_01_does_not_close_029:lookup(basic.independent,"EAI-R029")!=="decided"&&lookup(basic.reference,"EAI-R029")!=="decided",
    profile_07_blocks_missing_delegable_basis:protectedCase.independent.conformance==="non_conformant"&&protectedCase.reference.conformance==="non_conformant",
    review_not_promoted_to_approval:review.independent_view.review_status==="not_fully_evaluated"&&review.reference_view.review_status==="not_fully_evaluated",
-   review_boundary_automatic_pass:review.independent.conformance==="conformant"&&review.reference.conformance==="conformant"
+   review_boundary_automatic_pass:review.independent.conformance==="conformant"&&review.reference.conformance==="conformant",
+   actual_yaml_json_interchange_stable:report.exchanges.every(row=>row.exchange.original_and_yaml_meaning_equal&&row.exchange.independent_yaml_and_json_outcomes_equal&&row.exchange.reference_yaml_and_json_outcomes_equal&&row.exchange.imported_reference_result_schema_valid)
  };
  report.agreement=report.tests.concat(report.exchanges).every(r=>r.reference_result_schema_valid&&r.differences.every(d=>["reference_not_exposed","permitted_optional_information"].includes(d.kind)))&&Object.values(report.trial_assertions).every(Boolean);
  console.log(JSON.stringify(report,null,2));

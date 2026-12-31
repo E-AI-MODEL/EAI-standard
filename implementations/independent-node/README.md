@@ -28,7 +28,7 @@ The `--root` option in the CLI selects a different standard checkout. The fixtur
 - Embedded protection assessments use CP-07-specific requirements only when CP-07 is selected. An ordinary CP-01 case can include a delegable protection dimension without a basis; CP-07 must block that same assessment without a basis or rationale. The CP-01 result must not claim to have evaluated R029's protection-specific requirement.
 - A schema-valid artifact may still contain non-conformant references or represented contradictions. We check only the explicit contradiction of scientific evidence as legally binding, not the substantive applicability of a legal source.
 - Only explicit structured unknown markers and absent prerequisites affect information state. Missing review on a hybrid rule is separately recorded in the scope.
-- JSON-compatible YAML content is exchanged losslessly in meaning, not comments, line order or byte format. Unknown fields in extension data survive import/export.
+- JSON-compatible YAML content is exchanged losslessly in meaning, not comments, line order or byte format. Unknown fields in extension data survive import/export. In each explicit trial, both validator CLIs receive the same input in JSON and then in the independent tool's YAML export. Full trial inputs and result envelopes, both input hashes and cross-encoding outcome stability are retained in the receipt. The reference CLI does not offer artifact export; no claim is made that it exported the input.
 - No production API or external service is contacted by the CLI.
 
 ## Build and evidence
