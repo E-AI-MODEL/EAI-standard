@@ -32,15 +32,26 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run own validator against machine fixture expectations
         working-directory: implementations/independent-node
-        run: npm run --silent test > machine-result.json
+        run: |
+          set +e
+          npm run --silent test > machine-result.json
+          status=$?
+          node summarize.mjs machine-result.json || status=1
+          exit "$status"
       - name: Run independent exchange and compare with reference CLI
         if: always()
         working-directory: implementations/independent-node
-        run: npm run --silent compare > comparison-result.json
+        run: |
+          set +e
+          npm run --silent compare > comparison-result.json
+          status=$?
+          node summarize.mjs comparison-result.json || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         with:
           name: independent-conformance-receipts
           path: |
             implementations/independent-node/machine-result.json
             implementations/independent-node/comparison-result.json
+            implementations/independent-node/package-lock.json
         if: always()

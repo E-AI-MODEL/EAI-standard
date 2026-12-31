@@ -49,7 +49,7 @@ export function loadStandard(root) {
     evidence:ids(read(root,"standard/evidence-types.yaml").evidence_types),
     protection:ids(read(root,"standard/protection.yaml").requirements),
     position:ids(read(root,"standard/concept-positioning.yaml").positions),
-    rule:ids(ruleMap.rules), skill:new Set(), microstructure:new Set(), remediation:new Set()
+    rule:ids(ruleMap.normative_rules), skill:new Set(), microstructure:new Set(), remediation:new Set()
   };
   for (const [section,key,field] of [
     ["skill_registries","skill","skills"],
@@ -232,7 +232,7 @@ export function validate(a,p,std) {
         if(act.decomposition && ["unknown","not_assessed"].includes(act.decomposition.status))keep(path+"/decomposition",act.decomposition);
         ms.forEach((m,k)=>{
           const mp=path+"/microstructures/"+k;
-          idCheck("microstructure",m.id,mp+"/id");
+          if(!(std.version==="0.6.0" && /^LOCAL-MS-[A-Z0-9-]+$/.test(m.id)))idCheck("microstructure",m.id,mp+"/id");
           if(memberIds.has(m.id))report("EAI-D026",mp+"/id",{reason:"Duplicate within core action"});memberIds.add(m.id);
           list(m.ai_actions).forEach((r,l)=>idCheck("action",r,mp+"/ai_actions/"+l));
           list(m.evidence_refs).forEach((r,l)=>{if(!evidence.has(r))report("EAI-D026",mp+"/evidence_refs/"+l,{reason:"Unresolved local evidence reference",reference:r});});
