@@ -25,8 +25,8 @@
       "description": "Conformance profile whose requirements the result addresses."
     },
     "standard_version": {
-      "const": "0.5.1-candidate",
-      "description": "EAI Standard candidate implemented by this document; not the artifact revision."
+      "const": "0.6.0",
+      "description": "EAI Standard release implemented by this document; not the artifact revision."
     },
     "conformance": {
       "enum": [
@@ -64,7 +64,26 @@
         "$ref": "extension.schema.json"
       },
       "description": "Additional data held under a publisher-controlled URI namespace."
+    },
+    "evaluation_scope": {
+      "$ref": "evaluation-scope.schema.json"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "CP-06"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evaluation_scope"
+        ]
+      }
+    }
+  ]
 }

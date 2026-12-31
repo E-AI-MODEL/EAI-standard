@@ -26,4 +26,4 @@ python scripts/test_portal.py
 
 The browser check exercises desktop and mobile layouts, search, navigation, filters, schema inspection, version comparison, language and theme. Screenshots are emitted in `portal-screenshots/` and uploaded by the publication workflow.
 
-On `main`, the publication workflow verifies the site first, then publishes immutable candidate Git tags and pre-releases from the pin map, then rebuilds with the tags present and deploys. A failed check blocks that pipeline; PR runs have no write access to tags or Pages.
+On `main`, the publication workflow verifies the site first, then publishes immutable version tags and releases from the pin map (candidate suffixes remain pre-releases), then rebuilds with the tags present and deploys. A failed check blocks that pipeline; PR runs have no write access to tags or Pages.

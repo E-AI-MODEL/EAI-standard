@@ -64,7 +64,7 @@ An external implementer can distinguish human, educational and technical constru
 
 ## 0.5.1 candidate — Pre-0.6 harmonization
 
-Implemented in the working, unpinned candidate:
+Implemented in the historical candidate:
 
 - uniform live registry envelopes and separate standard/artifact revisions;
 - strict complete-registry and supporting-item validation;
@@ -82,9 +82,7 @@ Goal: make interpretation differences detectable by machines after semantic alig
 
 Already running before 0.6: schema/reference checks, machine fixtures, candidate
 reference-validator regressions and versioned publication checks in CI. These
-provide implementation evidence for the tested automatic behaviour. The full
-release still needs independent implementation comparison and the outstanding
-[scope/applicability decisions](proposals/0.6-evaluation-scope/).
+provide implementation evidence for the tested automatic behaviour. The 0.6.0 release adds canonical evaluation scope and a bounded independent implementation comparison, including the three exchange scenarios, plus a REST access layer. The [interoperability report](docs/independent-conformance-0.6.md) states the tested scope, discrepancies and limits. CP-05 and CP-06 remain outside the independent implementation; institutional adoption and substantive review remain separate work.
 
 Deliverables:
 
@@ -95,7 +93,8 @@ Deliverables:
 - identifier uniqueness and reference-resolution checks;
 - version consistency checks;
 - first reference validator after 0.5 semantics are sufficiently fixed;
-- implementation guide for developers (first version: [`docs/implementation-guide.md`](docs/implementation-guide.md); to be updated when the 0.6 proposals are adopted).
+- implementation guide for developers ([`docs/implementation-guide.md`](docs/implementation-guide.md));
+- version-bound REST access to the reference validator and canonical artifacts.
 
 Exit condition:
 

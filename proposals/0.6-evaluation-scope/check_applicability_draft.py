@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -28,8 +29,15 @@ def load(path):
 
 def main() -> int:
     draft = load(DRAFT)
-    rules = [r["id"] for r in load(ROOT / "standard/rules.yaml")["normative_rules"]]
-    profiles = load(ROOT / "standard/conformance-profiles.yaml")["profiles"]
+    # This proposal remains historical. Compare its original envelope to the
+    # source it was prepared against, rather than silently updating the draft.
+    pinned = json.loads((ROOT / "schema-snapshots.json").read_text(encoding="utf-8")).get(draft["standard_version"])
+    def source(path):
+        if pinned:
+            return yaml.safe_load(subprocess.check_output(["git", "show", f"{pinned}:{path}"], cwd=ROOT, text=True))
+        return load(ROOT / path)
+    rules = [r["id"] for r in source("standard/rules.yaml")["normative_rules"]]
+    profiles = source("standard/conformance-profiles.yaml")["profiles"]
     profile_ids = {p["id"] for p in profiles}
     keys = {f"{p['id']}:{k}" for p in profiles for lst in PROFILE_LISTS for k in p.get(lst) or []}
     # Inclusion keys such as all_CP-01_requirements or CP-01 refer to other profiles, not to checks.
@@ -95,6 +103,30 @@ def main() -> int:
     print(f"  profile-independent rules ({len(independent)}): {', '.join(independent)}")
     print(f"  profile requirements without a rule, reported separately ({len(without_rule)}): "
           f"{', '.join(sorted(without_rule))}")
+    # Independently validate the accepted mapping against current canonical data.
+    current = load(ROOT / "standard/rule-executability.yaml")
+    if "applicability" in current:
+        live_profiles = load(ROOT / "standard/conformance-profiles.yaml")
+        live_rules = {r["id"] for r in load(ROOT / "standard/rules.yaml")["normative_rules"]}
+        live_keys = {f"{p['id']}:{k}" for p in live_profiles["profiles"] for lst in PROFILE_LISTS for k in p.get(lst) or []}
+        live_ids = {p["id"] for p in live_profiles["profiles"]}
+        live_structural = {k for k in live_keys if k.split(":", 1)[1].startswith("all_CP-") or k.split(":", 1)[1] in live_ids}
+        annotations = current["applicability"]
+        assert set(annotations) == live_rules == set(current["rules"])
+        live_used = {k for r in annotations.values() for k in r["profile_checks"]}
+        assert all(set(r["applies_to"]) <= set(current["artifact_types"]) and r["applies_to"] for r in annotations.values())
+        assert all(r.get("condition") in current["conditions"] for r in annotations.values() if r.get("condition"))
+        requirements = live_profiles["profile_requirements_without_rule"]
+        standalone = {i["key"] for i in requirements}
+        assert len(standalone) == len(requirements)
+        assert not standalone & live_used
+        assert live_used | standalone == live_keys - live_structural
+        fields = json.loads((ROOT / "schemas/implementation-declaration.schema.json").read_text(encoding="utf-8"))["properties"]
+        assert all(i.get("contract_field") in fields for i in requirements if i.get("contract_field"))
+        scope = json.loads((ROOT / "schemas/evaluation-scope.schema.json").read_text(encoding="utf-8"))
+        assert set(scope["properties"]["rules_decided"]["items"]["enum"]) == live_rules
+        assert set(scope["properties"]["requirements_decided"]["items"]["enum"]) == standalone
+        print(f"[canonical scope] {len(live_rules)} rules and {len(standalone)} separate requirements covered")
     return 0
 
 

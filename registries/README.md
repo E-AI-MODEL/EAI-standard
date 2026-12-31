@@ -59,7 +59,7 @@ Their microstructure coverage should therefore reuse existing human-action micro
 ## Version metadata
 
 Every live skill, microstructure and intervention registry declares
-`standard_version: 0.5.1-candidate` and a separate `artifact_version`.
+`standard_version: 0.6.0` and a separate `artifact_version`.
 The artifact revision changes when its container or content changes; it is not
 forced to equal the standard release. Microstructure containers use
 `registry_focus` with the index registry ID. Older bundle identifiers are retained

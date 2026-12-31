@@ -4,7 +4,7 @@ This directory contains human-readable documentation for the candidate standard.
 
 ## Current candidate
 
-The working candidate is `0.5.1-candidate`. Start with
+The current official pre-1.0 release is `0.6.0`. [Migration from 0.5 to 0.6](migration-0.5-to-0.6.md) explains the exchange changes. Start with
 [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) for the stricter registry
 contracts, scoped decomposition declarations and consumer impact. The published
 0.5.0 snapshot and its versioned schema views remain fixed.
@@ -45,6 +45,7 @@ The original proposal is preserved for change provenance; the public-interface m
 - [`versioning-and-identifiers.md`](versioning-and-identifiers.md) — version and identifier strategy.
 - [`conformance-suite.md`](conformance-suite.md) — the executable machine fixtures, broader review requirements and 0.6 release gate.
 - [`validator-core-contract.md`](validator-core-contract.md) — framework-agnostic contract and boundaries of the candidate implementation.
+- [`independent-conformance-0.6.md`](independent-conformance-0.6.md) — scoped implementation comparison and REST integration evidence for 0.6.0.
 - [`implementation-guide.md`](implementation-guide.md) — how to build an independent validator or tool: profiles, loading the standard, processing order, results, testing against the fixtures and the 0.6 exchange trial.
 - [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) — current contract changes and preservation of released snapshots.
 - [`migration-0.3-to-0.4.md`](migration-0.3-to-0.4.md) — migration of conformance serialization, diagnostics and version metadata.

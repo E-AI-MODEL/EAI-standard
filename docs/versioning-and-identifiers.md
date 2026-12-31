@@ -9,7 +9,7 @@ EAI Standard separates the version of the standard from versions of supporting a
 Example:
 
 ```yaml
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 ```
 
 A canonical artifact should not use an ambiguous top-level `version` field when that field could be read as either a standard version or an artifact revision.
@@ -76,15 +76,14 @@ This allows local innovation without creating ambiguity about what belongs to th
 
 ## Versioned schema publication
 
-The unversioned schema URLs under `/schemas/`, `/system-profiles/` and `/dictionary/` refer to the current candidate. Generated copies under `/releases/<standard_version>/` use version-specific `$id` values so references resolve within that version. They are generated views, not separately maintained specifications. Record a candidate's approved source commit in `schema-snapshots.json`. The map can include the current candidate. A pinned version must not change its canonical artifacts or schema contents; use a new version for such a change. The main-branch publication workflow creates and verifies Git tags and GitHub pre-releases from these pins without moving existing tags. Until pinned, a candidate can still change. Publication of the concept namespace under `/id/` is separate.
+The unversioned schema URLs under `/schemas/`, `/system-profiles/` and `/dictionary/` refer to the current version. Generated copies under `/releases/<standard_version>/` use version-specific `$id` values so references resolve within that version. They are generated views, not separately maintained specifications. Record a version's approved source commit in `schema-snapshots.json`. The map can include the current version. A pinned version must not change its canonical artifacts or schema contents; use a new version for such a change. The main-branch publication workflow creates and verifies Git tags and GitHub releases from these pins (versions with candidate suffixes remain pre-releases) without moving existing tags. Until pinned, a development version can still change. Publication of the concept namespace under `/id/` is separate.
 
 CI builds and validates the site. Deployment requires GitHub Pages configured with GitHub Actions as its source. A successful build does not establish live HTTP resolution.
 
 ## Pre-0.6 maintenance candidate
 
-The working 0.5.1 candidate changes representation strictness and reporting, not
+The historical 0.5.1 candidate changed representation strictness and reporting, not
 the meaning of an existing concept identifier. The closed supporting-item
 contracts and profile-specific completeness checks are intentional pre-1.0
 compatibility changes, documented in [migration guidance](migration-0.5-to-0.5.1.md).
-Historical consumers keep using their released schema version. The 0.5.1
-candidate is not pinned and does not satisfy the independent 0.6 release gate.
+Historical consumers keep using their pinned schema version. The 0.5.1 candidate is preserved at its exact source revision; the 0.6 comparison is separate.

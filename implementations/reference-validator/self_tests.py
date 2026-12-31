@@ -149,7 +149,7 @@ def test_scope_reports_where_evaluation_stopped(canon):
     invalid = validate_case(case(claim_type="bogus"), "CP-01", canon)
     data = invalid["extensions"][0]["data"]
     assert data["evaluation_completed"] is False and data["stopped_at"] == "schema_validation"
-    assert codes(invalid) == ["refval:schema_invalid"], codes(invalid)
+    assert codes(invalid) == ["EAI-D034"], codes(invalid)
     version = validate_case(case(standard_version="0.4.0-candidate"), "CP-01", canon)["extensions"][0]["data"]
     assert version["stopped_at"] == "standard_version"
 
@@ -235,7 +235,7 @@ def test_profile_dispatch(canon):
     declaration = {"artifact_type": "implementation_declaration", "implementation_id": "unverified-claim",
                    "standard_version": canon.version, "supported_profiles": ["CP-01","CP-02","CP-03","CP-04","CP-05","CP-07","CP-08"],
                    "structured_diagnostics": True, "unsupported_optional_semantics": [],
-                   "protection_assessment_schema_support": True}
+                   "protection_assessment_schema_support": True, "evaluation_scope_reported": True}
     out = validate_case(declaration, "CP-06", canon)
     assert out["information_state"] == "contains_unknowns"
     assert out["extensions"][0]["data"]["full_profile_evaluated"] is False
@@ -299,6 +299,108 @@ def test_candidate_receipt_rejects_contradictory_results(canon):
         except ValueError:
             continue
         raise AssertionError(f"contradictory candidate receipt accepted: {mutate}")
+
+
+def test_scope_is_exhaustive_and_stopped_state_is_consistent(canon):
+    normal = validate_case(case(), "CP-02", canon)
+    left = normal["evaluation_scope"]
+    assert left == normal["extensions"][0]["data"]["evaluation_scope"]
+    assert set(left["rules_decided"]) | {r["rule"] for r in left["rules_not_decided"]} == canon.rules
+    assert set(left["requirements_decided"]) | {r["requirement"] for r in left["requirements_not_decided"]} == set(canon.standalone_requirements)
+    assert left["completed"] and left["stopped_at"] is None
+    assert all(canon.executability[r] == "machine" for r in left["rules_decided"])
+    assert "EAI-R027" in left["rules_decided"]
+    for mutate in ("absent_rule", "duplicate_across", "duplicate_within", "absent_requirement", "mismatched_state", "wrong_class"):
+        damaged = copy.deepcopy(normal)
+        scope = damaged["evaluation_scope"]
+        if mutate == "absent_rule":
+            scope["rules_decided"].pop()
+        elif mutate == "duplicate_across":
+            scope["rules_not_decided"].append({"rule": scope["rules_decided"][0], "reason": "not_supported"})
+        elif mutate == "duplicate_within":
+            repeated = scope["rules_not_decided"][0]["rule"]
+            scope["rules_not_decided"].append({"rule": repeated, "reason": "not_supported"})
+        elif mutate == "absent_requirement":
+            scope["requirements_not_decided"].pop()
+        elif mutate == "mismatched_state":
+            scope["completed"] = False
+        else:
+            rule = scope["rules_not_decided"][0]
+            rule["reason"] = "human_review_not_supplied" if canon.executability[rule["rule"]] != "human_review" else "hybrid_judgement_not_supplied"
+        assert not canon.result_validator.is_valid(damaged), mutate
+    stopped = validate_case(case(goal=None), "CP-01", canon)["evaluation_scope"]
+    assert not stopped["completed"] and stopped["stopped_at"] == "schema_validation"
+    assert not stopped["rules_decided"] and not stopped["requirements_decided"]
+    assert all(x["reason"] == "evaluation_stopped" for x in stopped["rules_not_decided"] + stopped["requirements_not_decided"])
+
+
+def test_scope_artifact_profile_and_review_boundaries(canon):
+    adapter = yaml.safe_load((DEFAULT_ROOT / "adapters/edi-2.0/adapter.yaml").read_text())
+    out = validate_case(adapter, "CP-04", canon)["evaluation_scope"]
+    r = {x["rule"]: x["reason"] for x in out["rules_not_decided"]}
+    assert r["EAI-R027"] == "not_applicable"
+    assert r["EAI-R014"] == "hybrid_judgement_not_supplied"
+    doc = case()
+    doc["actors"][0]["core_actions"][0]["protection"] = {"dimensions": [
+        {"requirement_id": "PRT-01", "status": "delegable", "bases": []}]}
+    low = validate_case(doc, "CP-01", canon)
+    high = validate_case(doc, "CP-07", canon)
+    assert low["conformance"] == "conformant" and high["conformance"] == "non_conformant"
+    assert {"rule": "EAI-R029", "reason": "not_required_by_profile"} in low["evaluation_scope"]["rules_not_decided"]
+    assert "EAI-R029" in high["evaluation_scope"]["rules_decided"]
+    mastery = yaml.safe_load((DEFAULT_ROOT / "examples/protection/ai-product-mastery-invalid.yaml").read_text())
+    out = validate_case(mastery, "CP-03", canon)
+    assert out["conformance"] == "conformant"
+    reasons = {x["rule"]: x["reason"] for x in out["evaluation_scope"]["rules_not_decided"]}
+    assert reasons["EAI-R007"] == "hybrid_judgement_not_supplied"
+    assert reasons["EAI-R008"] == "hybrid_judgement_not_supplied"
+    assert reasons["EAI-R010"] == "applicability_undetermined"
+
+
+def test_local_case_microstructures_and_reserved_references(canon):
+    doc = case()
+    micros = doc["actors"][0]["core_actions"][0]["microstructures"]
+    micros[0]["id"] = "LOCAL-MS-ILLUSTRATIVE"
+    out = validate_case(doc, "CP-02", canon)
+    assert out["conformance"] == "conformant" and "EAI-D026" not in codes(out)
+    micros.append(copy.deepcopy(micros[0]))
+    assert "refval:duplicate_id" in codes(validate_case(doc, "CP-02", canon))
+    micros.pop()
+    micros[0]["id"] = "MS-DOES-NOT-EXIST"
+    assert "EAI-D026" in codes(validate_case(doc, "CP-02", canon))
+    registry_item = {"id": "LOCAL-MS-ILLUSTRATIVE", "label": "local", "description": "local only"}
+    assert validate_case(registry_item, "CP-05", canon)["conformance"] == "non_conformant"
+
+
+def test_standalone_protection_assessment_scope(canon):
+    doc = {"dimensions": [{"requirement_id": "PRT-03", "status": "delegable", "bases": [],
+                           "rationale": "Explicit bounded rationale."}]}
+    out = validate_case(doc, "CP-07", canon)
+    assert out["conformance"] == "conformant"
+    assert "EAI-R029" in out["evaluation_scope"]["rules_decided"]
+    assert {"rule": "EAI-R027", "reason": "not_applicable"} in out["evaluation_scope"]["rules_not_decided"]
+    doc["dimensions"][0]["rationale"] = None
+    assert "EAI-D023" in codes(validate_case(doc, "CP-07", canon))
+    doc["dimensions"][0]["status"] = "unknown"
+    out = validate_case(doc, "CP-07", canon)
+    assert out["information_state"] == "contains_unknowns"
+    assert out["retained_unknowns"] == [{"path": "$.dimensions[0].status"}]
+
+
+def test_declaration_reports_unverified_capabilities(canon):
+    declaration = {"artifact_type": "implementation_declaration", "implementation_id": "unverified",
+                   "standard_version": canon.version, "supported_profiles": ["CP-01", "CP-02", "CP-03", "CP-04", "CP-05", "CP-07", "CP-08"],
+                   "structured_diagnostics": True, "unsupported_optional_semantics": [],
+                   "protection_assessment_schema_support": True, "evaluation_scope_reported": True}
+    out = validate_case(declaration, "CP-06", canon)
+    assert out["conformance"] == "conformant"
+    assert out["extensions"][0]["data"]["full_profile_evaluated"] is False
+    scope = out["evaluation_scope"]
+    assert "CP-06:evaluation_scope_reported" in scope["requirements_decided"]
+    assert {"requirement": "CP-06:structured_diagnostics", "reason": "not_supported"} in scope["requirements_not_decided"]
+    assert {"requirement": "CP-06:protection_assessment_schema_support", "reason": "not_supported"} in scope["requirements_not_decided"]
+    del out["evaluation_scope"]
+    assert not canon.result_validator.is_valid(out)
 
 
 def main():

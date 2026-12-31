@@ -29,12 +29,28 @@ The same rule applies to protection assessment. A case may conform while legal a
 
 The result dimensions above do not say which checks were performed. In particular, `information_state: complete` is not evidence that review took place. The [candidate reference validator](../implementations/reference-validator/) reports automatic checks. An automatic pass is not a full-profile verdict or a finding about the learner. When coverage is absent or partial, do not display an unqualified full-profile approval. A claim about independent mastery, for example, still needs evidence that fits the claim and any applicable review.
 
-In 0.5.1, the reference validator's extension includes an `evaluation_scope`
-object with decided/undecided rule lists and reasons. Each canonical rule is
-accounted for exactly once. Structural checks do not close a complete hybrid
-rule, and a stopped run does not claim that machine rules were decided. This
-reporting is implementation-specific; the existing
-[0.6 proposal](../proposals/0.6-evaluation-scope/) remains unadopted.
+The 0.6 result contract promotes the prior implementation-specific `evaluation_scope`
+to a canonical field ([schema](../schemas/evaluation-scope.schema.json)). The
+scope has two separate axes: every canonical rule and every profile requirement
+that checks no rule. Each must appear once across the respective decided and
+undecided lists. `completed` means the run reached the end of its checks,
+not that the profile or educational judgement is fully decided.
+
+Apply the rule's artifact and condition annotation before judging coverage.
+A protection assessment embedded in a case also activates the protection
+assessment artifact type. An absent structured condition can establish
+`not_applicable`; a material condition not represented by structure remains
+`applicability_undetermined`. Profile inheritance comes from the active profile
+requirements; a profile-independent rule cannot be excluded simply because no
+profile names it. Distinguish `not_required_by_profile` from `not_supported`,
+unprovided hybrid or human review, and `evaluation_stopped`.
+
+CP-06 results always include scope. Other conformant results with relevant or
+potentially relevant undecided requirements must include it too. A consumer
+must not infer full approval from an omitted or partial scope. A declaration
+of support for all profiles is not evidence that the implementation actually
+supports them. The canonical generic schema-failure diagnostic is now
+`EAI-D034`; use a more specific canonical diagnostic when applicable.
 
 Missing review and missing case information are different. Under CP-02/03/08,
 absent allocation operations need a scoped reason before the automatic result
@@ -136,8 +152,10 @@ The machine fixtures are executed by the candidate reference validator in CI.
 The broader domain expectations also contain hybrid and human-review findings;
 those are not all automatic decisions. Implementation code must follow the
 published semantics rather than redefine them from its own outputs. The
-independent 0.6 implementation comparison remains open.
+independent implementation exchange is documented separately; implementation tests do not establish educational correctness.
 
 ## Semantic alignment profile (CP-08)
 
 CP-08 adds semantic interpretation to human-AI allocation. The case can represent separate concept meanings and a learner-only action specialization. A schema check cannot determine whether a meaning is correct or whether the selected learner action carries the learning. Report unresolved interpretation as unknown and distinguish structural, hybrid and human-review rules. CP-06 includes CP-08 in 0.5. A result must identify the actual standard version and profile; a valid result JSON object is not proof that the validator executed its rules.
+
+Optional null override/rollback capability values remain unresolved, not false. A null optional capability alone does not establish a material information gap. An explicit unresolved control condition or absent required detail may do so.

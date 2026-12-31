@@ -34,4 +34,10 @@ Presentation is intentionally outside the normative standard. A renderer may sim
 
 Validators should return structured conformance results using `schemas/conformance-result.schema.json` and the diagnostic codes in `standard/diagnostics.yaml`.
 
-A candidate reference validator is available in [`reference-validator/`](reference-validator/README.md).
+Available implementations:
+
+- [`reference-validator/`](reference-validator/README.md): automatic reference checks and canonical result coverage.
+- [`independent-node/`](independent-node/README.md): separately authored deterministic checks for CP-01–04, CP-07 and CP-08.
+- [`rest-api/`](rest-api/README.md): source-bound REST transport for the reference validator; not an independent implementation.
+
+See the [0.6 interoperability report](../docs/independent-conformance-0.6.md) for what was compared and what remains outside the evidence.

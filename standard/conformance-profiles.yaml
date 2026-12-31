@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 result_model:
   conformance:
@@ -11,6 +11,28 @@ result_model:
     incomplete: Required information is missing in a way that prevents the selected profile from being fully evaluated.
   separation_rule: >-
     Unknown information is not itself a conformance failure. A conformant representation may contain explicit unknowns. Non-conformance occurs when a structural or normative requirement is violated, including when unknown information is silently converted into a stronger substantive judgement.
+
+  evaluation_scope:
+    requirement: >-
+      Every CP-06 result MUST include evaluation_scope. A conformant result for another profile MUST
+      include it whenever an applicable or potentially applicable requirement remains undecided. A
+      completed validation run is not full-profile approval: it may leave substantive judgements open.
+      Producers SHOULD report scope on every result.
+    exact_coverage: >-
+      When scope is present, all canonical rules and all requirements listed in
+      profile_requirements_without_rule MUST appear exactly once across their respective decided and
+      not_decided arrays. A hybrid or human-review rule MUST NOT be marked decided merely because a
+      structural portion was checked.
+    applicability: >-
+      Use standard/rule-executability.yaml as the sole authoritative applicability annotation. If the
+      rule applies only to another artifact or its structured condition is false, report
+      not_applicable. If it has profile_checks but none are required by the selected profile or its
+      inherited profiles, and its checks were not fully performed, report not_required_by_profile.
+      Rules without profile_checks are profile-independent. Where contextual applicability cannot be
+      established, report applicability_undetermined. Otherwise distinguish hybrid or human review
+      not supplied from unsupported checks. Early termination reports every rule and standalone
+      requirement as evaluation_stopped. These distinctions MUST NOT change the meanings of
+      conformance or information_state.
 
 profiles:
   - id: CP-01
@@ -89,7 +111,7 @@ profiles:
 
   - id: CP-06
     label: full_interoperability
-    purpose: Declare broad implementation support for the candidate standard.
+    purpose: Declare broad implementation support for the standard.
     requires:
       - CP-01
       - CP-02
@@ -102,6 +124,7 @@ profiles:
       - declared_standard_version
       - declared_unsupported_optional_semantics
       - protection_assessment_schema_support
+      - evaluation_scope_reported
 
   - id: CP-07
     label: protection_assessment
@@ -147,3 +170,25 @@ notes:
   - Information completeness and conformance are separate result dimensions.
   - Profiles describe structural and semantic interoperability, not educational effectiveness.
   - Passing conformance does not validate the quality of an instructional design, protection recommendation or AI system.
+
+
+profile_requirements_without_rule:
+  - key: CP-05:human_readable_label
+    applies_to: [registry_item]
+  - key: CP-05:definition_or_description
+    applies_to: [registry_item]
+  - key: CP-06:structured_diagnostics
+    applies_to: [implementation]
+    contract_field: structured_diagnostics
+  - key: CP-06:declared_standard_version
+    applies_to: [implementation]
+    contract_field: standard_version
+  - key: CP-06:declared_unsupported_optional_semantics
+    applies_to: [implementation]
+    contract_field: unsupported_optional_semantics
+  - key: CP-06:protection_assessment_schema_support
+    applies_to: [implementation]
+    contract_field: protection_assessment_schema_support
+  - key: CP-06:evaluation_scope_reported
+    applies_to: [implementation]
+    contract_field: evaluation_scope_reported

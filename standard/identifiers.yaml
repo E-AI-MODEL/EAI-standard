@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 purpose: >-
   Defines the canonical identifier and URI strategy for concepts exchanged under the EAI Standard without requiring every artifact to duplicate its URI explicitly.
@@ -47,6 +47,14 @@ identifier_classes:
   adapter:
     id_pattern: '^ADP-[A-Z0-9.-]+$'
     uri_template: 'https://e-ai-model.github.io/EAI-standard/id/adapter/{id}'
+
+case_local_microstructure:
+  id_pattern: '^LOCAL-MS-[A-Z0-9-]+$'
+  namespace: Only within a single case core human action; the ID is not a registry identifier.
+  rule: >-
+    A concrete case MAY identify a constituent operation not represented by a registry microstructure with
+    a case-local ID. This ID MUST NOT be presented as a canonical reusable microstructure or used as a
+    registry reference. Its label supplies local meaning and MUST NOT redefine a canonical construct.
 
 rules:
   - A canonical identifier MUST be unique within its identifier class for a released standard version.

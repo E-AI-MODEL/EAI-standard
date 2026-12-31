@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 principles:
   - Evidence is interpreted relative to a stated claim.

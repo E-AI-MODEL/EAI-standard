@@ -1,5 +1,5 @@
 id: CASE-PROTECTION-INVALID-001
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 context: >-
   Hypothetical practice case. A learner performs part of a reasoning operation with AI support; only current supported performance is described.
 goal: >-
@@ -20,7 +20,7 @@ actors:
         status: confirmed
         process_position_refs: [PP-01]
         microstructures:
-          - id: MS-EXAMPLE-REASON
+          - id: LOCAL-MS-EXAMPLE-REASON
             label: generate_reasoning_step
             human_execution: partial
             ai_actions: [AIA-10]

@@ -1,5 +1,5 @@
-standard_version: 0.5.1-candidate
-status: candidate
+standard_version: 0.6.0
+status: released_pre_1_0
 
 purpose: >-
   Classifies canonical EAI rules by the degree to which a framework-agnostic validator may evaluate them from supplied structured data. This file does not change the meaning or authority of the rules. It constrains validator behaviour so implementation logic does not become hidden normative semantics.
@@ -95,3 +95,206 @@ constraints:
   - Hybrid and human-review rules MUST preserve unresolved substantive judgements as uncertainty or explicit review requirements.
   - A validator implementation MUST NOT use an LLM or heuristic as hidden authority to convert a hybrid or human-review rule into a machine rule.
   - A future change in executability classification MUST NOT silently change the underlying normative rule.
+
+# Scope annotations use the existing rule interpretations; these do not add educational constructs.
+artifact_types:
+  case: Concrete case.
+  adapter: Source-preserving model adapter.
+  registry_item: Individual reusable skill, microstructure or remediation pattern.
+  protection_assessment: Standalone assessment or assessment embedded in a case core action.
+  implementation: CP-06 implementation declaration; not proof of implemented capability.
+  context_overlay: Non-canonical context overlay; no independent conformance profile is assigned in this release.
+
+# The following condition tokens are representation predicates, not inference rules.
+# true means applicable, false means explicitly outside the condition, unknown means
+# a substantive applicability judgement is unavailable. A missing token means true
+# when the artifact type is in applies_to.
+conditions:
+  decomposition_relevant: >-
+    True if any core action has microstructures; otherwise unknown because whether
+    decomposition is needed cannot be decided from its absence or a supplied rationale alone.
+  claim_present: >-
+    True when claim_type differs from none; false when claim_type is none.
+  independent_mastery_claim: >-
+    True when claim_type is independent_mastery; false otherwise.
+  human_control_or_professional_judgement: >-
+    True when a non-null human_control is supplied or claim_type is professional_judgement;
+    false otherwise.
+  handback_claim: >-
+    False for none and current_performance. For independent_mastery, retention, transfer
+    or professional_judgement, applicability is unknown without substantive review of
+    whether AI materially performed or obscured the action.
+  remediation_referenced_or_described: >-
+    True for a remediation registry item or a case with a non-null remediation_ref;
+    otherwise unknown because remediation may be described but not established from structure.
+  multiple_actors: >-
+    True if the case lists more than one actor or an actor of type multiple_humans;
+    false otherwise, within the supplied representation.
+  implementation_declaration: >-
+    True when the artifact type is implementation.
+  independence_claim: >-
+    True for independent_mastery, retention or transfer; false for none;
+    unknown for current_performance or professional_judgement.
+  extension_present: >-
+    True if the supplied artifact has a nonempty extensions array; false otherwise.
+  context_review: >-
+    Unknown because the condition requires substantive context not identified by a
+    dedicated structured field. Do not infer the predicate from text or a keyword.
+  decomposed_action: >-
+    True if any case core action has microstructures, false otherwise.
+  concept_positions_present: >-
+    True if a concept meaning has a non-null position_ref; unknown if meanings
+    exist with positions unresolved; false if no concept meanings are supplied.
+
+# Evaluate artifact applicability first, then selected profile (including inherited checks), then decision.
+# When the type/condition are applicable and profile_checks is empty, the rule remains profile independent.
+# A missing material contextual judgement must be reported as applicability_undetermined, never guessed.
+applicability:
+  EAI-R001:
+    applies_to: [case]
+    profile_checks: [CP-01:goal]
+  EAI-R002:
+    applies_to: [case]
+    profile_checks: [CP-01:at_least_one_process_position]
+  EAI-R003:
+    applies_to: [case, registry_item]
+    profile_checks: [CP-01:at_least_one_core_action_or_unknown_marker, CP-05:registry_item_not_globally_core]
+  EAI-R004:
+    applies_to: [case]
+    when: The case decomposes or should decompose a core human action.
+    profile_checks: [CP-02:microstructure_level_analysis_when_allocation_differs, CP-02:decomposition_or_explicit_scoped_reason_for_omission]
+    condition: decomposition_relevant
+  EAI-R005:
+    applies_to: [case]
+    profile_checks: [CP-02:separate_human_execution]
+  EAI-R006:
+    applies_to: [case]
+    profile_checks: []
+  EAI-R007:
+    applies_to: [case]
+    when: The case makes a claim other than none.
+    profile_checks: [CP-03:explicit_claim_type, CP-03:claim_matched_evidence_for_supported_claims]
+    condition: claim_present
+  EAI-R008:
+    applies_to: [case]
+    when: The case claims independent mastery.
+    profile_checks: [CP-03:generated_product_as_sole_independent_mastery_evidence]
+    condition: independent_mastery_claim
+  EAI-R009:
+    applies_to: [case]
+    when: The case records human control or claims professional judgement.
+    profile_checks: []
+    condition: human_control_or_professional_judgement
+  EAI-R010:
+    applies_to: [case]
+    when: AI materially performed or obscured a core action and a mastery or professional-judgement claim is made.
+    profile_checks: [CP-03:handback_and_redemonstration_when_required]
+    condition: handback_claim
+  EAI-R011:
+    applies_to: [case, registry_item]
+    when: Remediation is referenced or described.
+    profile_checks: []
+    condition: remediation_referenced_or_described
+  EAI-R012:
+    applies_to: [case, adapter, registry_item, protection_assessment]
+    profile_checks: [CP-02:unknowns_preserved, CP-03:unknown_coerced_to_judgement, CP-07:unknowns_preserved, CP-08:unknowns_preserved]
+  EAI-R013:
+    applies_to: [case]
+    when: The situation involves more than one human actor.
+    profile_checks: []
+    condition: multiple_actors
+  EAI-R014:
+    applies_to: [adapter]
+    profile_checks: [CP-04:source_elements, CP-04:original_source_labels, CP-04:retained_unmapped_elements, CP-04:silent_source_element_deletion, CP-04:source_terminology_replacement]
+  EAI-R015:
+    applies_to: [context_overlay]
+    profile_checks: []
+  EAI-R016:
+    applies_to: [implementation]
+    profile_checks: []
+    when: An implementation declaration or conformance claim is supplied.
+    condition: implementation_declaration
+  EAI-R017:
+    applies_to: [case]
+    when: A claim depends on the degree of human independence.
+    profile_checks: []
+    condition: independence_claim
+  EAI-R018:
+    applies_to: [case]
+    profile_checks: []
+  EAI-R019:
+    applies_to: [case]
+    profile_checks: []
+  EAI-R020:
+    applies_to: [case, adapter, registry_item, protection_assessment]
+    profile_checks: [CP-02:explicit_canonical_ai_actions, CP-05:stable_item_identifier]
+  EAI-R021:
+    applies_to: [case, adapter, registry_item, protection_assessment]
+    when: The artifact carries an extension.
+    profile_checks: [CP-05:extensions_namespaced]
+    condition: extension_present
+  EAI-R022:
+    applies_to: [adapter]
+    profile_checks: [CP-04:source_reference, CP-04:explicit_mapping_type, CP-04:mapping_presented_as_source_model_content]
+  EAI-R023:
+    applies_to: [case, implementation]
+    profile_checks: []
+  EAI-R024:
+    applies_to: [case]
+    profile_checks: []
+  EAI-R025:
+    applies_to: [case]
+    when: The case concerns learner vulnerability, wellbeing, relational meaning or sensitive pedagogical judgement.
+    profile_checks: []
+    condition: context_review
+  EAI-R026:
+    applies_to: [implementation]
+    profile_checks: []
+    when: An implementation declaration or conformance claim is supplied.
+    condition: implementation_declaration
+  EAI-R027:
+    applies_to: [case]
+    profile_checks: [CP-01:context, CP-01:actor, CP-01:each_core_action_references_its_relevant_process_position_or_positions, CP-01:core_action_interpretable_through_context_goal_actor_and_process_position]
+  EAI-R028:
+    applies_to: [case]
+    when: A core human action is decomposed.
+    profile_checks: [CP-02:selected_microstructures_constituent_of_the_case_core_action]
+    condition: decomposed_action
+  EAI-R029:
+    applies_to: [protection_assessment]
+    profile_checks: [CP-02:protection_if_reported_uses_canonical_dimensions, CP-07:protected_dimension_identifier, CP-07:protection_status, CP-07:typed_basis_for_required_or_recommended_protection, CP-07:rationale_or_basis_for_delegable_status]
+  EAI-R030:
+    applies_to: [protection_assessment]
+    profile_checks: [CP-02:protection_basis_preserves_type_applicability_and_bindingness, CP-03:protection_basis_authority_overstated, CP-07:basis_applicability_when_basis_is_present, CP-07:basis_bindingness_when_basis_is_present, CP-07:source_authority_not_overstated, CP-07:legal_and_scientific_bases_not_conflated, CP-07:required_status_has_applicable_binding_or_EAI_normative_basis]
+  EAI-R031:
+    applies_to: [protection_assessment]
+    profile_checks: [CP-02:protection_status_is_dimension_specific, CP-07:status_assessed_per_dimension, CP-07:no_automatic_status_propagation]
+  EAI-R032:
+    applies_to: [case]
+    profile_checks: [CP-08:distinct_concept_meanings_and_positions_where_material_to_interpretation, CP-08:functional_similarity_not_construct_equivalence]
+  EAI-R033:
+    applies_to: [case]
+    when: The case records concept positions.
+    profile_checks: [CP-08:concept_positions_not_quality_scores]
+    condition: concept_positions_present
+  EAI-R034:
+    applies_to: [case]
+    profile_checks: [CP-08:learner_specific_action_kind_where_applicable_or_explicit_unknown, CP-08:learner_action_specialization_not_a_parallel_action]
+  EAI-R035:
+    applies_to: [case]
+    when: The case makes an educational AI design claim.
+    profile_checks: [CP-08:educational_intent_guides_technical_configuration_when_design_is_claimed]
+    condition: context_review
+  EAI-R036:
+    applies_to: [case]
+    profile_checks: [CP-08:target_action_before_task_density_and_support_replacement_analysis, CP-08:task_density_not_output_volume_or_universal_percentage]
+  EAI-R037:
+    applies_to: [case]
+    when: The case makes a claim about learner meaning-making.
+    profile_checks: [CP-08:meaningful_human_evidence_for_claims_about_meaning_making]
+    condition: context_review
+  EAI-R038:
+    applies_to: [case]
+    when: AI contributes materially to a product and a claim about human thinking or learning is made.
+    profile_checks: []
+    condition: context_review

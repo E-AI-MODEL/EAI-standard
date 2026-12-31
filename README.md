@@ -1,10 +1,10 @@
 # EAI Standard
 
-**Version:** `0.5.1-candidate` (pre-1.0 candidate)
+**Version:** `0.6.0` (official pre-1.0 release; not stable 1.0)
 
 **Licence:** [Apache-2.0](LICENSE) for original EAI material ([scope](LICENSE-SCOPE.md))  
 **Scope:** Model-independent description of human action when AI participates in educational processes.  
-**Status:** Specification, exchange schemas and a [candidate reference validator](implementations/reference-validator/) are available. The validator only runs automatic checks. Independent implementation comparison and sector registration are not yet established.
+**Status:** Specification, exchange schemas, a [reference validator](implementations/reference-validator/), an [independent Node implementation](implementations/independent-node/) and a [REST API](implementations/rest-api/) are available. The two validators agree on the tested automatic outcomes in their shared profile scope. Human review, educational effectiveness, independent institutional adoption and sector registration are not established by that comparison.
 
 The EAI Standard does not prescribe a didactic or pedagogical model. It makes visible which human actions are intended in a concrete educational or learning situation, what role AI takes, what human evidence still matters, which human dimensions should remain protected, and what happens when AI performs an intended human action.
 
@@ -19,6 +19,9 @@ The same grammar applies to two primary actors:
 |---|---|
 | Understand the educational purpose | [Overview](docs/overview.md) and [core concepts](docs/core-concepts.md) |
 | Analyse a learning situation | [Semantic alignment](docs/semantic-alignment.md) and the [worked memory example](examples/semantic-alignment/meaning-split-valid.yaml) |
+| Connect an application via HTTP | [REST API](implementations/rest-api/README.md) (reference-validator transport, not independent) |
+| Compare independent implementations | [0.6 interoperability report](docs/independent-conformance-0.6.md) |
+| Upgrade a 0.5.1 implementation | [Migration to 0.6.0](docs/migration-0.5-to-0.6.md) |
 | Build an implementation | [Canonical public interface](standard/public-interface.yaml), [case schema](schemas/case.schema.json) and [validator contract](docs/validator-core-contract.md) |
 | Work with an existing educational model | [Source-preserving adapters](adapters/README.md) |
 | Look up an EAI term | [English dictionary](dictionary/en.md) or [Dutch dictionary](dictionary/nl.md) |
@@ -41,13 +44,21 @@ The canonical definitions, positions, relations and rules are listed in [`standa
 
 ## Pre-0.6 harmonization
 
-The working 0.5.1 candidate normalizes live registry metadata, validates complete
+The prior 0.5.1 candidate normalizes live registry metadata, validates complete
 registry files, rejects unknown skill/intervention fields and records scoped
 reasons for missing allocation detail. It adds 23 candidate operations only in
 four documented priority domains. The published 0.5.0 snapshot stays fixed.
 See [migration guidance](docs/migration-0.5-to-0.5.1.md) and the
 [current coverage view](registries/coverage/current-status.yaml). The existing
-[0.6 evaluation-scope proposal](proposals/0.6-evaluation-scope/) remains a proposal.
+[0.6 evaluation-scope proposal](proposals/0.6-evaluation-scope/) provides the design rationale for the canonical scope contract.
+
+## What changed in 0.6
+
+- Canonical `evaluation_scope` reports all rules and separate profile requirements exactly once when present. It distinguishes irrelevant, out-of-profile, unsupported, stopped and unresolved review or applicability.
+- `EAI-D034` reports generic schema failure when no specific diagnostic applies.
+- CP-06 declarations explicitly include scope reporting; a self-declaration does not establish a capability or provide certification.
+- Reserved microstructure identifiers resolve to their registry; case-local `LOCAL-MS-*` identifiers may label local constituent operations and are not canonical IDs.
+- See [migration from 0.5 to 0.6](docs/migration-0.5-to-0.6.md) and [conformance](docs/conformance.md).
 
 ## What changed in 0.5
 
@@ -257,16 +268,17 @@ python scripts/render_dictionary.py --check
 python scripts/build_schema_site.py
 ```
 
-These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The candidate reference validator executes machine checks separately; independent implementation comparison remains roadmap work.
+These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The reference validator executes machine checks separately. The independent Node comparison and REST transport tests run in the publication gate. Results cover the tested automatic requirements of CP-01–04, CP-07 and CP-08; CP-05/06 are not implemented independently. See the [0.6 interoperability report](docs/independent-conformance-0.6.md).
 
 [CI results](https://github.com/E-AI-MODEL/EAI-standard/actions) | [Conformance suite](docs/conformance-suite.md)
 
 ## Schema publication
 
-The [EAI Standard Portal](https://e-ai-model.github.io/EAI-standard/) is a browsable view of the working candidate and pinned historical repository sources: concepts, relations, schemas, rules, evidence, cases, adapters and versions. The [publication workflow](.github/workflows/publish-schemas.yml) generates it, validates schema references and publishes Git tags and pre-releases from the source pins. It does not add normative content. When GitHub Pages is enabled with GitHub Actions as its publishing source, the intended site is `https://e-ai-model.github.io/EAI-standard/`.
+The [EAI Standard Portal](https://e-ai-model.github.io/EAI-standard/) is a browsable view of the current release and pinned historical repository sources: concepts, relations, schemas, rules, evidence, cases, adapters and versions. The [publication workflow](.github/workflows/publish-schemas.yml) generates it, validates schema references and publishes Git tags and releases from the source pins. It does not add normative content. When GitHub Pages is enabled with GitHub Actions as its publishing source, the intended site is `https://e-ai-model.github.io/EAI-standard/`.
 
-- `schemas/`, `system-profiles/` and `dictionary/` serve the current candidate schema views.
-- `releases/0.5.1-candidate/` serves the working candidate views.
+- `schemas/`, `system-profiles/` and `dictionary/` serve the current release schema views.
+- `releases/0.6.0/` serves the 0.6 release views.
+- `releases/0.5.1-candidate/` serves the immutable 0.5.1 historical snapshot.
 - `releases/0.5.0-candidate/` serves the immutable published 0.5 views.
 - `releases/0.4.0-candidate/` serves the pinned 0.4 schema views.
 
@@ -316,10 +328,10 @@ Model adapters distinguish **model-definition sources** from **effectiveness evi
 
 ## Governance and open-standard status
 
-The original EAI Standard material is licensed under [Apache-2.0](LICENSE), subject to the scope and third-party boundaries in [LICENSE-SCOPE.md](LICENSE-SCOPE.md). See [NOTICE](NOTICE) for attribution. External educational models, publications and other third-party material retain their own applicable rights. The candidate is not an approved or registered sector standard.
+The original EAI Standard material is licensed under [Apache-2.0](LICENSE), subject to the scope and third-party boundaries in [LICENSE-SCOPE.md](LICENSE-SCOPE.md). See [NOTICE](NOTICE) for attribution. External educational models, publications and other third-party material retain their own applicable rights. The release is not an approved or registered sector standard.
 
 See [`GOVERNANCE.md`](GOVERNANCE.md) and [`docs/edustandaard-readiness.md`](docs/edustandaard-readiness.md).
 
 ## Version and citation
 
-Use the exact `standard_version` and the repository commit when referring to a candidate. Before 1.0, breaking candidate changes may still occur when they are explicit and documented. See [CHANGELOG.md](CHANGELOG.md), [versioning](docs/versioning-and-identifiers.md) and [ROADMAP.md](ROADMAP.md).
+Use the exact `standard_version` and the repository commit when referring to a release. Before 1.0, breaking changes may still occur when they are explicit and documented. See [CHANGELOG.md](CHANGELOG.md), [versioning](docs/versioning-and-identifiers.md) and [ROADMAP.md](ROADMAP.md).

@@ -1,6 +1,6 @@
 # Hypothetical worked example; not empirical evidence.
 id: CASE-SYSTEM-PROFILE-EXTENSION-EXAMPLE
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 context: >-
   A teacher uses an AI-assisted workflow to inspect learner responses during guided practice. The AI clusters responses and proposes a possible instructional next step.
 goal: >-

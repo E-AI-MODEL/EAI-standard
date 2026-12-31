@@ -136,7 +136,7 @@ def main():
     # Preserve a plain index for tools and browsers without JavaScript.
     (site / "schema-index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>EAI Standard schemas</title>'
-        '<h1>EAI Standard schemas</h1><p>Current candidate: ' + html.escape(version) +
+        '<h1>EAI Standard schemas</h1><p>Current version: ' + html.escape(version) +
         '</p><p><a href="LICENSE">Apache-2.0</a> (<a href="LICENSE-SCOPE.md">scope</a>)</p><ul>' +
         "".join(f'<li><a href="{html.escape(p)}">{html.escape(p)}</a></li>' for p in links) +
         '</ul></html>', encoding="utf-8")

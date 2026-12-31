@@ -1,4 +1,4 @@
-"""Publish immutable candidate tags from the same pin map as the schema site.
+"""Publish immutable version tags from the same pin map as the schema site.
 
 Run only in the main-branch release job after validation. Never move a tag.
 """
@@ -13,6 +13,21 @@ import yaml
 
 def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
+
+
+def release_status(version):
+    """Use only the version's declared SemVer suffix, never a global flag."""
+    if not VERSION.fullmatch(version):
+        raise ValueError(f"Invalid release version: {version}")
+    return {"tagName": "v" + version, "isPrerelease": "-" in version, "isDraft": False}
+
+
+def release_create_command(version, repo, notes):
+    status = release_status(version)
+    args = ["gh", "release", "create", status["tagName"], "--repo", repo, "--verify-tag"]
+    if status["isPrerelease"]:
+        args.append("--prerelease")
+    return args + ["--title", "EAI Standard " + version, "--notes", notes]
 
 
 def main():
@@ -41,13 +56,13 @@ def main():
         existing = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json", "tagName,isPrerelease,isDraft"], capture_output=True, text=True)
         if existing.returncode:
             match = re.search(r"^## " + re.escape(version) + r"[^\n]*\n([\s\S]*?)(?=^## |\Z)", changelog, re.M)
-            notes = f"Candidate specification (pre-1.0). Source commit: {commit}. This release does not certify implementations or educational effectiveness.\n\n"
+            label = "Candidate specification" if release_status(version)["isPrerelease"] else "Published standard"
+            notes = f"{label} (pre-1.0). Source commit: {commit}. This release does not certify implementations or educational effectiveness.\n\n"
             if match:
                 notes += match.group(1).strip()
-            run("gh", "release", "create", tag, "--repo", repo, "--verify-tag", "--prerelease",
-                "--title", "EAI Standard " + version, "--notes", notes)
+            run(*release_create_command(version, repo, notes))
         info = json.loads(subprocess.check_output(["gh", "release", "view", tag, "--repo", repo, "--json", "tagName,isPrerelease,isDraft"], text=True))
-        if info != {"tagName": tag, "isPrerelease": True, "isDraft": False}:
+        if info != release_status(version):
             raise ValueError(f"Unexpected release metadata: {info}")
         print(f"Verified release {tag} at {commit}")
 

@@ -1,0 +1,2763 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e-ai-model.github.io/EAI-standard/schemas/evaluation-scope.schema.json",
+  "title": "EAI Evaluation Scope",
+  "description": "Coverage, not a substantive educational verdict. Rule and profile requirement identifiers are version-bound.",
+  "type": "object",
+  "required": [
+    "completed",
+    "stopped_at",
+    "rules_decided",
+    "rules_not_decided",
+    "requirements_decided",
+    "requirements_not_decided"
+  ],
+  "properties": {
+    "completed": {
+      "type": "boolean"
+    },
+    "stopped_at": {
+      "enum": [
+        null,
+        "standard_version",
+        "schema_validation"
+      ]
+    },
+    "rules_decided": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "EAI-R001",
+          "EAI-R002",
+          "EAI-R003",
+          "EAI-R004",
+          "EAI-R005",
+          "EAI-R006",
+          "EAI-R007",
+          "EAI-R008",
+          "EAI-R009",
+          "EAI-R010",
+          "EAI-R011",
+          "EAI-R012",
+          "EAI-R013",
+          "EAI-R014",
+          "EAI-R015",
+          "EAI-R016",
+          "EAI-R017",
+          "EAI-R018",
+          "EAI-R019",
+          "EAI-R020",
+          "EAI-R021",
+          "EAI-R022",
+          "EAI-R023",
+          "EAI-R024",
+          "EAI-R025",
+          "EAI-R026",
+          "EAI-R027",
+          "EAI-R028",
+          "EAI-R029",
+          "EAI-R030",
+          "EAI-R031",
+          "EAI-R032",
+          "EAI-R033",
+          "EAI-R034",
+          "EAI-R035",
+          "EAI-R036",
+          "EAI-R037",
+          "EAI-R038"
+        ]
+      }
+    },
+    "rules_not_decided": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "reason"
+        ],
+        "properties": {
+          "rule": {
+            "enum": [
+              "EAI-R001",
+              "EAI-R002",
+              "EAI-R003",
+              "EAI-R004",
+              "EAI-R005",
+              "EAI-R006",
+              "EAI-R007",
+              "EAI-R008",
+              "EAI-R009",
+              "EAI-R010",
+              "EAI-R011",
+              "EAI-R012",
+              "EAI-R013",
+              "EAI-R014",
+              "EAI-R015",
+              "EAI-R016",
+              "EAI-R017",
+              "EAI-R018",
+              "EAI-R019",
+              "EAI-R020",
+              "EAI-R021",
+              "EAI-R022",
+              "EAI-R023",
+              "EAI-R024",
+              "EAI-R025",
+              "EAI-R026",
+              "EAI-R027",
+              "EAI-R028",
+              "EAI-R029",
+              "EAI-R030",
+              "EAI-R031",
+              "EAI-R032",
+              "EAI-R033",
+              "EAI-R034",
+              "EAI-R035",
+              "EAI-R036",
+              "EAI-R037",
+              "EAI-R038"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "hybrid_judgement_not_supplied",
+              "human_review_not_supplied",
+              "evaluation_stopped",
+              "not_supported",
+              "not_applicable",
+              "not_required_by_profile",
+              "applicability_undetermined"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "reason": {
+                  "const": "hybrid_judgement_not_supplied"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "rule": {
+                  "enum": [
+                    "EAI-R001",
+                    "EAI-R002",
+                    "EAI-R003",
+                    "EAI-R004",
+                    "EAI-R005",
+                    "EAI-R006",
+                    "EAI-R007",
+                    "EAI-R008",
+                    "EAI-R009",
+                    "EAI-R010",
+                    "EAI-R011",
+                    "EAI-R012",
+                    "EAI-R013",
+                    "EAI-R014",
+                    "EAI-R015",
+                    "EAI-R016",
+                    "EAI-R017",
+                    "EAI-R018",
+                    "EAI-R019",
+                    "EAI-R021",
+                    "EAI-R022",
+                    "EAI-R023",
+                    "EAI-R024",
+                    "EAI-R026",
+                    "EAI-R030",
+                    "EAI-R031",
+                    "EAI-R032",
+                    "EAI-R033",
+                    "EAI-R036",
+                    "EAI-R037",
+                    "EAI-R038"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "reason": {
+                  "const": "human_review_not_supplied"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "rule": {
+                  "enum": [
+                    "EAI-R025",
+                    "EAI-R035"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "requirements_decided": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CP-05:human_readable_label",
+          "CP-05:definition_or_description",
+          "CP-06:structured_diagnostics",
+          "CP-06:declared_standard_version",
+          "CP-06:declared_unsupported_optional_semantics",
+          "CP-06:protection_assessment_schema_support",
+          "CP-06:evaluation_scope_reported"
+        ]
+      }
+    },
+    "requirements_not_decided": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement",
+          "reason"
+        ],
+        "properties": {
+          "requirement": {
+            "enum": [
+              "CP-05:human_readable_label",
+              "CP-05:definition_or_description",
+              "CP-06:structured_diagnostics",
+              "CP-06:declared_standard_version",
+              "CP-06:declared_unsupported_optional_semantics",
+              "CP-06:protection_assessment_schema_support",
+              "CP-06:evaluation_scope_reported"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "evaluation_stopped",
+              "not_supported",
+              "not_applicable",
+              "not_required_by_profile",
+              "applicability_undetermined"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "completed": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stopped_at": {
+            "const": null
+          },
+          "rules_not_decided": {
+            "items": {
+              "properties": {
+                "reason": {
+                  "not": {
+                    "const": "evaluation_stopped"
+                  }
+                }
+              }
+            }
+          },
+          "requirements_not_decided": {
+            "items": {
+              "properties": {
+                "reason": {
+                  "not": {
+                    "const": "evaluation_stopped"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "stopped_at": {
+            "enum": [
+              "standard_version",
+              "schema_validation"
+            ]
+          },
+          "rules_decided": {
+            "maxItems": 0
+          },
+          "requirements_decided": {
+            "maxItems": 0
+          },
+          "rules_not_decided": {
+            "items": {
+              "properties": {
+                "reason": {
+                  "const": "evaluation_stopped"
+                }
+              }
+            }
+          },
+          "requirements_not_decided": {
+            "items": {
+              "properties": {
+                "reason": {
+                  "const": "evaluation_stopped"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R001"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R001"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R001"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R001"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R002"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R002"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R002"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R002"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R003"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R003"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R003"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R003"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R004"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R004"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R004"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R004"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R005"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R005"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R005"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R005"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R006"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R006"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R006"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R006"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R007"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R007"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R007"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R007"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R008"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R008"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R008"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R008"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R009"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R009"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R009"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R009"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R010"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R010"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R010"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R010"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R011"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R011"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R011"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R011"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R012"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R012"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R012"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R012"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R013"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R013"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R013"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R013"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R014"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R014"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R014"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R014"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R015"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R015"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R015"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R015"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R016"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R016"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R016"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R016"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R017"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R017"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R017"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R017"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R018"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R018"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R018"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R018"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R019"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R019"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R019"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R019"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R020"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R020"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R020"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R020"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R021"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R021"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R021"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R021"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R022"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R022"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R022"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R022"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R023"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R023"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R023"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R023"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R024"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R024"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R024"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R024"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R025"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R025"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R025"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R025"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R026"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R026"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R026"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R026"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R027"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R027"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R027"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R027"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R028"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R028"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R028"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R028"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R029"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R029"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R029"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R029"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R030"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R030"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R030"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R030"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R031"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R031"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R031"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R031"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R032"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R032"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R032"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R032"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R033"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R033"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R033"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R033"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R034"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R034"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R034"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R034"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R035"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R035"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R035"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R035"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R036"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R036"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R036"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R036"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R037"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R037"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R037"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R037"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "rules_decided": {
+              "contains": {
+                "const": "EAI-R038"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "rules_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "rule": {
+                      "const": "EAI-R038"
+                    }
+                  },
+                  "required": [
+                    "rule"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "rules_decided": {
+              "not": {
+                "contains": {
+                  "const": "EAI-R038"
+                }
+              }
+            },
+            "rules_not_decided": {
+              "contains": {
+                "properties": {
+                  "rule": {
+                    "const": "EAI-R038"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-05:human_readable_label"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-05:human_readable_label"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-05:human_readable_label"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-05:human_readable_label"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-05:definition_or_description"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-05:definition_or_description"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-05:definition_or_description"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-05:definition_or_description"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-06:structured_diagnostics"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-06:structured_diagnostics"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-06:structured_diagnostics"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-06:structured_diagnostics"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-06:declared_standard_version"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-06:declared_standard_version"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-06:declared_standard_version"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-06:declared_standard_version"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-06:declared_unsupported_optional_semantics"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-06:declared_unsupported_optional_semantics"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-06:declared_unsupported_optional_semantics"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-06:declared_unsupported_optional_semantics"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-06:protection_assessment_schema_support"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-06:protection_assessment_schema_support"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-06:protection_assessment_schema_support"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-06:protection_assessment_schema_support"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "requirements_decided": {
+              "contains": {
+                "const": "CP-06:evaluation_scope_reported"
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "requirements_not_decided": {
+              "not": {
+                "contains": {
+                  "properties": {
+                    "requirement": {
+                      "const": "CP-06:evaluation_scope_reported"
+                    }
+                  },
+                  "required": [
+                    "requirement"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "requirements_decided": {
+              "not": {
+                "contains": {
+                  "const": "CP-06:evaluation_scope_reported"
+                }
+              }
+            },
+            "requirements_not_decided": {
+              "contains": {
+                "properties": {
+                  "requirement": {
+                    "const": "CP-06:evaluation_scope_reported"
+                  }
+                },
+                "required": [
+                  "requirement"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

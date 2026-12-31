@@ -4,7 +4,7 @@
 
 *Concepts for AI, learning and professional practice* · Hans Visser / EAI
 
-Standard version: `0.5.1-candidate`
+Standard version: `0.6.0`
 
 Nederlandse versie: [nl.md](nl.md)
 

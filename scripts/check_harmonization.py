@@ -90,6 +90,25 @@ def check_registries():
     print(f"[harmonization] {len(skills)} skills, {len(microstructures)} operations, exhaustive coverage and references checked")
 
 
+LOCAL_CASE_IDS = {
+    "examples/argumentation/explicit-guided-practice.yaml": "MS-EXAMPLE-ADJUST-SUPPORT",
+    "examples/protection/ai-product-mastery-invalid.yaml": "MS-EXAMPLE-REASON",
+    "examples/protection/science-as-law-invalid.yaml": "MS-EXAMPLE-REASON",
+}
+
+
+def migrated_case(old, path, version):
+    expected = copy.deepcopy(old)
+    expected["standard_version"] = version
+    if path in LOCAL_CASE_IDS:
+        for actor in expected.get("actors") or []:
+            for action in actor.get("core_actions") or []:
+                for micro in action.get("microstructures") or []:
+                    if micro["id"] == LOCAL_CASE_IDS[path]:
+                        micro["id"] = "LOCAL-" + micro["id"]
+    return expected
+
+
 def check_migration():
     pins = load("schema-snapshots.json")
     assert all(pins.get(k) == v for k, v in FROZEN.items()), "Released pins must not move"
@@ -106,14 +125,29 @@ def check_migration():
         new = load(path)
         before.validate(old)
         after.validate(new)
-        assert new == dict(old, standard_version=version), path
+        assert new == migrated_case(old, path, version), path
         assert not after.is_valid(old), path
+    if version == "0.6.0":
+        pin_051 = "426858b008ab03f8c51ef0199e2052f2ea15a9dc"
+        assert pins.get("0.5.1-candidate") == pin_051, "0.5.1 pin must preserve the last working candidate"
+        historical = validator(source_schemas(pin_051))
+        paths_051 = [p for p in git("ls-tree", "-r", "--name-only", pin_051).splitlines()
+                     if p.startswith("examples/") and p.endswith(".yaml")
+                     or p == "system-profiles/examples/eai-extension-example.yaml"]
+        for path in paths_051:
+            old = yaml.safe_load(git("show", f"{pin_051}:{path}"))
+            historical.validate(old)
+            new = load(path)
+            after.validate(new)
+            assert new == migrated_case(old, path, version), path
+            assert not after.is_valid(old), path
+        print(f"[migration] {len(paths_051)} pinned 0.5.1 documents preserved except version and local-ID namespace")
     # A formerly accepted typo now fails only in the new candidate.
     skill = {"id": "TSK-999", "family": "example", "label": "example", "description": "example",
              "observble_examples": [123]}
     assert Draft202012Validator(source_schemas(pin)["schemas/skill.schema.json"]).is_valid(skill)
     assert not Draft202012Validator(current["schemas/skill.schema.json"]).is_valid(skill)
-    print(f"[harmonization] {len(paths)} 0.5 cases preserved except version; stricter contracts and immutable pins checked")
+    print(f"[harmonization] {len(paths)} 0.5 cases preserved except version and documented local IDs; stricter contracts and immutable pins checked")
 
 
 def check_profile_boundaries():

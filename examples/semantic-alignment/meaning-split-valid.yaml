@@ -1,6 +1,6 @@
 # Hypothetical illustration, not measured learning evidence.
 id: EX-SEM-MEMORY-001
-standard_version: 0.5.1-candidate
+standard_version: 0.6.0
 context: During guided practice a learner recalls a rule while an AI system retrieves earlier conversation messages. AI asks a cue question without providing the rule.
 goal: Observe the learner's retrieval of the rule under the stated support conditions.
 concept_meanings:
