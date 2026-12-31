@@ -31,6 +31,8 @@ canonical_artifacts:
     - ../schemas/human-control.schema.json
     - ../schemas/adapter.schema.json
     - ../schemas/microstructure.schema.json
+    - ../schemas/skill.schema.json
+    - ../schemas/remediation.schema.json
     - ../schemas/protection-assessment.schema.json
     - ../schemas/diagnostic.schema.json
     - ../schemas/conformance-result.schema.json

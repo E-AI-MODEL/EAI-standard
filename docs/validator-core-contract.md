@@ -32,7 +32,7 @@ An implementation may use AI to assist a reviewer, but the resulting judgement m
 
 ## Hardened case representation
 
-The current 0.5.1 candidate retains the 0.5 action model:
+Version 0.6.0 retains the 0.5 action model:
 
 - `process_positions[]` so a case can occupy more than one relevant process position;
 - `primary_process_position` only as an optional presentation/routing aid;
@@ -62,9 +62,7 @@ A legal source, scientific claim, recognised framework and institutional rule th
 The validator returns only what the supplied representation and canonical rules justify. A structurally conformant case can still contain unknowns. Unresolved substantive review is reported separately from the case's information
 state. Missing review alone does not make otherwise supplied case information
 unknown or incomplete. Material uncertainty and missing required information can
-still produce `contains_unknowns` or `incomplete`, respectively. The candidate
-implementation records its scope in a namespaced extension; a shared canonical
-scope field remains the existing 0.6 proposal. The validator must never fill the gap merely to produce a binary answer.
+still produce `contains_unknowns` or `incomplete`, respectively. The canonical `evaluation_scope` field in 0.6.0 reports actual decision coverage; the implementation extension preserves version-specific provenance. The validator must never fill the gap merely to produce a binary answer.
 
 ## Framework agnosticism test
 

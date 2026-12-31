@@ -30,6 +30,7 @@ jobs:
       - run: python scripts/render_dictionary.py --check
       - run: python implementations/reference-validator/run_fixtures.py
       - run: python implementations/reference-validator/self_tests.py
+      - run: python scripts/test_publish_releases.py
       - run: python scripts/build_schema_site.py
       - run: pip install playwright==1.65.2
       - run: python -m playwright install --with-deps chromium
@@ -41,9 +42,15 @@ jobs:
           path: portal-screenshots/
           if-no-files-found: ignore
 
+  independent-conformance:
+    uses: ./.github/workflows/independent-conformance.yml
+
+  rest-api:
+    uses: ./.github/workflows/rest-api.yml
+
   release:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, independent-conformance, rest-api]
     runs-on: ubuntu-latest
     permissions:
       contents: write

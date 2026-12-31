@@ -1,0 +1,1312 @@
+{
+  "receipt_type": "CI-log-derived-summary",
+  "run_id": 53029602586,
+  "job_id": 164202517692,
+  "artifact_id": 18355553180,
+  "artifact_digest": "sha256:15195d20d22151b2d55d4ee34bfc8e2875664b4fd749bac5718d4df9dbef99f4",
+  "independent_head": "6e474af48f9cd53d386fa274c875cbb867ea2239",
+  "main": "426858b008ab03f8c51ef0199e2052f2ea15a9dc",
+  "machine": {
+    "passed": 17,
+    "total": 17
+  },
+  "comparison": {
+    "version": "0.5.1-candidate",
+    "source_commit": "d620162d31a4745e72e27d5f402b8263d4e7ef93",
+    "agreement": false,
+    "trial_assertions": {
+      "adapter_rule_027_not_decided": false,
+      "profile_01_does_not_close_029": false,
+      "profile_07_blocks_missing_delegable_basis": true,
+      "review_not_promoted_to_approval": true,
+      "review_boundary_automatic_pass": false
+    },
+    "tests": 28,
+    "exchanges": 4,
+    "differences": [
+      {
+        "id": "MR-R002-POS",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 35
+          }
+        ]
+      },
+      {
+        "id": "MR-R002-NEG",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "MR-R020-POS",
+        "profile": "CP-02",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "id": "MR-R020-NEG",
+        "profile": "CP-02",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "id": "MR-R021-POS",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 35
+          }
+        ]
+      },
+      {
+        "id": "MR-R021-NEG",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "MR-R027-POS",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 35
+          }
+        ]
+      },
+      {
+        "id": "MR-R027-NEG",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 35
+          }
+        ]
+      },
+      {
+        "id": "MR-R028-POS",
+        "profile": "CP-02",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "id": "MR-R028-NEG",
+        "profile": "CP-02",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "MR-R029-POS",
+        "profile": "CP-07",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 35
+          }
+        ]
+      },
+      {
+        "id": "MR-R029-NEG",
+        "profile": "CP-07",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "MR-R034-POS",
+        "profile": "CP-08",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 27
+          }
+        ]
+      },
+      {
+        "id": "MR-R034-NEG",
+        "profile": "CP-08",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "SR-R032-SPLIT",
+        "profile": "CP-08",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 26
+          }
+        ]
+      },
+      {
+        "id": "SR-R032-UNKNOWN",
+        "profile": "CP-08",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 27
+          }
+        ]
+      },
+      {
+        "id": "SR-R020-POSITION-NEG",
+        "profile": "CP-08",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": false,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "worked-edi-2.0-0",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 27
+          }
+        ]
+      },
+      {
+        "id": "worked-edi-2.0-1",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 24
+          }
+        ]
+      },
+      {
+        "id": "worked-edi-2.0-2",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 27
+          }
+        ]
+      },
+      {
+        "id": "worked-pedagogical-0",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 28
+          }
+        ]
+      },
+      {
+        "id": "worked-pedagogical-1",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 27
+          }
+        ]
+      },
+      {
+        "id": "worked-pedagogical-2",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 28
+          }
+        ]
+      },
+      {
+        "id": "worked-protection-0",
+        "profile": "CP-07",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 34
+          }
+        ]
+      },
+      {
+        "id": "worked-protection-1",
+        "profile": "CP-07",
+        "differences": [
+          {
+            "field": "diagnostics",
+            "independent": [
+              "EAI-D024",
+              "EAI-D026"
+            ],
+            "reference": [
+              "EAI-D024"
+            ]
+          },
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 34
+          }
+        ]
+      },
+      {
+        "id": "worked-protection-2",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "conformance",
+            "independent": "non_conformant",
+            "reference": "conformant"
+          },
+          {
+            "field": "diagnostics",
+            "independent": [
+              "EAI-D020",
+              "EAI-D026"
+            ],
+            "reference": [
+              "EAI-D020"
+            ]
+          },
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 26
+          }
+        ]
+      },
+      {
+        "id": "worked-self-regulation-0",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "information_state",
+            "independent": "contains_unknowns",
+            "reference": "complete"
+          },
+          {
+            "field": "diagnostics",
+            "independent": [
+              "EAI-D020"
+            ],
+            "reference": []
+          },
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 28
+          }
+        ]
+      },
+      {
+        "id": "worked-self-regulation-1",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "count": 25
+          }
+        ]
+      },
+      {
+        "id": "artifact-boundary",
+        "profile": "CP-04",
+        "differences": [
+          {
+            "field": "diagnostics",
+            "independent": [
+              "EAI-D015"
+            ],
+            "reference": []
+          },
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "scope_differences": [
+              [
+                "EAI-R001",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R002",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R003",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R004",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R005",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R006",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R007",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R008",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R009",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R010",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R011",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R012",
+                "not_required_by_profile",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R013",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R014",
+                "hybrid_judgement_not_supplied",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R015",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R016",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R017",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R018",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R019",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R020",
+                "not_required_by_profile",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R021",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R022",
+                "hybrid_judgement_not_supplied",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R023",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R024",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R025",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R026",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R027",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R028",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R029",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R030",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R031",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R032",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R033",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R034",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R035",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R036",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R037",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "EAI-R038",
+                "not_applicable",
+                "applicability_undetermined"
+              ],
+              [
+                "CP-05:definition_or_description",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-05:human_readable_label",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_standard_version",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_unsupported_optional_semantics",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:protection_assessment_schema_support",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:structured_diagnostics",
+                "not_applicable",
+                null
+              ]
+            ],
+            "independent_completed": true,
+            "reference_completed": true
+          }
+        ]
+      },
+      {
+        "id": "profile-boundary-basic",
+        "profile": "CP-01",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "scope_differences": [
+              [
+                "EAI-R004",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R005",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R007",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R008",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R009",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R010",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R011",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R012",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R013",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R014",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R015",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R016",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R017",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R020",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R021",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R022",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R025",
+                "applicability_undetermined",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R026",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R028",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R029",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R030",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R031",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R032",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R033",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R034",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R035",
+                "not_required_by_profile",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R036",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R037",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R038",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "CP-05:definition_or_description",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-05:human_readable_label",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_standard_version",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_unsupported_optional_semantics",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:protection_assessment_schema_support",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:structured_diagnostics",
+                "not_applicable",
+                null
+              ]
+            ],
+            "independent_completed": true,
+            "reference_completed": true
+          }
+        ]
+      },
+      {
+        "id": "profile-boundary-protection",
+        "profile": "CP-07",
+        "differences": [
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "scope_differences": [
+              [
+                "EAI-R001",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R002",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R003",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R004",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R005",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R007",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R008",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R009",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R010",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R011",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R013",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R014",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R015",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R016",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R017",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R020",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R021",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R022",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R025",
+                "applicability_undetermined",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R026",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R027",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R028",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R032",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R033",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R034",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R035",
+                "not_required_by_profile",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R036",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R037",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R038",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "CP-05:definition_or_description",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-05:human_readable_label",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_standard_version",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_unsupported_optional_semantics",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:protection_assessment_schema_support",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:structured_diagnostics",
+                "not_applicable",
+                null
+              ]
+            ],
+            "independent_completed": true,
+            "reference_completed": true
+          }
+        ]
+      },
+      {
+        "id": "review-boundary",
+        "profile": "CP-03",
+        "differences": [
+          {
+            "field": "conformance",
+            "independent": "non_conformant",
+            "reference": "conformant"
+          },
+          {
+            "field": "diagnostics",
+            "independent": [
+              "EAI-D020",
+              "EAI-D026"
+            ],
+            "reference": [
+              "EAI-D020"
+            ]
+          },
+          {
+            "field": "schema_valid",
+            "independent": true,
+            "reference": null,
+            "kind": "reference_not_exposed"
+          },
+          {
+            "field": "scope",
+            "scope_differences": [
+              [
+                "EAI-R009",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R010",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R013",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R014",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R015",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R016",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R021",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R022",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R025",
+                "applicability_undetermined",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R026",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R029",
+                "not_applicable",
+                "decided"
+              ],
+              [
+                "EAI-R030",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R031",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R032",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R033",
+                "not_applicable",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R034",
+                "not_required_by_profile",
+                "decided"
+              ],
+              [
+                "EAI-R035",
+                "not_required_by_profile",
+                "human_review_not_supplied"
+              ],
+              [
+                "EAI-R036",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R037",
+                "not_required_by_profile",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "EAI-R038",
+                "applicability_undetermined",
+                "hybrid_judgement_not_supplied"
+              ],
+              [
+                "CP-05:definition_or_description",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-05:human_readable_label",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_standard_version",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:declared_unsupported_optional_semantics",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:protection_assessment_schema_support",
+                "not_applicable",
+                null
+              ],
+              [
+                "CP-06:structured_diagnostics",
+                "not_applicable",
+                null
+              ]
+            ],
+            "independent_completed": true,
+            "reference_completed": true
+          }
+        ]
+      }
+    ]
+  }
+}

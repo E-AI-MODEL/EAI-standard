@@ -1,6 +1,6 @@
-# Candidate reference validator
+# Reference validator
 
-Status: **candidate, not authoritative.** Implementation version
+Status: **reference software, non-normative.** Implementation version
 `0.3.0`, implementing EAI Standard `0.6.0`.
 
 The validator executes the machine-checkable parts of the
@@ -34,7 +34,7 @@ This example can pass the automatic checks while leaving substantive findings
 undecided. With `--require-full-review` the command exits 2 for an automatic pass
 that does not establish full review. Blocking findings retain exit 1.
 
-The namespaced extension reports:
+The canonical result includes `evaluation_scope`; the namespaced extension also reports implementation provenance and mirrors coverage for compatibility:
 
 - `artifact_sha256`, binding the result to the supplied artifact;
 - `checks_executed` and `machine_rules_evaluated`;
@@ -49,9 +49,7 @@ borrow the case's rule coverage; unresolved applicability remains explicit.
 The older `evaluation_completed` flag remains for extension compatibility and
 must not be treated as full-profile approval.
 
-Canonical scope reporting and generic diagnostic `EAI-D034` remain the existing
-[0.6 proposal](../../proposals/0.6-evaluation-scope/). This maintenance round uses
-the implementation namespace and does not create a competing canonical field.
+Scope reporting and generic diagnostic `EAI-D034` are canonical in 0.6.0. The historical proposal is retained for provenance.
 
 ## Executed checks
 
@@ -67,11 +65,9 @@ the implementation namespace and does not create a competing canonical field.
 | Unknown values | Preserve declared unknowns, null concept positions/action kinds and unresolved decomposition declarations |
 | CP-04 | Check the adapter schema, source partition and declared standard version |
 | CP-05 | Dispatch to the appropriate strict registry-item schema |
-| CP-06 | Check the proposed declaration contract and retain that the declaration is unverified |
+| CP-06 | Check the canonical declaration contract and retain that the declaration is unverified |
 
-The case representation retains three explicitly scoped legacy illustrative
-microstructure IDs. Those exceptions are visible in `check_identifiers`; they do
-not allow arbitrary unresolved registry IDs. Complete registry files are checked
+Case-local operations use the explicit `LOCAL-MS-*` namespace; reserved canonical `MS-*` identifiers must resolve in the registry. Complete registry files are checked
 by `scripts/validate.py`, including their envelopes. The harmonization check
 additionally checks families, groups, relations, versions and coverage counts.
 
@@ -80,18 +76,13 @@ additionally checks families, groups, relations, versions and coverage counts.
 - Free-text context, decomposition rationales and explicit unknowns need
   substantive review. Supplying an unknown is not proof that a stronger claim
   has been adequately qualified.
-- The canonical result contract still needs the 0.6 applicability/profile work
-  before shared evaluation scope can be adopted. Generic schema errors retain
-  the namespaced `EAI-D034` code.
 - A case's protection-basis representation is checked, but applicability of law,
   scientific support and professional judgements are not established by that check.
-- The proposal-level CP-06 declaration does not demonstrate the declared capability.
+- The CP-06 declaration does not demonstrate the declared capability.
 - The remaining human/hybrid expectations in the worked cases are not all
   automatic decisions. Some older uncertainty expectations omit `EAI-D020`;
   the implementation consistently emits it for explicit unknown markers.
-- Independent implementation comparison and empirical validation of the registry
-  distinctions remain open. Internal fixtures and the intent-exchange experiment
-  do not satisfy the 0.6 independent implementation gate.
+- The [independent comparison](../../docs/independent-conformance-0.6.md) covers the common deterministic profile scope only. CP-05/06 are not independently implemented, and empirical validation of registry distinctions and external adoption remain open.
 
 See [migration guidance](../../docs/migration-0.5-to-0.5.1.md) for contract changes
 and preservation of the released 0.5 snapshot.

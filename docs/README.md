@@ -45,6 +45,7 @@ The original proposal is preserved for change provenance; the public-interface m
 - [`versioning-and-identifiers.md`](versioning-and-identifiers.md) — version and identifier strategy.
 - [`conformance-suite.md`](conformance-suite.md) — the executable machine fixtures, broader review requirements and 0.6 release gate.
 - [`validator-core-contract.md`](validator-core-contract.md) — framework-agnostic contract and boundaries of the candidate implementation.
+- [`independent-conformance-0.6.md`](independent-conformance-0.6.md) — scoped implementation comparison and REST integration evidence for 0.6.0.
 - [`implementation-guide.md`](implementation-guide.md) — how to build an independent validator or tool: profiles, loading the standard, processing order, results, testing against the fixtures and the 0.6 exchange trial.
 - [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) — current contract changes and preservation of released snapshots.
 - [`migration-0.3-to-0.4.md`](migration-0.3-to-0.4.md) — migration of conformance serialization, diagnostics and version metadata.

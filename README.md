@@ -4,7 +4,7 @@
 
 **Licence:** [Apache-2.0](LICENSE) for original EAI material ([scope](LICENSE-SCOPE.md))  
 **Scope:** Model-independent description of human action when AI participates in educational processes.  
-**Status:** Specification, exchange schemas and a [reference validator](implementations/reference-validator/) are available. The validator only runs automatic checks. Independent implementation comparison and sector registration are not yet established.
+**Status:** Specification, exchange schemas, a [reference validator](implementations/reference-validator/), an [independent Node implementation](implementations/independent-node/) and a [REST API](implementations/rest-api/) are available. The two validators agree on the tested automatic outcomes in their shared profile scope. Human review, educational effectiveness, independent institutional adoption and sector registration are not established by that comparison.
 
 The EAI Standard does not prescribe a didactic or pedagogical model. It makes visible which human actions are intended in a concrete educational or learning situation, what role AI takes, what human evidence still matters, which human dimensions should remain protected, and what happens when AI performs an intended human action.
 
@@ -19,6 +19,9 @@ The same grammar applies to two primary actors:
 |---|---|
 | Understand the educational purpose | [Overview](docs/overview.md) and [core concepts](docs/core-concepts.md) |
 | Analyse a learning situation | [Semantic alignment](docs/semantic-alignment.md) and the [worked memory example](examples/semantic-alignment/meaning-split-valid.yaml) |
+| Connect an application via HTTP | [REST API](implementations/rest-api/README.md) (reference-validator transport, not independent) |
+| Compare independent implementations | [0.6 interoperability report](docs/independent-conformance-0.6.md) |
+| Upgrade a 0.5.1 implementation | [Migration to 0.6.0](docs/migration-0.5-to-0.6.md) |
 | Build an implementation | [Canonical public interface](standard/public-interface.yaml), [case schema](schemas/case.schema.json) and [validator contract](docs/validator-core-contract.md) |
 | Work with an existing educational model | [Source-preserving adapters](adapters/README.md) |
 | Look up an EAI term | [English dictionary](dictionary/en.md) or [Dutch dictionary](dictionary/nl.md) |
@@ -265,7 +268,7 @@ python scripts/render_dictionary.py --check
 python scripts/build_schema_site.py
 ```
 
-These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The candidate reference validator executes machine checks separately; independent implementation comparison remains roadmap work.
+These checks validate schema structure, local references, repository metadata, example documents, expected schema validity of fixtures, dictionary views and the pinned 0.4-to-0.5 example migration. They do not execute every normative EAI rule, adjudicate educational meaning, certify an implementation or establish independent mastery. The reference validator executes machine checks separately. The independent Node comparison and REST transport tests run in the publication gate. Results cover the tested automatic requirements of CP-01–04, CP-07 and CP-08; CP-05/06 are not implemented independently. See the [0.6 interoperability report](docs/independent-conformance-0.6.md).
 
 [CI results](https://github.com/E-AI-MODEL/EAI-standard/actions) | [Conformance suite](docs/conformance-suite.md)
 

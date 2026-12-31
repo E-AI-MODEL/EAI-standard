@@ -39,7 +39,9 @@ observations, actions, labels, allocation, evidence and remediation. The
 historical versions are not edited. This is an identifier migration, not a
 new microstructure taxonomy.
 
-## CP-06 and CP-07
+## CP-05, CP-06 and CP-07
+
+The unchanged skill and remediation item schemas are now listed alongside the microstructure item schema in the canonical manifest for CP-05. The complete registry-container schema remains a supporting contract; registry content is not promoted to canonical semantics.
 
 The [implementation declaration schema](../schemas/implementation-declaration.schema.json)
 adds the explicit declaration `evaluation_scope_reported: true`, while the

@@ -64,7 +64,7 @@ A reference validator should validate canonical schemas, resolve references, eva
 It must not calculate a total EAI quality score, decide educational effectiveness, infer missing evidence, treat an unknown as failed or safe, or turn an example, adapter, scientific claim, legal overlay, LLM judgement or implementation heuristic into a new normative rule.
 
 See [the validator contract](validator-core-contract.md) for the implementation
-boundary. For the working 0.5.1 candidate, CI also runs
+boundary. CI also runs
 [`check_harmonization.py`](../scripts/check_harmonization.py): it checks complete
 registry consistency, per-skill coverage, current migration and preservation of
 the released snapshots. These checks complement the machine fixtures; they do
@@ -74,10 +74,10 @@ not turn candidate coverage into empirical validation.
 
 The specification-side fixture gate is satisfied: the machine-rule matrix contains no required `pending` entries.
 
-The candidate reference validator runs the complete machine-rule fixture matrix in [CI](../.github/workflows/validate.yml). Its [fixture runner](../implementations/reference-validator/run_fixtures.py) checks schema validity, conformance, information state and diagnostics against the expected results. CI also runs the validator's regression tests. A passing run shows that this implementation agrees with the published machine fixtures for that commit.
+The reference validator runs the complete machine-rule fixture matrix in [CI](../.github/workflows/validate.yml). Its [fixture runner](../implementations/reference-validator/run_fixtures.py) checks schema validity, conformance, information state and diagnostics against the expected results. CI also runs the validator's regression tests. A passing run shows that this implementation agrees with the published machine fixtures for that commit.
 
 This does not show that the full profile was reviewed. A passing automatic result does not decide the remaining parts of hybrid rules or any rules reserved for human review. See [Reading a passing result](../implementations/reference-validator/README.md#reading-a-passing-result).
 
-The 0.6 interoperability gate is separate: two independent implementations must represent the same cases and obtain compatible results against the published suite. The reference validator's CI run does not satisfy that gate.
+The 0.6 interoperability gate is separate: two independent implementations must represent the same cases and obtain compatible results against the published suite. The reference validator's CI run alone does not satisfy that gate. The [0.6 interoperability report](independent-conformance-0.6.md) records the separate implementation and the exact shared tested scope.
 
 A release should be blocked if a change to canonical semantics causes an unexplained change in expected conformance behaviour. Intentional breaking candidate changes before 1.0 must update expected fixtures, migration guidance and `CHANGELOG.md` together.

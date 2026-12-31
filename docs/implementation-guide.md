@@ -2,11 +2,11 @@
 
 For developers who build a validator, exporter or other tool that reads or writes EAI artifacts. Non-normative: where this guide and a canonical artifact in [`standard/public-interface.yaml`](../standard/public-interface.yaml) disagree, the canonical artifact wins. Written for `0.6.0`; proposal artifacts remain non-canonical.
 
-The 0.6 exit condition asks for at least two **independent** implementations that represent the same cases and reach compatible results. This guide is meant to make a second implementation possible without reading the reference validator's code.
+The 0.6 interoperability condition calls for at least two **independent** implementations that represent the same cases and reach compatible results. The [separately authored Node implementation](../implementations/independent-node/) and [reference validator](../implementations/reference-validator/) meet this condition within the shared tested automatic scope; see the [comparison report](independent-conformance-0.6.md). This guide supports further implementations without reading either implementation's code.
 
 ## 1. What "independent" means here
 
-Build from the published specification, schemas, fixtures and this guide. You may run the [candidate reference validator](../implementations/reference-validator/) to compare results, but do not port its code or copy its internal tables: two implementations that share code cannot show that the specification is unambiguous. Where you had to guess, record it; those records are the most useful output of a second implementation.
+Build from the published specification, schemas, fixtures and this guide. You may run the [reference validator](../implementations/reference-validator/) to compare results, but do not port its code or copy its internal tables: two implementations that share code cannot show that the specification is unambiguous. Where you had to guess, record it; those records are the most useful output of a second implementation.
 
 ## 2. Choose what you implement
 
@@ -21,7 +21,7 @@ Implement one or more conformance profiles from [`standard/conformance-profiles.
 | CP-08 semantic alignment | case | case schema | Concept meanings and learner-specific action kind. |
 | CP-04 model adapter | adapter | [`adapter.schema.json`](../schemas/adapter.schema.json) | Source-preserving mapping of an external model. |
 | CP-05 registry item | skill, microstructure or remediation item | [`registry.schema.json`](../schemas/registry.schema.json), [`skill.schema.json`](../schemas/skill.schema.json), [`microstructure.schema.json`](../schemas/microstructure.schema.json), [`remediation.schema.json`](../schemas/remediation.schema.json) | See [known gaps](#9-known-gaps-you-will-hit). |
-| CP-06 full interoperability | implementation declaration | proposal: [`implementation-declaration.schema.json`](../proposals/intent-exchange/implementation-declaration.schema.json) | Requires all other profiles. |
+| CP-06 full interoperability | implementation declaration | [`implementation-declaration.schema.json`](../schemas/implementation-declaration.schema.json) | Requires all other profiles. |
 
 A sensible order is CP-01, then CP-02 and CP-07, then CP-03 and CP-08. CP-04 and CP-05 are independent of the case profiles.
 
@@ -29,7 +29,7 @@ A sensible order is CP-01, then CP-02 and CP-07, then CP-03 and CP-08. CP-04 and
 
 1. **Read the manifest.** `standard/public-interface.yaml` lists every canonical vocabulary, rule, conformance and schema file. Load only those as authority. Registries, adapters, examples, evidence, context overlays and proposals are non-canonical layers (`non_canonical_layers` in the manifest).
 2. **Pin a version.** Every case, result and registry envelope carries `standard_version`. The current schemas fix it with `const: 0.6.0`. Reject an artifact that declares a version you do not implement, rather than reading it as the current one. Released views live under `releases/<version>/` on the published site; their `$id` values are version-specific. See [versioning and identifiers](versioning-and-identifiers.md).
-3. **Resolve schemas locally.** Every `$id` starts with `https://e-ai-model.github.io/EAI-standard/schemas/`. Register all schemas from the pinned version in your JSON Schema library's resolver and resolve `$ref` locally. Do not fetch `$id` URLs at validation time: the unversioned URLs follow the current candidate and can change under you.
+3. **Resolve schemas locally.** Every `$id` starts with `https://e-ai-model.github.io/EAI-standard/schemas/`. Register all schemas from the pinned version in your JSON Schema library's resolver and resolve `$ref` locally. Do not fetch `$id` URLs at validation time: the unversioned URLs follow the current version and can change under you.
 4. **Load identifiers.** [`standard/identifiers.yaml`](../standard/identifiers.yaml) gives one pattern per identifier class (`AIA-`, `EV-`, `PRT-`, `POS-`, `EAI-R`, `EAI-D`, `CP-`, skills, `MS-`, `REM-`, `ADP-`). Canonical identifiers resolve against the vocabulary files (`ai-actions.yaml`, `evidence-types.yaml`, `protection.yaml`, `concept-positioning.yaml`); skill, microstructure and remediation identifiers resolve against `registries/`.
 
 ## 4. Processing order
@@ -62,11 +62,11 @@ Explicit unknown markers include `unknowns` lists, the value `unknown` in canoni
 
 ## 6. Report what you decided
 
-A `conformant` result from automatic checks is not a full verdict: most rules are hybrid. Until the 0.6 proposal is adopted, there is no canonical field for coverage.
+A `conformant` result from automatic checks is not a full verdict: most rules are hybrid. In 0.6.0 the [canonical evaluation scope](../schemas/evaluation-scope.schema.json) identifies what was decided and what remains open. `completed` means execution completed, not full-profile approval.
 
-- Report coverage in your own namespaced extension. Use the shape of the [evaluation-scope proposal](../proposals/0.6-evaluation-scope/README.md#1-report-evaluation_scope-on-the-conformance-result): `rules_decided`, `rules_not_decided` with a reason per rule, and `requirements_decided` / `requirements_not_decided` for the profile requirements that check no rule. Account for every rule of the declared version exactly once.
-- Use the [applicability draft](../proposals/0.6-evaluation-scope/applicability-draft.yaml) to decide `not_applicable`, `not_required_by_profile` and `applicability_undetermined`, and to see which rules are profile-independent. Using the same draft as the reference validator is what makes two coverage reports comparable.
-- Never report a hybrid rule as decided because its structural part passed.
+- Use `rules_decided`, `rules_not_decided`, `requirements_decided` and `requirements_not_decided`; report every canonical rule and separate standalone profile requirement exactly once. CP-06 always requires scope, and other positive results require it when relevant or potentially relevant requirements remain undecided.
+- Derive applicability and profile checks from [`standard/rule-executability.yaml`](../standard/rule-executability.yaml) and [`standard/conformance-profiles.yaml`](../standard/conformance-profiles.yaml). Do not use the historical applicability draft as normative authority.
+- Never report a hybrid or human-review rule as decided because its structural part passed. Preserve reasons, including `not_applicable`, `not_required_by_profile`, `applicability_undetermined`, and any halted or unsupported checks.
 
 ## 7. Test your implementation
 
@@ -79,19 +79,19 @@ A `conformant` result from automatic checks is not a full verdict: most rules ar
 
 The 0.6 gate is an exchange between two tools, not only fixture agreement. The [evaluation-scope proposal](../proposals/0.6-evaluation-scope/README.md#independent-exchange-trial) describes three cases: an artifact boundary (the EDI 2.0 adapter under CP-04), a profile boundary (a delegable protection dimension under CP-01 and CP-07) and a review boundary (`examples/protection/ai-product-mastery-invalid.yaml` under CP-03). For each, exchange the input and the result between your tool and the reference implementation and record tool and version, input hash, profile, decision coverage and every difference in meaning after import and export. Use synthetic data only: no real student work or personal data is needed.
 
-## 9. Known gaps you will hit
+## 9. Boundaries and remaining questions
 
 These are open in the standard, not in your implementation. Record how you handled them.
 
-- **Registry-item schemas are not in the manifest.** CP-05 needs `registry`, `skill`, `microstructure` and `remediation` schemas; only `microstructure.schema.json` is listed in `canonical_artifacts.schemas`. Treat the others as the current contract for CP-05.
-- **No canonical code for a generic schema failure.** The proposal adds `EAI-D034`; until then use a code in your own namespace (the reference validator uses `refval:schema_invalid`).
-- **Coverage is not canonical yet.** See [section 6](#6-report-what-you-decided).
-- **Implementation declarations and context overlays are proposals.** CP-06 relies on the [proposed declaration](../proposals/intent-exchange/implementation-declaration.schema.json); overlays have a [proposed contract](../proposals/context-overlay/README.md).
+- **CP-05 registry items:** the manifest declares the existing `skill`, `microstructure` and `remediation` item schemas as canonical exchange contracts. `registry.schema.json` remains a version-pinned supporting schema for a complete registry container; its registry content is not canonical and the CP-05 item validator does not alone validate a complete registry.
+- **Generic schema failure:** use canonical `EAI-D034` when no more specific diagnostic applies.
+- **CP-06 declaration is canonical, not certification.** The [declaration schema](../schemas/implementation-declaration.schema.json) requires declared scope reporting; it does not prove implementation capability. Context overlays retain their [separate proposed contract](../proposals/context-overlay/README.md).
+- **Independent comparison scope:** CP-05 and CP-06 have not been independently implemented by the Node tool. Do not treat the REST API as the second implementation.
 - **`adapter.schema.json` allows a null `standard_version`.** Decide explicitly whether your tool accepts such an adapter.
 
 ## 10. Declare your implementation
 
-State what your tool supports, as listed in [implementations](../implementations/README.md#requirements): EAI Standard version, supported profiles and artifacts, unsupported optional semantics, the extension namespaces you understand and how you retain unknown information. For a CP-06 claim, use the [proposed implementation declaration](../proposals/intent-exchange/implementation-declaration.schema.json). Report interpretation differences as GitHub issues; they feed the 0.6 decision and the [conformance suite](conformance-suite.md).
+State what your tool supports, as listed in [implementations](../implementations/README.md#requirements): EAI Standard version, supported profiles and artifacts, unsupported optional semantics, the extension namespaces you understand and how you retain unknown information. For a CP-06 claim, use the [implementation declaration schema](../schemas/implementation-declaration.schema.json). Report interpretation differences as GitHub issues; they feed future release decisions and the [conformance suite](conformance-suite.md).
 
 ## What an implementation must not do
 
