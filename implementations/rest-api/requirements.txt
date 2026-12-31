@@ -1,0 +1,4 @@
+# Use the same canonical schema dependencies as the reference validator.
+-r ../../scripts/requirements.txt
+fastapi==0.141.1
+uvicorn==0.58.0
