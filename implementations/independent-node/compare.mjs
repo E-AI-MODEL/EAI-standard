@@ -42,7 +42,17 @@ function compare(id,artifact,profile,trial=false){
  const x=normalized(own),y=normalized(incoming),differences=[];
  for(const k of ["conformance","information_state","diagnostics","schema_valid","scope"]){
   if(k==="schema_valid" && y[k]===null){differences.push({field:k,independent:x[k],reference:y[k],kind:"reference_not_exposed"});continue;}
-  if(canonicalJSON(x[k])!==canonicalJSON(y[k]))differences.push({field:k,independent:x[k],reference:y[k]});
+  if(canonicalJSON(x[k])!==canonicalJSON(y[k])){
+    const d={field:k,independent:x[k],reference:y[k]};
+    // The conformance-suite explicitly allows an informational EAI-D015 for unmapped source elements.
+    // Keep the emitted finding in the report; compare its nonblocking meaning, not display parity.
+    if(k==="diagnostics"){
+      const delta=[...new Set([...x[k].filter(code=>!y[k].includes(code)),...y[k].filter(code=>!x[k].includes(code))])];
+      if(delta.length&&delta.every(code=>code==="EAI-D015"&&std.codebook.get(code)?.effect==="none"&&std.codebook.get(code)?.severity==="info"))
+        d.kind="permitted_optional_information";
+    }
+    differences.push(d);
+  }
  }
  const result={id,profile,source_commit:sourceCommit,input_sha256:sha256(artifact),
   input_exchange_lossless:true,result_exchange_lossless:true,reference_result_schema_valid:validates,
@@ -81,7 +91,7 @@ try{
    review_not_promoted_to_approval:review.independent_view.review_status==="not_fully_evaluated"&&review.reference_view.review_status==="not_fully_evaluated",
    review_boundary_automatic_pass:review.independent.conformance==="conformant"&&review.reference.conformance==="conformant"
  };
- report.agreement=report.tests.concat(report.exchanges).every(r=>r.reference_result_schema_valid&&r.differences.every(d=>d.kind==="reference_not_exposed"))&&Object.values(report.trial_assertions).every(Boolean);
+ report.agreement=report.tests.concat(report.exchanges).every(r=>r.reference_result_schema_valid&&r.differences.every(d=>["reference_not_exposed","permitted_optional_information"].includes(d.kind)))&&Object.values(report.trial_assertions).every(Boolean);
  console.log(JSON.stringify(report,null,2));
  if((process.env.EAI_REQUIRE_AGREEMENT==="1"||std.version==="0.6.0")&&!report.agreement)process.exitCode=1;
 }catch(error){console.error(error.stack);process.exitCode=2;}

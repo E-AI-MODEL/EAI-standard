@@ -33,14 +33,19 @@ export function loadStandard(root) {
   const profileSpec=read(root,"standard/conformance-profiles.yaml");
   const diagnostic=read(root,"standard/diagnostics.yaml");
   const ruleMap=read(root,"standard/rules.yaml");
+  const identifierSpec=read(root,"standard/identifiers.yaml");
+  const localMicrostructurePattern=identifierSpec.case_local_microstructure?.id_pattern??null;
   const files=manifest.canonical_artifacts.schemas.map(p=>resolve(root,"standard",p));
   // Registry schemas are supporting contracts in 0.5.1, rather than a second normative vocabulary.
   const ajv=new Ajv2020({strict:false,allErrors:true,validateFormats:true});
   addFormats(ajv);
   const schemaNames=new Map();
+  let canonicalScope=false;
   for (const filename of files) {
     const schema=JSON.parse(readFileSync(filename,"utf8"));
-    schemaNames.set(filename.split("/").at(-1),schema.$id);
+    const filenameOnly=filename.split("/").at(-1);
+    schemaNames.set(filenameOnly,schema.$id);
+    if(filenameOnly==="conformance-result.schema.json")canonicalScope=!!schema.properties?.evaluation_scope;
     ajv.addSchema(schema);
   }
   const registry=read(root,"registries/index.yaml");
@@ -58,11 +63,11 @@ export function loadStandard(root) {
   ]) for (const source of list(registry[section])) {
     for (const id of ids(read(root,"registries/"+source.path)[field])) index[key].add(id);
   }
-  const draft=version==="0.5.1-candidate" ? read(root,"proposals/0.6-evaluation-scope/applicability-draft.yaml") : null;
+  const draft=contract.applicability&&profileSpec.profile_requirements_without_rule ? null : read(root,"proposals/0.6-evaluation-scope/applicability-draft.yaml");
   const applicability=contract.applicability ?? Object.fromEntries(draft.rules.map(r=>[r.id,r]));
   const standalone=profileSpec.profile_requirements_without_rule ?? draft.profile_requirements_without_rule;
   if (Object.keys(applicability).length!==index.rule.size || [...index.rule].some(id=>!applicability[id])) throw new Error("Incomplete applicability contract");
-  return {root,version,index,classifications:contract.rules,applicability,standalone,
+  return {root,version,index,canonicalScope,localMicrostructurePattern,classifications:contract.rules,applicability,standalone,
     profiles:new Map(profileSpec.profiles.map(p=>[p.id,p])),
     codebook:new Map(diagnostic.diagnostics.map(d=>[d.code,d])),
     schema(name){const id=schemaNames.get(name+".schema.json");if(!id)throw new Error("Schema not declared: "+name);return ajv.getSchema(id);}};
@@ -113,7 +118,7 @@ function coverage(a,p,t,std,stopped) {
     if(stopped) reason="evaluation_stopped";
     else if(!item.applies_to.some(x=>types.has(x))) reason="not_applicable";
     else {
-      const applies=condition(item.condition??(std.version==="0.5.1-candidate"?BASELINE_CONDITIONS[id]:undefined),a,t);
+      const applies=condition(item.condition??(!std.canonicalScope?BASELINE_CONDITIONS[id]:undefined),a,t);
       if(applies===false) reason="not_applicable";
       else if(item.profile_checks.length&&!item.profile_checks.some(k=>relevant.has(k.split(":")[0]))) reason="not_required_by_profile";
       else if(applies===null) reason="applicability_undetermined";
@@ -134,7 +139,7 @@ function coverage(a,p,t,std,stopped) {
 export function validate(a,p,std) {
   if(!SUPPORTED.has(p))throw new Error("Unsupported profile: "+p);
   const t=artifactType(a,p), schemaName=t==="protection_assessment"?"protection-assessment":t;
-  const diagnostics=[], unknown=[], missing=new Set();
+  const diagnostics=[], unknown=[], optionalUnresolved=[], missing=new Set();
   const report=(code,path,details)=>{
     const d=std.codebook.get(code);
     if(!d && code!=="schema_invalid" && code!=="unsupported_version")throw new Error("Unknown diagnostic "+code);
@@ -232,7 +237,8 @@ export function validate(a,p,std) {
         if(act.decomposition && ["unknown","not_assessed"].includes(act.decomposition.status))keep(path+"/decomposition",act.decomposition);
         ms.forEach((m,k)=>{
           const mp=path+"/microstructures/"+k;
-          if(!(std.version==="0.6.0" && /^LOCAL-MS-[A-Z0-9-]+$/.test(m.id)))idCheck("microstructure",m.id,mp+"/id");
+          const local=std.localMicrostructurePattern && new RegExp(std.localMicrostructurePattern).test(m.id);
+          if(!local)idCheck("microstructure",m.id,mp+"/id");
           if(memberIds.has(m.id))report("EAI-D026",mp+"/id",{reason:"Duplicate within core action"});memberIds.add(m.id);
           list(m.ai_actions).forEach((r,l)=>idCheck("action",r,mp+"/ai_actions/"+l));
           list(m.evidence_refs).forEach((r,l)=>{if(!evidence.has(r))report("EAI-D026",mp+"/evidence_refs/"+l,{reason:"Unresolved local evidence reference",reference:r});});
@@ -247,7 +253,13 @@ export function validate(a,p,std) {
         for(const k of ["meaning","position_ref"])if(m[k]===null)keep(path+"/"+k,null);
       });
       if(a.human_control&&Object.keys(a.human_control).length===0)keep("/human_control",{});
-      if(a.human_control)for(const k of Object.keys(a.human_control)) if(a.human_control[k]==="unknown"||a.human_control[k]===null&&k.startsWith("can_"))keep("/human_control/"+k,a.human_control[k]);
+      if(a.human_control){
+        for(const k of Object.keys(a.human_control)){
+          if(a.human_control[k]==="unknown")keep("/human_control/"+k,a.human_control[k]);
+          else if(a.human_control[k]===null&&k.startsWith("can_"))optionalUnresolved.push({path:"/human_control/"+k,value:null});
+        }
+        list(a.human_control.evidence_refs).forEach((ref,i)=>{if(!evidence.has(ref))report("EAI-D026","/human_control/evidence_refs/"+i,{reason:"Unresolved local evidence reference",reference:ref});});
+      }
       if(p==="CP-07"&&!protections(a).length)incomplete("/actors");
       if(p==="CP-03"&&a.claim_type!=="none"&&!list(a.evidence_items).length&&!list(a.unknowns).length)incomplete("/evidence_items");
     } else if(t==="protection_assessment"){
@@ -285,9 +297,9 @@ export function validate(a,p,std) {
     information_state:missing.size?"incomplete":unknown.length?"contains_unknowns":"complete",
     diagnostics,retained_unknowns:unknown,
     extensions:[{namespace:NS,version:TOOL_VERSION,data:{schema_valid:structuralValid,artifact_sha256:sha256(a),
-      machine_checks_completed:!stopped,full_profile_evaluated:false,missing_information:[...missing],
-      ...(std.version==="0.5.1-candidate"?{evaluation_scope:scope}:{})}}]};
-  if(std.version==="0.6.0")result.evaluation_scope=scope;
+      machine_checks_completed:!stopped,full_profile_evaluated:false,missing_information:[...missing],optional_unresolved:optionalUnresolved,
+      ...(!std.canonicalScope?{evaluation_scope:scope}:{})}}]};
+  if(std.canonicalScope)result.evaluation_scope=scope;
   const resultSchema=std.schema("conformance-result");
   if(!resultSchema(result))throw new Error("Independent result invalid: "+JSON.stringify(resultSchema.errors));
   return result;

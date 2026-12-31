@@ -28,7 +28,7 @@ export function normalized(result){
  const scope=scopeOf(result);
  return {conformance:result.conformance,information_state:result.information_state,
   diagnostics:[...new Set(result.diagnostics.map(d=>d.code))].sort(),
-  schema_valid:result.extensions?.find(x=>typeof x.data?.schema_valid==="boolean")?.data.schema_valid??null,
+  schema_valid:result.extensions?.find(x=>typeof x.data?.schema_valid==="boolean")?.data.schema_valid??(scope?.completed===true?true:scope?.stopped_at==="schema_validation"?false:null),
   scope:scope?{completed:scope.completed,stopped_at:scope.stopped_at??null,
    rules_decided:[...scope.rules_decided].sort(),
    rules_not_decided:[...scope.rules_not_decided].sort((a,b)=>a.rule.localeCompare(b.rule)),
