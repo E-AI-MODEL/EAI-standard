@@ -1,10 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="t d">
-<title id="t">From context to evidence</title><desc id="d">Four anchors define the core human action. Interpret the observed AI contribution and allocation; then evaluate protection and human evidence, with handback or re-demonstration where required.</desc>
-<rect x="1" y="1" width="998" height="268" rx="18" fill="#f5f8f7" stroke="#d8e3e1"/>
-<g font-family="Inter, -apple-system, Segoe UI, sans-serif"><text x="28" y="31" font-size="13" font-weight="700" letter-spacing="1.3" fill="#167467">THE EAI ANALYSIS</text>
-<g fill="none" stroke="#839b97" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M242 140h14l-5-5m5 5-5 5M490 140h14l-5-5m5 5-5 5M738 140h14l-5-5m5 5-5 5"/></g>
-<g transform="translate(28 54)"><rect width="214" height="173" rx="14" fill="#e4f3ef" stroke="#add1c7"/><text x="15" y="25" font-size="13" fill="#167467" font-weight="700">01 · CONTEXT</text><text x="15" y="56" font-size="21" fill="#203932" font-weight="650">Four anchors</text><text x="15" y="86" font-size="16" fill="#36584e">Context · Goal</text><text x="15" y="110" font-size="16" fill="#36584e">Actor · Process position</text><path d="M15 127h184" stroke="#add1c7"/><text x="15" y="148" font-size="14" fill="#36584e">Concept meanings</text><text x="15" y="164" font-size="13" fill="#36584e">where relevant</text></g>
-<g transform="translate(276 54)"><rect width="214" height="173" rx="14" fill="#fff" stroke="#bfd3ce"/><text x="15" y="25" font-size="13" fill="#167467" font-weight="700">02 · HUMAN ACTION</text><text x="15" y="56" font-size="21" fill="#203932" font-weight="650">Core action</text><text x="15" y="86" font-size="16" fill="#36584e">Learner or professional</text><text x="15" y="110" font-size="14.5" fill="#36584e">Microstructures as needed</text><path d="M15 127h184" stroke="#bfd3ce"/><text x="15" y="150" font-size="14" fill="#36584e">Intended execution</text></g>
-<g transform="translate(524 54)"><rect width="214" height="173" rx="14" fill="#eaf1f6" stroke="#b8ccda"/><text x="15" y="25" font-size="13" fill="#42667e" font-weight="700">03 · ALLOCATION</text><text x="15" y="56" font-size="21" fill="#253b4b" font-weight="650">AI contribution</text><text x="15" y="86" font-size="16" fill="#4a6374">Observed AI action</text><text x="15" y="110" font-size="16" fill="#4a6374">Actual human execution</text><path d="M15 127h184" stroke="#b8ccda"/><text x="15" y="150" font-size="14" fill="#4a6374">Task density (learning)</text></g>
-<g transform="translate(772 54)"><rect width="200" height="173" rx="14" fill="#f9f0e5" stroke="#dfc5a5"/><text x="15" y="25" font-size="13" fill="#97602f" font-weight="700">04 · EVIDENCE</text><text x="15" y="56" font-size="21" fill="#493624" font-weight="650">Protection</text><text x="15" y="86" font-size="16" fill="#73583c">Human evidence</text><text x="15" y="110" font-size="16" fill="#73583c">Unresolved judgement</text><path d="M15 127h170" stroke="#dfc5a5"/><text x="15" y="148" font-size="14" fill="#73583c">Handback / remediation</text><text x="15" y="164" font-size="13" fill="#73583c">where required</text></g>
-<text x="28" y="252" fill="#526c65" font-size="13">Informative illustration of the documented analysis order; not a new normative model.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="402" viewBox="0 0 1120 402" role="img" aria-labelledby="title desc">
+<title id="title">EAI analysis: intended and observed action</title><desc id="desc">The context, goal, actor and process position anchor an intended core human action. Human execution and AI contribution are recorded separately and their allocations considered against protection and direct evidence. Handback, remediation or re-demonstration may be required.</desc>
+<defs><linearGradient id="base" x2="1" y2="1"><stop stop-color="#f8fbfa"/><stop offset="1" stop-color="#eaf3f0"/></linearGradient><linearGradient id="teal" x2="1" y2="1"><stop stop-color="#7bcab5"/><stop offset="1" stop-color="#167467"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#a9c8df"/><stop offset="1" stop-color="#42667e"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#e6bf90"/><stop offset="1" stop-color="#a96a36"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7ea69f" stroke-opacity=".08"/></pattern></defs>
+<rect x="1" y="1" width="1118" height="400" rx="20" fill="url(#base)" stroke="#d1e1dc"/>
+<rect x="1" y="1" width="1118" height="400" rx="20" fill="url(#grid)"/>
+<g font-family="Inter, -apple-system, Segoe UI, sans-serif">
+<text x="32" y="42" font-size="17" font-weight="700" letter-spacing="2.4" fill="#167467">THE EAI ANALYSIS</text>
+<text x="32" y="77" font-size="30" font-weight="700" letter-spacing="-.8" fill="#1c3433">From intended action to available evidence</text>
+<g font-size="13" font-weight="700" letter-spacing="1.2" fill="#5b7772"><text x="40" y="104">01 / ANCHOR</text><text x="274" y="104">02 / DEFINE</text><text x="510" y="104">03 / OBSERVE</text><text x="871" y="104">04 / ASSESS</text></g>
+<!-- Context anchors converge into the intended human action; no quantitative width. -->
+<g stroke="#91aaa4" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M151 164h46v75h47M151 211h46M151 257h46M151 304h46v-65"/><path d="M239 234l5 5-5 5"/></g>
+<g font-size="17" fill="#25423c" font-weight="600">
+<circle cx="53" cy="164" r="5" fill="#167467"/><text x="70" y="170">Context</text>
+<circle cx="53" cy="211" r="5" fill="#167467"/><text x="70" y="217">Goal</text>
+<circle cx="53" cy="257" r="5" fill="#167467"/><text x="70" y="263">Actor</text>
+<circle cx="53" cy="304" r="5" fill="#167467"/><text x="70" y="299">Process</text><text x="70" y="318">position</text>
+</g>
+<g transform="translate(351 239)">
+<circle r="82" fill="#d8eee7" stroke="#a5d0c3"/><circle r="69" fill="#f8fcfb" stroke="#167467" stroke-width="1.5"/><circle r="59" stroke="#a5d0c3" fill="none" stroke-dasharray="2 6"/>
+<circle cy="-17" r="14" fill="none" stroke="#167467" stroke-width="2.5"/><path d="M-29 26C-28 4-15-1 0-1S28 4 29 26M-18 25v15M18 25v15" fill="none" stroke="#167467" stroke-width="2.7" stroke-linecap="round"/>
+</g>
+<text x="351" y="341" text-anchor="middle" fill="#24453d" font-size="20" font-weight="700">Core human action</text>
+<text x="351" y="362" text-anchor="middle" fill="#55766e" font-size="13">Concept meanings; microstructures as needed</text>
+<!-- The intended action is the reference; the two observed contributions must not be conflated. -->
+<g fill="none" stroke-linecap="round">
+<path d="M433 239C477 239 476 177 522 177H777C820 177 818 239 853 239" stroke="#90cdbc" stroke-width="12" opacity=".22"/>
+<path d="M433 239C477 239 476 177 522 177H777C820 177 818 239 853 239" stroke="url(#teal)" stroke-width="3"/>
+<path d="M433 239C477 239 476 297 522 297H777C820 297 818 239 853 239" stroke="#97b9d0" stroke-width="12" opacity=".22"/>
+<path d="M433 239C477 239 476 297 522 297H777C820 297 818 239 853 239" stroke="url(#blue)" stroke-width="3"/>
+</g>
+<g transform="translate(568 177)"><circle r="28" fill="#f7fcfa" stroke="#167467" stroke-width="1.5"/><circle cy="-7" r="6.5" fill="none" stroke="#167467" stroke-width="1.8"/><path d="M-12 11C-10 2-5 0 0 0s10 2 12 11" fill="none" stroke="#167467" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(568 297)"><circle r="28" fill="#f7fbfe" stroke="#42667e" stroke-width="1.5"/><rect x="-10" y="-10" width="20" height="20" rx="4" fill="none" stroke="#42667e" stroke-width="1.8"/><path d="M-5-14v4M5-14v4M-5 10v4M5 10v4M-14-5h4M-14 5h4M10-5h4M10 5h4M-4 0h8M0-4v8" fill="none" stroke="#42667e" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="610" y="169" fill="#176d61" font-size="20" font-weight="700">Human execution</text><text x="610" y="197" fill="#55766e" font-size="14">Observed human action</text>
+<text x="610" y="289" fill="#42667e" font-size="20" font-weight="700">AI contribution</text><text x="610" y="312" fill="#61778a" font-size="14">Observed AI action</text>
+<text x="648" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#617e77">ACTUAL ALLOCATION</text><text x="648" y="263" text-anchor="middle" font-size="13" fill="#617e77">Task density where learning is the goal</text>
+<g transform="translate(945 239)"><circle r="83" fill="#f4e9d9" stroke="#dcc5a7"/><circle r="69" fill="#fffdf8" stroke="#a96a36" stroke-width="1.5"/><circle cx="-8" cy="-6" r="25" stroke="#a96a36" stroke-width="3" fill="none"/><path d="m11 13 22 22" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><path d="M-20-6h24M-15 2h14M-15-14h14" stroke="#a96a36" stroke-width="1.6" stroke-linecap="round"/></g>
+<text x="945" y="341" text-anchor="middle" fill="#805b35" font-size="20" font-weight="700">Protection &amp; evidence</text><text x="945" y="362" text-anchor="middle" fill="#876d50" font-size="13">Open judgements remain open</text>
+<g fill="none" stroke="#a96a36" stroke-width="1.8" stroke-dasharray="4 5"><path d="M945 154C945 120 351 120 351 154"/><path d="m346 149 5 5 5-5"/></g><text x="648" y="144" text-anchor="middle" font-size="13" fill="#966c40">Handback / remediation / re-demonstration if required</text>
+<text x="32" y="389" font-size="12" fill="#687f77">Informative explanation of the documented analysis order. No measured quantities or new normative model.</text>
+</g></svg>

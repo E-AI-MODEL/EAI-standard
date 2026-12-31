@@ -52,6 +52,8 @@ The same grammar applies to the **teacher/professional** (didactic action, pedag
 | REST | Version-bound HTTP transport, with separate structural validation and profile evaluation. No public API host is implied. |
 | Compatibility | Explicit case-local `LOCAL-MS-*` namespace; historical snapshots retained. |
 
+<p align="center"><a href="docs/independent-conformance-0.6.md"><img src="docs/images/eai-interoperability.svg" width="100%" alt="A version-bound case is evaluated by the Python reference validator and independently authored Node implementation; 32 comparative evaluations in their shared automatic scope."></a></p>
+
 **[Release notes](https://github.com/E-AI-MODEL/EAI-standard/releases/tag/v0.6.0) · [Migration guide](docs/migration-0.5-to-0.6.md) · [Changelog](CHANGELOG.md)**
 
 ## Quick start
