@@ -56,10 +56,8 @@ def main():
                     pinned_url = data["repository"] + "/blob/" + current["commit"] + "/" + path
                     expect(page.locator(f'#main a[href="{pinned_url}"]')).to_be_visible()
             if current["version"] == "0.6.0":
-                expect(page.locator('[data-home-jump="begin-use"]')).to_be_visible()
+                expect(page.locator('.use-first a[href="#try/check"]')).to_be_visible()
                 expect(page.locator("#begin-use h2")).to_have_text("Why would you use it?")
-                page.locator('[data-home-jump="begin-use"]').click()
-                expect(page.locator("#begin-use h2")).to_be_focused()
                 page.locator('[data-home-jump="software-use"]').click()
                 expect(page.locator("#software-use h2")).to_be_focused()
                 expect(page.locator("#software-use")).to_contain_text("Returns structured information")
@@ -155,8 +153,7 @@ def main():
             expect(mobile.locator("#main h1")).to_have_text("A new open standard for education and AI")
             snapshot(mobile, "mobile-first-visit")
             if data["current"] == "0.6.0":
-                mobile.locator('[data-home-jump="begin-use"]').click()
-                expect(mobile.locator("#begin-use h2")).to_be_focused()
+                expect(mobile.locator('.use-first a[href="#try/check"]')).to_be_visible()
                 mobile.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
                 expect(mobile.locator("#intro-case-detail")).to_contain_text("The answer alone does not establish independent mastery")
                 assert_no_overflow(mobile, "mobile example selection")
