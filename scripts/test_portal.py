@@ -50,6 +50,11 @@ def main():
             page.goto(url)
             expect(page.locator("#main h1")).to_have_text("EAI Standard")
             expect(page.locator(".stat").first).to_be_visible()
+            current = data["versions"][data["current"]]
+            if "implementations/rest-api/README.md" in current["files"] and "docs/independent-conformance-0.6.md" in current["files"]:
+                for path in ("implementations/rest-api/README.md", "implementations/reference-validator/README.md", "docs/independent-conformance-0.6.md"):
+                    pinned_url = data["repository"] + "/blob/" + current["commit"] + "/" + path
+                    expect(page.locator(f'#main a[href="{pinned_url}"]')).to_be_visible()
             assert_no_overflow(page, "desktop overview")
             snapshot(page, "desktop-overview")
             page.locator("#search").fill("EAI-R034")
@@ -91,6 +96,9 @@ def main():
                 page.locator("#version").select_option(older)
                 expect(page.locator("#main h1")).to_have_text("EAI Standard")
                 expect(page.locator("#version")).to_have_value(older)
+                older_source = data["versions"][older]
+                if "implementations/rest-api/README.md" not in older_source["files"]:
+                    expect(page.locator('#main a[href$="/implementations/rest-api/README.md"]')).to_have_count(0)
                 page.locator("#version").select_option(data["current"])
             page.locator("#language").click()
             expect(page.locator("html")).to_have_attribute("lang", "nl")
