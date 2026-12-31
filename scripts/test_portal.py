@@ -48,13 +48,46 @@ def main():
             page = browser.new_page(viewport={"width": 1440, "height": 1000}, color_scheme="light")
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(url)
-            expect(page.locator("#main h1")).to_have_text("EAI Standard")
+            expect(page.locator("#main h1")).to_have_text("A new open standard for education and AI")
             expect(page.locator(".stat").first).to_be_visible()
             current = data["versions"][data["current"]]
             if "implementations/rest-api/README.md" in current["files"] and "docs/independent-conformance-0.6.md" in current["files"]:
                 for path in ("implementations/rest-api/README.md", "implementations/reference-validator/README.md", "docs/independent-conformance-0.6.md"):
                     pinned_url = data["repository"] + "/blob/" + current["commit"] + "/" + path
                     expect(page.locator(f'#main a[href="{pinned_url}"]')).to_be_visible()
+            if current["version"] == "0.6.0":
+                expect(page.locator('[data-home-jump="begin-use"]')).to_be_visible()
+                expect(page.locator("#begin-use h2")).to_have_text("Why would you use it?")
+                page.locator('[data-home-jump="begin-use"]').click()
+                expect(page.locator("#begin-use h2")).to_be_focused()
+                page.locator('[data-home-jump="software-use"]').click()
+                expect(page.locator("#software-use h2")).to_be_focused()
+                expect(page.locator("#software-use")).to_contain_text("Returns structured information")
+                page.locator("#nav a[href='#api']").click()
+                expect(page.locator("#main h1")).to_have_text("REST API")
+                page.locator(".api-contract summary").click()
+                expect(page.locator(".api-contract")).to_contain_text("POST /validate/profile/CP-03")
+                expect(page.locator(".api-contract")).to_contain_text("GET /standard/rules")
+                assert_no_overflow(page, "REST API overview")
+                page.locator("#nav a[href='#overview']").click()
+                expect(page.locator('[data-intro-case="EX-EDI-GP-001"]')).to_have_attribute("aria-pressed", "true")
+                expect(page.locator("#intro-case-detail")).to_contain_text("not yet independent mastery")
+                page.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
+                expect(page.locator('[data-intro-case="EX-EDI-CLOSE-001"]')).to_have_attribute("aria-pressed", "true")
+                expect(page.locator("#intro-case-detail")).to_contain_text("The answer alone does not establish independent mastery")
+                expect(page.locator("#intro-case-detail a[href='#cases/EX-EDI-CLOSE-001']")).to_be_visible()
+                with page.expect_download() as download_info:
+                    page.locator('#intro-case-detail [data-download-case="EX-EDI-CLOSE-001"]').click()
+                download = download_info.value
+                assert download.suggested_filename == "EX-EDI-CLOSE-001.json"
+                selected_case = next(x["data"] for x in current["examples"] if x["data"]["id"] == "EX-EDI-CLOSE-001")
+                assert json.loads(Path(download.path()).read_text(encoding="utf-8")) == selected_case
+                page.locator("#intro-case-detail a[href='#cases/EX-EDI-CLOSE-001']").click()
+                expect(page.locator(".case-action").first).to_be_visible()
+                page.locator("#nav a[href='#overview']").click()
+                page.locator('[data-intro-case="EX-PED-MENTOR-001"]').click()
+                expect(page.locator("#intro-case-detail")).to_contain_text("professional interpretation and final judgement remain the mentor")
+                page.locator('[data-intro-case="EX-EDI-GP-001"]').click()
             assert_no_overflow(page, "desktop overview")
             snapshot(page, "desktop-overview")
             page.locator("#search").fill("EAI-R034")
@@ -67,6 +100,7 @@ def main():
             assert_no_overflow(page, "desktop concepts")
             snapshot(page, "desktop-concepts")
             page.locator("#nav a[href='#overview']").click()
+            page.locator(".reference-positions summary").click()
             page.locator(".position[data-position='education_native']").click()
             expect(page.locator("#position-filter")).to_have_value("education_native")
             assert page.locator(".items .item:visible").count() < data["versions"][data["current"]]["dictionary"].__len__()
@@ -94,8 +128,10 @@ def main():
             if len(data["versions"]) > 1:
                 older = sorted(data["versions"])[0]
                 page.locator("#version").select_option(older)
-                expect(page.locator("#main h1")).to_have_text("EAI Standard")
+                expect(page.locator("#main h1")).to_have_text("A new open standard for education and AI")
                 expect(page.locator("#version")).to_have_value(older)
+                expect(page.locator("[data-intro-case]")).to_have_count(0)
+                expect(page.locator("#nav a[href='#api']")).to_have_count(0)
                 older_source = data["versions"][older]
                 if "implementations/rest-api/README.md" not in older_source["files"]:
                     expect(page.locator('#main a[href$="/implementations/rest-api/README.md"]')).to_have_count(0)
@@ -103,6 +139,9 @@ def main():
             page.locator("#language").click()
             expect(page.locator("html")).to_have_attribute("lang", "nl")
             expect(page.locator("#nav")).to_contain_text("Woordenboek")
+            expect(page.locator("#main h1")).to_have_text("Een nieuwe open standaard voor onderwijs en AI")
+            if data["current"] == "0.6.0":
+                expect(page.locator("[data-intro-case]").first).to_have_text("AI geeft een hint")
             page.locator("#theme").click()
             expect(page.locator("html")).to_have_attribute("data-theme", "dark")
             assert_no_overflow(page, "desktop dark")
@@ -113,7 +152,14 @@ def main():
                                       is_mobile=True, has_touch=True, color_scheme="light")
             mobile.on("pageerror", lambda e: errors.append(str(e)))
             mobile.goto(url)
-            expect(mobile.locator("#main h1")).to_have_text("EAI Standard")
+            expect(mobile.locator("#main h1")).to_have_text("A new open standard for education and AI")
+            snapshot(mobile, "mobile-first-visit")
+            if data["current"] == "0.6.0":
+                mobile.locator('[data-home-jump="begin-use"]').click()
+                expect(mobile.locator("#begin-use h2")).to_be_focused()
+                mobile.locator('[data-intro-case="EX-EDI-CLOSE-001"]').click()
+                expect(mobile.locator("#intro-case-detail")).to_contain_text("The answer alone does not establish independent mastery")
+                assert_no_overflow(mobile, "mobile example selection")
             assert_no_overflow(mobile, "mobile overview")
             snapshot(mobile, "mobile-overview")
             mobile.locator("#menu").click()
