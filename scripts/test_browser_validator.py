@@ -61,9 +61,11 @@ def main():
             p2.goto(base);expect(p2.locator('html')).to_have_attribute('lang','nl')
             expect(p2.locator('.use-first a[href="#try/check"]')).to_have_text('Probeer EAI')
             expect(p2.locator('.use-first a[href="#try/connect"]')).to_have_text('Koppel EAI Standard aan je tool')
+            expect(p2.locator('.use-first a[href="#try/policy"]')).to_have_text('Gebruik EAI Standard voor je AI-beleid')
             p2.screenshot(path=str(SHOTS/'first-visit-direct-nl.png'),full_page=False)
             p2.locator('.use-first a[href="#try/connect"]').click()
             expect(p2.locator('#eai-copy-prompt')).to_be_visible()
+            expect(p2.locator('.workbench-tabs a[href="#try/policy"]')).to_have_text('Gebruik EAI Standard voor je AI-beleid')
             p2.locator('#eai-copy-prompt').click();expect(p2.locator('#eai-copy-prompt')).to_have_text('Gekopieerd')
             text=p2.evaluate('navigator.clipboard.readText()');assert 'EAI Standard 0.6.0' in text and bundle['source_commit'] in text
             assert p2.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
