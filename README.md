@@ -1,38 +1,103 @@
-# EAI Standard
+<p align="center">
+  <a href="https://e-ai-model.github.io/EAI-standard/"><img src="docs/images/eai-standard-hero.svg" alt="EAI Standard: human action, AI contribution and evidence" width="100%"></a>
+</p>
 
-**Version:** `0.6.0` (official pre-1.0 release; not stable 1.0)
+<h1 align="center">EAI Standard</h1>
+<p align="center"><strong>Open, model-independent specification for human action in education when AI participates.</strong></p>
 
-**Licence:** [Apache-2.0](LICENSE) for original EAI material ([scope](LICENSE-SCOPE.md))  
-**Scope:** Model-independent description of human action when AI participates in educational processes.  
-**Status:** Specification, exchange schemas, a [reference validator](implementations/reference-validator/), an [independent Node implementation](implementations/independent-node/) and a [REST API](implementations/rest-api/) are available. The two validators agree on the tested automatic outcomes in their shared profile scope. Human review, educational effectiveness, independent institutional adoption and sector registration are not established by that comparison.
+<p align="center">
+  <a href="https://e-ai-model.github.io/EAI-standard/"><strong>Explore the live Standard portal ↗</strong></a> ·
+  <a href="https://github.com/E-AI-MODEL/EAI-standard/releases/tag/v0.6.0">Release 0.6.0</a> ·
+  <a href="implementations/rest-api/">REST API</a> ·
+  <a href="docs/independent-conformance-0.6.md">Interoperability</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/E-AI-MODEL/EAI-standard/actions/workflows/validate.yml"><img src="https://github.com/E-AI-MODEL/EAI-standard/actions/workflows/validate.yml/badge.svg?branch=main" alt="Repository validation"></a>
+  <a href="https://github.com/E-AI-MODEL/EAI-standard/actions/workflows/publish-schemas.yml"><img src="https://github.com/E-AI-MODEL/EAI-standard/actions/workflows/publish-schemas.yml/badge.svg?branch=main" alt="Schema publication"></a>
+  <a href="LICENSE">Apache-2.0</a> · <strong>0.6.0 · Official pre-1.0 release</strong>
+</p>
+
+---
+
+## Explore, implement, verify
+
+| **01 / Explore the standard** | **02 / Integrate with software** |
+|:---|:---|
+| Browse definitions, concept relations, rules, evidence and examples in the [interactive portal](https://e-ai-model.github.io/EAI-standard/). | Use the [canonical manifest](standard/public-interface.yaml), [JSON schemas](https://e-ai-model.github.io/EAI-standard/#schemas), [validator contract](docs/validator-core-contract.md) or [REST API](implementations/rest-api/). |
+| **03 / Understand human action** | **04 / Verify interoperability** |
+| Read the [educational purpose](docs/overview.md), [core concepts](docs/core-concepts.md) and [worked case](examples/semantic-alignment/meaning-split-valid.yaml). | Run the [Python reference validator](implementations/reference-validator/) or [independent Node implementation](implementations/independent-node/); read the [0.6 comparison](docs/independent-conformance-0.6.md). |
+
+| **38** | **81** | **8** | **32** |
+|:---:|:---:|:---:|:---:|
+| [Normative rules](https://e-ai-model.github.io/EAI-standard/#rules) | [Dictionary entries](https://e-ai-model.github.io/EAI-standard/#dictionary) | [Conformance profiles](standard/conformance-profiles.yaml) | [Comparative evaluations¹](docs/independent-conformance-0.6.md) |
+
+¹ Reproducible 0.6 engineering trial across the shared automatic scope of two separately authored implementations, not certification or proof of educational effectiveness. CP-05/06 are not implemented independently.
+
+## Why EAI Standard?
 
 The EAI Standard does not prescribe a didactic or pedagogical model. It makes visible which human actions are intended in a concrete educational or learning situation, what role AI takes, what human evidence still matters, which human dimensions should remain protected, and what happens when AI performs an intended human action.
 
-The same grammar applies to two primary actors:
+The same grammar applies to the **teacher/professional** (didactic action, pedagogical action and professional judgement) and the **learner** (cognitive, metacognitive, social and self-regulatory action).
 
-- **teacher/professional**: didactic action, pedagogical action and professional judgement;
-- **learner**: cognitive, metacognitive, social and self-regulatory action.
+<p align="center"><img src="docs/images/eai-analysis.svg" alt="The analysis proceeds from context, goal, actor and process position through core human action and allocation to protection, evidence and handback if required." width="100%"></p>
 
-## Start here
+## What's new in 0.6.0
 
-| I want to... | Start with |
+| Area | Release |
 |---|---|
-| Understand the educational purpose | [Overview](docs/overview.md) and [core concepts](docs/core-concepts.md) |
-| Analyse a learning situation | [Semantic alignment](docs/semantic-alignment.md) and the [worked memory example](examples/semantic-alignment/meaning-split-valid.yaml) |
-| Connect an application via HTTP | [REST API](implementations/rest-api/README.md) (reference-validator transport, not independent) |
-| Compare independent implementations | [0.6 interoperability report](docs/independent-conformance-0.6.md) |
-| Upgrade a 0.5.1 implementation | [Migration to 0.6.0](docs/migration-0.5-to-0.6.md) |
-| Build an implementation | [Canonical public interface](standard/public-interface.yaml), [case schema](schemas/case.schema.json) and [validator contract](docs/validator-core-contract.md) |
-| Work with an existing educational model | [Source-preserving adapters](adapters/README.md) |
-| Look up an EAI term | [English dictionary](dictionary/en.md) or [Dutch dictionary](dictionary/nl.md) |
-| Update a 0.4 implementation | [Migration from 0.4 to 0.5](docs/migration-0.4-to-0.5.md) |
-| Update a 0.5.0 implementation | [Migration to the working 0.5.1 candidate](docs/migration-0.5-to-0.5.1.md) |
-| Read an automatic validation result | [Validator usage and review scope](implementations/reference-validator/README.md#reading-a-passing-result) |
-| Propose a change | [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md) and [roadmap](ROADMAP.md) |
+| Evaluation scope | Every canonical rule and separate profile requirement accounted for; unresolved judgements remain explicit. |
+| Diagnostics | `EAI-D034` reports otherwise unclassified schema failure. |
+| Conformance | CP-06 includes evaluation-scope reporting; a self-declaration is not certification. |
+| Interoperability | Python and independently authored Node implementations agree on the tested shared automatic scope (32 comparative evaluations; six exchange assertions). |
+| REST | Version-bound HTTP transport, with separate structural validation and profile evaluation. No public API host is implied. |
+| Compatibility | Explicit case-local `LOCAL-MS-*` namespace; historical snapshots retained. |
+
+**[Release notes](https://github.com/E-AI-MODEL/EAI-standard/releases/tag/v0.6.0) · [Migration guide](docs/migration-0.5-to-0.6.md) · [Changelog](CHANGELOG.md)**
+
+## Quick start
+
+Use the published version with its corresponding schemas. The reference validator and the REST transport are tools, not normative artifacts.
+
+```bash
+git clone --branch v0.6.0 https://github.com/E-AI-MODEL/EAI-standard.git
+cd EAI-standard
+python -m pip install -r scripts/requirements.txt
+python implementations/reference-validator/eai_validator.py \
+  examples/edi-2.0/guided-practice-valid.yaml --profile CP-01
+```
+
+<details>
+<summary><strong>Start the REST API locally</strong></summary>
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r implementations/rest-api/requirements.txt
+cd implementations/rest-api
+uvicorn app:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+In a second terminal:
+
+```bash
+curl -fsS http://127.0.0.1:8000/health
+```
+
+See the [API documentation](implementations/rest-api/README.md) for request headers, input limits, OpenAPI and the distinction between schema validation and EAI conformance. The API is included in the repository; GitHub Pages serves static documentation, not the API service.
+
+</details>
+
+## The specification in depth
+
+**Version:** `0.6.0` (official pre-1.0 release; not stable 1.0). [Licence scope](LICENSE-SCOPE.md) · [Canonical interface](standard/public-interface.yaml).
+
+<details>
+<summary><strong>Documentation and educational foundations</strong></summary>
 
 ## Semantic order before allocation
 
-The 0.5 candidate starts by determining what a concept means in this case, where that meaning comes from, and which domain sets its boundary before comparing human and AI action.
+The standard starts by determining what a concept means in this case, where that meaning comes from, and which domain sets its boundary before comparing human and AI action.
 
 The analysis follows one sequence, retaining the four anchors of a human action: context, goal, actor and process position. Concept meanings are distinguished where relevant before the observed AI contribution is interpreted.
 
@@ -69,6 +134,11 @@ See [migration guidance](docs/migration-0.5-to-0.5.1.md) and the
 - The 0.5 case and result schemas require an explicit version. The previous 0.4 schema source is pinned for migration and publication.
 
 See [the changelog](CHANGELOG.md) for the full change record. The new terms and fields do not establish educational effectiveness.
+
+</details>
+
+<details>
+<summary><strong>Information model, human action and protection</strong></summary>
 
 ## Basic unit
 
@@ -236,6 +306,11 @@ The companion layer distinguishes:
 
 It also distinguishes internal model checks, source verification, independent external verification and human verification.
 
+</details>
+
+<details>
+<summary><strong>Conformance, validation and publication</strong></summary>
+
 ## Conformance
 
 From 0.4.0 onward, conformance and information uncertainty are separate result dimensions.
@@ -292,6 +367,11 @@ Canonical concepts use stable identifiers such as `EAI-R007`, `EV-03`, `AIA-09`,
 
 Normative terms such as `MUST`, `SHOULD` and `MAY` follow BCP 14. See [`standard/normative-language.md`](standard/normative-language.md).
 
+</details>
+
+<details>
+<summary><strong>Language, governance, evidence and open-standard boundaries</strong></summary>
+
 ## Language policy
 
 English is the default language for canonical semantics, public documentation, registries and implementation guidance. Original-language terminology is preserved where it belongs to a source model, publication, proper name or external official framework. A translation or localised presentation may be added, but it must not silently replace or redefine canonical meaning.
@@ -335,3 +415,9 @@ See [`GOVERNANCE.md`](GOVERNANCE.md) and [`docs/edustandaard-readiness.md`](docs
 ## Version and citation
 
 Use the exact `standard_version` and the repository commit when referring to a release. Before 1.0, breaking changes may still occur when they are explicit and documented. See [CHANGELOG.md](CHANGELOG.md), [versioning](docs/versioning-and-identifiers.md) and [ROADMAP.md](ROADMAP.md).
+
+</details>
+
+---
+
+[**Live EAI Standard portal ↗**](https://e-ai-model.github.io/EAI-standard/) · [Dictionary EN](dictionary/en.md) · [Dictionary NL](dictionary/nl.md) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Licence](LICENSE)
