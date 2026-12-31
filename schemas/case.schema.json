@@ -123,7 +123,8 @@
                     "properties": {
                       "id": {
                         "type": "string",
-                        "pattern": "^MS-[A-Z0-9-]+$"
+                        "pattern": "^(MS|LOCAL-MS)-[A-Z0-9-]+$",
+                        "description": "MS-* resolves to a registry microstructure. LOCAL-MS-* names a constituent operation only within this core human action; it has no canonical registry meaning."
                       },
                       "label": {
                         "type": "string",

@@ -217,6 +217,12 @@ diagnostics:
       A materially AI-supported product is used as sufficient evidence of the human process, or the shift is treated as proof of learning or its absence.
     related_rule: EAI-R038
 
+  - code: EAI-D034
+    severity: error
+    effect: non_conformance
+    label: schema_invalid
+    message: The artifact does not validate against its canonical schema, and no more specific canonical diagnostic applies.
+
 constraints:
   - Diagnostics must never silently delete source data.
   - Conformance and information uncertainty are separate result dimensions.

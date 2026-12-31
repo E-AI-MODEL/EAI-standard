@@ -20,7 +20,7 @@ actors:
         status: confirmed
         process_position_refs: [PP-01]
         microstructures:
-          - id: MS-EXAMPLE-REASON
+          - id: LOCAL-MS-EXAMPLE-REASON
             label: generate_reasoning_step
             human_execution: partial
             ai_actions: [AIA-10]

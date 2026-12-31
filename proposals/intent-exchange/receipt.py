@@ -21,6 +21,11 @@ def validate_receipt(receipt, canon):
         raise ValueError("stopped evaluation claims completed checks")
     if not set(data["machine_rules_evaluated"]) <= set(data["machine_rules_supported"]):
         raise ValueError("receipt claims evaluation outside supported rules")
-    if data["artifact_type"] != "case" and data["machine_rules_evaluated"]:
+    if receipt.get("evaluation_scope") is not None:
+        if data.get("evaluation_scope") != receipt["evaluation_scope"]:
+            raise ValueError("namespaced receipt contradicts canonical scope")
+        if set(data["machine_rules_evaluated"]) != set(receipt["evaluation_scope"]["rules_decided"]):
+            raise ValueError("receipt contradicts canonical decided rule coverage")
+    elif data["artifact_type"] != "case" and data["machine_rules_evaluated"]:
         raise ValueError("case-rule evaluation claimed for non-case artifact")
     return True

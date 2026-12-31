@@ -64,7 +64,26 @@
         "$ref": "extension.schema.json"
       },
       "description": "Additional data held under a publisher-controlled URI namespace."
+    },
+    "evaluation_scope": {
+      "$ref": "evaluation-scope.schema.json"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "CP-06"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evaluation_scope"
+        ]
+      }
+    }
+  ]
 }

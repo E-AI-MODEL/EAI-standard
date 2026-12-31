@@ -34,6 +34,8 @@ canonical_artifacts:
     - ../schemas/protection-assessment.schema.json
     - ../schemas/diagnostic.schema.json
     - ../schemas/conformance-result.schema.json
+    - ../schemas/evaluation-scope.schema.json
+    - ../schemas/implementation-declaration.schema.json
     - ../schemas/extension.schema.json
 
 normative_language:
