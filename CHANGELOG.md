@@ -11,6 +11,7 @@ Non-normative additions; no canonical artifact changes.
 - Add a draft proposal for positive decision criteria per AI action (`proposals/positive-decision-criteria/`), covering AIA-02 to AIA-11; the other AI actions and expert review remain open.
 - Add a draft authoring-assistant prompt for EAI Light cases (`implementations/authoring-assistant/`).
 - Add ADR-0001 (complete and align the standard before pilots), the route checklist `docs/route-to-0.9.md` and `scripts/route_status.py`, which measures its open items. The roadmap now places completion and book alignment before pilots; former 0.7 and 0.8 are merged into 0.8.
+- Add review-rule fixtures (`tests/conformance/review-rule-fixtures.yaml`) for hybrid and human-review rules: 20 fixtures with the expected reviewer result and the automatic boundary, plus a recorded reason for the 7 rules and 2 informational codes that a case cannot express. Every rule and diagnostic code now has a test case or recorded reason; CI runs `run_review_fixtures.py` and fails through `route_status.py --require-test-coverage` when a new one lacks both.
 
 ## 0.6.0 — Executable conformance (pre-1.0)
 

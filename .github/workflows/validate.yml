@@ -26,9 +26,10 @@ jobs:
       - run: python scripts/check_harmonization.py
       - run: python scripts/render_dictionary.py --check
       - run: python implementations/reference-validator/run_fixtures.py
+      - run: python implementations/reference-validator/run_review_fixtures.py
       - run: python implementations/reference-validator/self_tests.py
       - run: python proposals/intent-exchange/test_exchange.py
       - run: python proposals/0.6-evaluation-scope/check_applicability_draft.py
       - run: python proposals/context-overlay/test_context_overlay.py
       - run: python implementations/reference-validator/eai_validator.py docs/eai-light/minimal-case-example.yaml --profile CP-01 --summary
-      - run: python scripts/route_status.py
+      - run: python scripts/route_status.py --require-test-coverage

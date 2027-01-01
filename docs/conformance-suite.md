@@ -49,6 +49,19 @@ The fixtures use one minimal conformant base case plus explicit JSON-Pointer mut
 
 During fixture hardening, rules for which only a structural fragment was deterministic were reclassified as `hybrid`. A green matrix must never be achieved by pretending that contextual educational, legal or evidential judgement is machine-decidable.
 
+## Review-rule fixtures
+
+[`tests/conformance/review-rule-fixtures.yaml`](../tests/conformance/review-rule-fixtures.yaml) covers the `hybrid` and `human_review` rules that the machine matrix leaves out. It reuses the machine-fixture base case and mutation contract. Each fixture records two expectations:
+
+- `expected_review`: the result a reviewer applying the complete rule must reach, with the rule's canonical diagnostic;
+- `expected_automatic`: what an automatic validator may report. For most fixtures the case stays automatically conformant and the rule must be reported as not decided. A validator that emits the review diagnostic on its own authority fails the fixture.
+
+Where a case cannot express a rule (adapters, overlays, claims about results, the order of design reasoning), the file's `not_case_testable` section records why and where the rule is tested or reviewed instead.
+
+[`run_review_fixtures.py`](../implementations/reference-validator/run_review_fixtures.py) checks the review expectations against the canon and the automatic expectations against the reference validator. [`route_status.py --require-test-coverage`](../scripts/route_status.py) fails CI when a rule or diagnostic code has neither a test case nor a recorded reason.
+
+The review expectations are fixed interpretations for review and training. They are not executed as automatic verdicts.
+
 ## Expected-result rule
 
 Tests should assert the smallest diagnostic set needed to establish the expected result. Validators should not be rewarded for emitting several diagnostics that merely restate the same semantic failure.

@@ -29,6 +29,7 @@ jobs:
       - run: python scripts/check_harmonization.py
       - run: python scripts/render_dictionary.py --check
       - run: python implementations/reference-validator/run_fixtures.py
+      - run: python implementations/reference-validator/run_review_fixtures.py
       - run: python implementations/reference-validator/self_tests.py
       - run: python scripts/test_publish_releases.py
       - run: python scripts/build_schema_site.py
