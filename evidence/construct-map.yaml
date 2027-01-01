@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.6.0-candidate
+artifact_version: 0.7.0-candidate
 status: candidate
 
 purpose: >-
@@ -203,6 +203,25 @@ registry_families:
       - {claim: CLM-012, relation: boundary_support}
     note: >-
       Teacher-AI research supports distinguishing the teacher's pedagogical judgement from AI-generated recommendations and nominal approval, which directly supports separating judging the fit of an explanation, example or model from adopting AI-generated instructional material. The individual operations adapt the EAI promptbook, the EAI trainer manual and the repository's instruction adapters; they are not validated as measurement constructs.
+
+  teacher_task_and_evidence_design:
+    registry: ../registries/microstructures/teacher-task-and-evidence-design.yaml
+    evidence:
+      - {claim: CLM-015, relation: direct_support}
+      - {claim: CLM-005, relation: conceptual_alignment}
+      - {claim: CLM-009, relation: conceptual_alignment}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      Research showing that outcomes differ with the role assigned to AI and with task design directly supports treating task and evidence design as a human operation with its own decomposition. The individual operations adapt earlier EAI material and the repository's instruction adapters; they are not validated as measurement constructs.
+
+  teacher_professional_reflection:
+    registry: ../registries/microstructures/teacher-professional-reflection.yaml
+    evidence:
+      - {claim: CLM-007, relation: direct_support}
+      - {claim: CLM-008, relation: direct_support}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      Teacher-AI research on distributed epistemic agency and on distinguishing professional judgement from AI recommendation supports separating the teacher's own reflection and choice among options from AI-generated options, summaries and plans. The individual operations adapt the EAI trainer manual and promptbook; they are not validated as measurement constructs.
 
 methodological_rule: >-
   A construct may be scientifically aligned without being empirically validated as an EAI measurement construct. This file must preserve that distinction explicitly.

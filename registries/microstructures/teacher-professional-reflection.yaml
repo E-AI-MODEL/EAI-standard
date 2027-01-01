@@ -1,0 +1,180 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-TEACHER-REFLECTION
+  label: professional_evaluation_and_reflection
+  actor: teacher_professional
+  primary_skills:
+  - TSK-082
+  - TSK-083
+  - TSK-084
+  description: Candidate operations for comparing professional options, reflecting on one's own process and adapting
+    later practice, distinguishing the teacher's own evaluation from AI-generated options, summaries, reflections and
+    improvement plans.
+  note: >-
+    Adapted, not copied, from earlier EAI material. Worksheet 17 of the EAI trainer manual asks after a lesson what
+    went well, what was difficult, who did the thinking and what the next iteration is, and asks for one lesson to
+    test within two weeks. "Who did the thinking" becomes part of MS-TPR-03, because it marks a decision point; "what
+    went well or was difficult" is kept only as a starting question, because it does not separate reflection from
+    description. The next iteration becomes MS-TPR-06 and testing it MS-TPR-08; step 3 of the same worksheet (evidence
+    of learning) becomes MS-TPR-07. Module 1 of the trainer manual asks for three rules to make explicit in every
+    prompt from now on; MS-TPR-06 instead ties a change to the kind of case it is meant for, because one experience
+    does not support a rule for all cases. The promptbook's design prompts let AI generate options and the teacher
+    choose; MS-TPR-01 adds that at least one option is the teacher's own, so that the comparison is not framed by the
+    AI's options alone.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions adapt earlier EAI material. Their exact boundaries have not been
+    independently or empirically validated. No effectiveness, automatic protection or complete skill coverage is
+    claimed.
+groups:
+- id: TPR-G1
+  label: compare_options
+- id: TPR-G2
+  label: reflect_on_process
+- id: TPR-G3
+  label: adapt_practice
+microstructures:
+- id: MS-TPR-01
+  group: TPR-G1
+  actor: teacher_professional
+  label: generate_professional_options
+  description: Form more than one option for a professional decision, including at least one of one's own, before
+    choosing.
+  ai_takeover_risk: AI-generated options are the only ones considered, so they frame the choice.
+  observable_signal: Every option considered came from the AI, or only one option was considered.
+  diagnostic_prompt: Which options did you consider, and which of them did you come up with yourself?
+  remediation_hint: Add one option of your own before comparing the options you have.
+  evidence_types:
+  - EV-05
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-082
+- id: MS-TPR-02
+  group: TPR-G1
+  actor: teacher_professional
+  label: compare_options_on_criteria
+  description: Compare the options on criteria that matter for the goal and the learners, and name what each gains and
+    loses.
+  ai_takeover_risk: An AI comparison table is adopted, with criteria the teacher did not choose.
+  observable_signal: The choice follows the AI's ranking, or the teacher cannot name what the chosen option gives up.
+  diagnostic_prompt: On which criteria did you compare the options, and what does the chosen option give up?
+  remediation_hint: Choose two criteria that matter for this goal and these learners, and score each option on them
+    yourself.
+  evidence_types:
+  - EV-05
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-082
+- id: MS-TPR-03
+  group: TPR-G2
+  actor: teacher_professional
+  label: identify_decision_points_in_own_process
+  description: Reconstruct where in a lesson or task one made decisions, including who did the thinking at each point.
+  ai_takeover_risk: An AI summary of the lesson replaces the teacher's own reconstruction of what was decided and by
+    whom.
+  observable_signal: The reflection describes what happened but no decisions, or does not say where AI or the learner
+    did the thinking.
+  diagnostic_prompt: 'At which moments did you decide something, and who did the thinking there: you, the learner or
+    the AI?'
+  remediation_hint: Mark two decision points in the lesson and note for each who did the thinking.
+  evidence_types:
+  - EV-14
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-083
+- id: MS-TPR-04
+  group: TPR-G2
+  actor: teacher_professional
+  label: explain_own_revision
+  description: Explain what one changed during or after the action and why, based on what one observed.
+  ai_takeover_risk: AI proposes revisions that are recorded as the teacher's own, without the observation that
+    prompted them.
+  observable_signal: Changes are listed without the observation that led to them.
+  diagnostic_prompt: What did you change, and what did you see that made you change it?
+  remediation_hint: For each change, write down the observation that prompted it.
+  evidence_types:
+  - EV-02
+  - EV-04
+  relations:
+  - type: contributes_to
+    target: TSK-083
+- id: MS-TPR-05
+  group: TPR-G2
+  actor: teacher_professional
+  label: state_bounded_professional_learning
+  description: State what the case shows about one's own practice, limited to what the evidence supports.
+  ai_takeover_risk: An AI-written reflection is adopted as the teacher's own, with general lessons the case does not
+    support.
+  observable_signal: The stated lesson is general, or the teacher cannot point to the part of the case that supports
+    it.
+  diagnostic_prompt: What does this case show about your practice, and which part of the case supports that?
+  remediation_hint: Reduce the lesson to what this case shows, and name the evidence for it.
+  evidence_types:
+  - EV-02
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-083
+- id: MS-TPR-06
+  group: TPR-G3
+  actor: teacher_professional
+  label: formulate_change_for_next_iteration
+  description: Formulate a concrete change for a next lesson or task, and say in which kind of case it applies.
+  ai_takeover_risk: An AI improvement plan is adopted, or one experience becomes a rule for every lesson.
+  observable_signal: The change is vague, such as 'use AI better', or is stated as a rule for all cases.
+  diagnostic_prompt: What exactly will you do differently next time, and in which kind of lesson or task?
+  remediation_hint: Write the change as one concrete action and name the kind of case it is meant for.
+  evidence_types:
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-084
+- id: MS-TPR-07
+  group: TPR-G3
+  actor: teacher_professional
+  label: ground_change_in_evidence
+  description: Tie the change to the observations or learner evidence that prompted it.
+  ai_takeover_risk: AI suggests changes based on general practice rather than on what happened in this lesson.
+  observable_signal: The teacher cannot point to the learner work, response or observation that calls for the change.
+  diagnostic_prompt: Which learner work or observation shows that this change is needed?
+  remediation_hint: Link the change to one piece of learner evidence from the lesson.
+  evidence_types:
+  - EV-08
+  - EV-09
+  relations:
+  - type: contributes_to
+    target: TSK-084
+- id: MS-TPR-08
+  group: TPR-G3
+  actor: teacher_professional
+  label: apply_change_in_new_case
+  description: Carry out the change in a later, comparable lesson or task.
+  ai_takeover_risk: The change stays in the reflection, or an AI system applies it without the teacher deciding where
+    it fits.
+  observable_signal: The change is not visible in a later lesson, or is applied to a case it does not fit.
+  diagnostic_prompt: In which later lesson did you carry out the change, and how did it fit that case?
+  remediation_hint: Choose a later, comparable lesson to carry out the change, and note how you fitted it.
+  evidence_types:
+  - EV-07
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: TSK-084
+relations:
+- type: contributes_to
+  target: TSK-082
+- type: contributes_to
+  target: TSK-083
+- type: contributes_to
+  target: TSK-084
+boundary_notes:
+- Justifying the selected option reuses MS-TDJ-12, and checking the effect of a change reuses MS-TDJ-13.
+- Reflection concerns the teacher's own process. Judging a learner's work or development is in the assessment and
+  diagnostic registries.
+- An AI-written reflection or improvement plan is not evidence of the teacher's reflection, even when the teacher
+  approves it.

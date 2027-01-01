@@ -1,0 +1,30 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/professional-reflection/evidence-based-lesson-iteration-valid.yaml
+    expected_conformance: conformant
+    expected_information_state: complete
+    expected_diagnostics: []
+    rationale: >-
+      AI generates options for the change, but the teacher reconstructs the decision points, adds an option of their
+      own, ties the change to learner work, checks the learners' starting point and carries the change out in a
+      comparable lesson. The evidence supports the professional-judgement claim about reflection and adaptation.
+
+  - case: ../../examples/professional-reflection/ai-written-reflection-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D009
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Professional reflection is claimed although the reflection, the improvement plan and the assumed starting point
+      were written by AI and no learner work was looked at. Control is nominal, the relevant operations are not
+      evidenced, and no handback to the teacher's own reflection occurred.
+
+notes:
+  - These cases exercise the professional reflection registry and the task and evidence design registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).
+  - The conformant case follows worksheet 17 of the EAI trainer manual (reflection and next iteration), read against the standard.

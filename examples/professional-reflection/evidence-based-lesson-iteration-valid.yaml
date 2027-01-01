@@ -1,0 +1,114 @@
+id: EX-TPR-VALID-001
+standard_version: 0.6.0
+context: >-
+  A history teacher gave a lesson in which learners analysed two sources with an AI tutor. Afterwards the teacher
+  reconstructs the lesson: at the comparison step the AI tutor summarised both sources, and most worksheets show no
+  comparison by the learners themselves. The teacher asks an AI system for ways to change the lesson, adds an option of
+  their own, and chooses to have learners note their own reading of each source before the AI tutor is opened. In the
+  next lesson on a different pair of sources the teacher first asks learners what they already know about the period,
+  anticipates that learners will treat the more detailed source as the more reliable one, and carries out the change.
+goal: >-
+  Evaluate one's own lesson on who did the thinking, and adapt the next lesson on the basis of that evaluation and of
+  the learners' starting point.
+process_positions:
+  - id: PP-TPR-ITERATION
+    model: null
+    label: lesson_reflection_and_redesign
+    source_term: reflection and next iteration (trainer manual, worksheet 17)
+    source_element_id: null
+    primary: true
+primary_process_position: PP-TPR-ITERATION
+actors:
+  - actor: teacher_professional
+    core_actions:
+      - id: reflect_and_adapt_practice
+        label: reconstruct who did the thinking and adapt the next lesson on that basis
+        status: confirmed
+        process_position_refs: [PP-TPR-ITERATION]
+        skill_refs: [TSK-002, TSK-009, TSK-082, TSK-083, TSK-084]
+        microstructures:
+          - id: MS-TPR-01
+            label: generate_professional_options
+            human_execution: full
+            ai_actions: [AIA-05]
+            evidence_refs: [E-TPR-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TPR-03
+            label: identify_decision_points_in_own_process
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TPR-05
+            label: state_bounded_professional_learning
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-01, E-TPR-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TPR-07
+            label: ground_change_in_evidence
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TPR-08
+            label: apply_change_in_new_case
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-03]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TDE-09
+            label: elicit_prior_knowledge_from_learners
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-04]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TDE-11
+            label: anticipate_misconception_in_task
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TPR-03]
+            handback_required: false
+            remediation_ref: null
+claim_type: professional_judgement
+evidence_items:
+  - id: E-TPR-01
+    evidence_type: EV-14
+    source_actor: teacher_professional
+    observation: The teacher's lesson log marks two decision points and notes for each whether the learner, the AI tutor or the teacher did the thinking, and limits the conclusion to the comparison step.
+    claim_types: [professional_judgement]
+    independence: independent
+  - id: E-TPR-02
+    evidence_type: EV-08
+    source_actor: teacher_professional
+    observation: The revision note lists the AI's options and the teacher's own option, the reason for the choice, and the worksheets without a learner comparison that prompted it.
+    claim_types: [professional_judgement]
+    independence: independent
+  - id: E-TPR-03
+    evidence_type: EV-07
+    source_actor: external_observer
+    observation: A colleague observes the next lesson on a different pair of sources, in which learners note their own reading before opening the AI tutor and the teacher checks for the expected confusion of detail with reliability.
+    claim_types: [professional_judgement]
+    independence: independent
+  - id: E-TPR-04
+    evidence_type: EV-12
+    source_actor: learner
+    observation: Learners' written answers to the opening question about the period, which the teacher used to choose the starting point.
+    claim_types: [professional_judgement]
+    independence: independent
+human_control:
+  responsible_actor: teacher_professional
+  notes: >-
+    The teacher reconstructs the lesson, chooses the change from options that include their own, ties it to learner
+    work and carries it out in a comparable lesson.
+unknowns: []
+notes: >-
+  AI generating options for the change is not a problem in itself. The claim concerns the teacher's reflection and
+  adaptation, which are visible in the reconstruction, the link to learner work and the later lesson. The case makes no
+  claim about whether the change improved learning.

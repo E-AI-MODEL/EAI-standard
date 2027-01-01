@@ -1,8 +1,8 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate
 registry_focus:
-  primary_skills: [TSK-040, TSK-041, TSK-042, TSK-043, TSK-044, TSK-045]
+  primary_skills: [TSK-040, TSK-041, TSK-042, TSK-043, TSK-044, TSK-045, TSK-046]
   id: REG-MS-TEACHER-SCAFFOLD
   legacy_id: TSK-SCAFFOLD-FEEDBACK
   label: scaffolding_and_feedback_regulation
@@ -20,6 +20,8 @@ groups:
     label: regulate_and_fade
   - id: TSF-G4
     label: verify_return_of_action
+  - id: TSF-G5
+    label: support_learner_regulation
 
 microstructures:
   - id: MS-TSF-01
@@ -183,6 +185,8 @@ microstructures:
       target: TSK-045
     - type: contributes_to
       target: TSK-043
+    - type: contributes_to
+      target: TSK-046
 
   - id: MS-TSF-11
     group: TSF-G4
@@ -229,6 +233,36 @@ microstructures:
     relations:
       - {type: contributes_to, target: TSK-045}
 
+  - id: MS-TSF-14
+    group: TSF-G5
+    actor: teacher_professional
+    label: prompt_learner_to_plan
+    description: Ask the learner to set their own goal, steps or approach before the work starts, without supplying them.
+    ai_takeover_risk: An AI tool or the teacher supplies the plan, so the learner follows steps instead of regulating the work.
+    observable_signal: The learner can list the steps of a given plan but cannot say why they chose them.
+    diagnostic_prompt: What does the learner decide about goal, steps or approach before starting?
+    remediation_hint: Replace the given plan with a question about what the learner wants to achieve first and how.
+    evidence_types:
+    - EV-08
+    - EV-14
+    relations:
+    - type: contributes_to
+      target: TSK-046
+  - id: MS-TSF-15
+    group: TSF-G5
+    actor: teacher_professional
+    label: ask_monitoring_question
+    description: During the work, ask the learner to judge how their approach is working and whether to change it.
+    ai_takeover_risk: An adaptive AI system changes the strategy or difficulty itself, so the learner never judges their own progress.
+    observable_signal: The learner continues without checking progress, or only changes approach when told to.
+    diagnostic_prompt: When did the learner last judge their own approach, and what did they decide?
+    remediation_hint: Ask halfway through how the approach is working and whether it needs changing, and let the learner decide.
+    evidence_types:
+    - EV-14
+    - EV-02
+    relations:
+    - type: contributes_to
+      target: TSK-046
 relations:
   - type: contributes_to
     target: TSK-040
@@ -242,3 +276,5 @@ relations:
     target: TSK-044
   - type: contributes_to
     target: TSK-045
+  - type: contributes_to
+    target: TSK-046

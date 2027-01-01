@@ -1,25 +1,27 @@
 standard_version: 0.6.0
-artifact_version: 0.2.0-candidate
+artifact_version: 0.3.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-TEACHER-DESIGN
   label: task_and_evidence_design
   actor: teacher_professional
   primary_skills:
-  - TSK-001
-  - TSK-003
-  - TSK-004
-  - TSK-005
-  - TSK-006
-  - TSK-007
-  - TSK-008
-  - TSK-010
   - AIS-001
   - AIS-009
   - AIS-017
   - AIS-018
   - AIS-019
   - AIS-020
+  - TSK-001
+  - TSK-002
+  - TSK-003
+  - TSK-004
+  - TSK-005
+  - TSK-006
+  - TSK-007
+  - TSK-008
+  - TSK-009
+  - TSK-010
   description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
     in task and evidence design.
 scientific_status:
@@ -157,6 +159,50 @@ microstructures:
     target: AIS-019
   - type: contributes_to
     target: AIS-009
+- id: MS-TDE-09
+  group: TDE-G1
+  actor: teacher_professional
+  label: elicit_prior_knowledge_from_learners
+  description: Base the starting point of the design on what learners themselves state they already know about the topic.
+  ai_takeover_risk: An AI estimate of the group's level, or the curriculum position, replaces what the learners themselves show they know.
+  observable_signal: The design assumes prior knowledge that the teacher has not asked the learners about.
+  diagnostic_prompt: What did these learners say or show they already know about this topic?
+  remediation_hint: Ask learners to name what they associate with the topic before instruction, and adjust the starting point to their answers.
+  evidence_types:
+  - EV-12
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-002
+- id: MS-TDE-10
+  group: TDE-G1
+  actor: teacher_professional
+  label: identify_constraints_for_design
+  description: Identify the conditions that limit the design for this group, such as time, resources, agreements on AI use and learners' needs.
+  ai_takeover_risk: An AI-generated lesson design ignores local conditions, and the teacher adopts it without checking them.
+  observable_signal: The design needs more time, resources or AI access than the group has, or conflicts with an agreement in school or class.
+  diagnostic_prompt: Which conditions in this class, school or group limit what this design can do?
+  remediation_hint: List the conditions that apply at class and school level, and remove what the design cannot meet.
+  evidence_types:
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-002
+- id: MS-TDE-11
+  group: TDE-G1
+  actor: teacher_professional
+  label: anticipate_misconception_in_task
+  description: Name the misconceptions or errors that are plausible for this content and these learners, and where in the task they would show.
+  ai_takeover_risk: AI lists generic misconceptions for the topic, and the teacher does not judge which ones matter for this group and task.
+  observable_signal: The teacher cannot say what is likely to go wrong in the learners' thinking, or where in the task it would become visible.
+  diagnostic_prompt: What is likely to go wrong in these learners' thinking here, and at which step of the task would you see it?
+  remediation_hint: Name one likely misconception and mark the step of the task where it would show.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-009
 relations:
 - type: contributes_to
   target: TSK-001
@@ -186,6 +232,10 @@ relations:
   target: AIS-019
 - type: contributes_to
   target: AIS-020
+- type: contributes_to
+  target: TSK-002
+- type: contributes_to
+  target: TSK-009
 boundary_notes:
 - Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
   action is the same.

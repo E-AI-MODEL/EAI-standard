@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate_status
 baseline_audit: skill-microstructure-coverage.yaml
 interpretation: Coverage is a development status, not conformance or empirical validation. microstructure_refs lists
@@ -13,10 +13,18 @@ skills:
   - MS-TDE-01
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: TSK-002
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TDE-09
+  - MS-TDE-10
+  - MS-TDJ-04
+  observable_coverage:
+    identify_prior_knowledge: [MS-TDE-09]
+    identify_constraint: [MS-TDE-10]
+    distinguish_evidence_from_assumption: [MS-TDJ-04]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-003
   coverage: partial
   microstructure_refs:
@@ -48,10 +56,17 @@ skills:
   - MS-TDE-04
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: TSK-009
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TDE-11
+  - MS-TDJ-02
+  observable_coverage:
+    name_misconception: [MS-TDE-11]
+    connect_to_task: [MS-TDE-11]
+    plan_detection: [MS-TDJ-02]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-010
   coverage: partial
   microstructure_refs:
@@ -297,10 +312,19 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-046
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TPJ-14
+  - MS-TSF-10
+  - MS-TSF-14
+  - MS-TSF-15
+  observable_coverage:
+    prompt_plan: [MS-TSF-14]
+    ask_monitoring_question: [MS-TSF-15]
+    return_choice_to_learner: [MS-TPJ-14, MS-TSF-10]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-050
   coverage: partial
   microstructure_refs:
@@ -426,10 +450,18 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-065
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TPJ-15
+  - MS-TPJ-16
+  - MS-TPJ-17
+  observable_coverage:
+    state_boundary: [MS-TPJ-16]
+    explain_reason: [MS-TPJ-17]
+    define_follow_up: [MS-TPJ-15]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-066
   coverage: deep
   microstructure_refs:
@@ -467,10 +499,18 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-070
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-04
+  - MS-TIM-12
+  - MS-TIM-13
+  observable_coverage:
+    state_expectation: [MS-TIM-12]
+    check_understanding: [MS-TIM-13]
+    adjust_message: [MS-TIM-04]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-071
   coverage: partial
   microstructure_refs:
@@ -503,20 +543,45 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-082
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TDJ-12
+  - MS-TPR-01
+  - MS-TPR-02
+  observable_coverage:
+    generate_alternatives: [MS-TPR-01]
+    compare_tradeoffs: [MS-TPR-02]
+    justify_selection: [MS-TDJ-12]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-083
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TPR-03
+  - MS-TPR-04
+  - MS-TPR-05
+  observable_coverage:
+    identify_decision_point: [MS-TPR-03]
+    explain_revision: [MS-TPR-04]
+    state_learning: [MS-TPR-05]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: TSK-084
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TDJ-13
+  - MS-TPR-06
+  - MS-TPR-07
+  - MS-TPR-08
+  observable_coverage:
+    identify_change: [MS-TPR-06]
+    connect_to_evidence: [MS-TPR-07]
+    apply_in_new_case: [MS-TPR-08, MS-TDJ-13]
+  rationale: Meets the deep-coverage contract after COV-RES-009; the operations adapt the EAI trainer manual, promptbook and
+    rubrics, read against the standard rather than copied, and reuse existing operations where the human action is
+    the same.
 - skill_ref: LSK-001
   coverage: deep
   microstructure_refs:

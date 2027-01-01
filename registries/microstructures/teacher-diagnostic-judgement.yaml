@@ -57,6 +57,8 @@ microstructures:
       target: TSK-025
     - type: contributes_to
       target: TSK-026
+    - type: contributes_to
+      target: TSK-009
 
   - id: MS-TDJ-03
     group: TDJ-G2
@@ -91,6 +93,8 @@ microstructures:
       target: TSK-030
     - type: contributes_to
       target: TSK-035
+    - type: contributes_to
+      target: TSK-002
 
   - id: MS-TDJ-05
     group: TDJ-G2
@@ -219,6 +223,8 @@ microstructures:
     relations:
     - type: contributes_to
       target: TSK-056
+    - type: contributes_to
+      target: TSK-082
 
   - id: MS-TDJ-13
     group: TDJ-G4
@@ -235,6 +241,8 @@ microstructures:
       target: TSK-080
     - type: contributes_to
       target: TSK-034
+    - type: contributes_to
+      target: TSK-084
 
 relations:
   - type: contributes_to
