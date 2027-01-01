@@ -80,8 +80,10 @@ See [the validator contract](validator-core-contract.md) for the implementation
 boundary. CI also runs
 [`check_harmonization.py`](../scripts/check_harmonization.py): it checks complete
 registry consistency, per-skill coverage, current migration and preservation of
-the released snapshots. These checks complement the machine fixtures; they do
-not turn candidate coverage into empirical validation.
+the released snapshots, and [`deep_contract.py`](../scripts/deep_contract.py):
+it checks that every skill marked deep has a complete and usable decomposition
+that is used in worked examples. These checks complement the machine fixtures;
+they do not turn candidate coverage into empirical validation.
 
 ## Release gate
 

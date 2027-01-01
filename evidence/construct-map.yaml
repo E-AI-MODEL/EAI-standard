@@ -147,7 +147,7 @@ registry_families:
       - {claim: CLM-006, relation: conceptual_alignment}
       - {claim: CLM-014, relation: context_support}
     note: >-
-      The argumentation decomposition is primarily grounded in educational skill structure rather than current GenAI intervention evidence. AI-specific evidence currently supports verification and task-boundary judgement more strongly than the full argumentation taxonomy.
+      The argumentation decomposition is primarily grounded in educational skill structure rather than current GenAI intervention evidence. Thirteen of its operations originate in the earlier EAI microstructure matrix for argumenteren. AI-specific evidence currently supports verification and task-boundary judgement more strongly than the full argumentation taxonomy.
 
   learner_self_regulation_and_metacognition:
     registry: ../registries/microstructures/learner-self-regulation-and-metacognition.yaml

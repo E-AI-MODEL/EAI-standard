@@ -110,11 +110,12 @@ Deliverables:
 
 - a test case, or a recorded reason for human review, for every rule and diagnostic code, guarded in CI;
 - a standard link, or an explicit descriptive status, for every EAI-specific dictionary term;
-- at least partial microstructure decomposition for learner and AI-interaction skills that have none.
+- at least partial microstructure decomposition for learner and AI-interaction skills that have none;
+- deep coverage as a checked status: every deep skill meets the deep-coverage contract, guarded in CI.
 
 Exit condition:
 
-`scripts/route_status.py` reports no rule, diagnostic code or EAI-specific term without a test case or link, and registry depth is reported per actor.
+`scripts/route_status.py` reports no rule, diagnostic code or EAI-specific term without a test case or link, registry depth is reported per actor, and no deep skill misses the deep-coverage contract.
 
 ## 0.7.x — Alignment with the EAI book
 
