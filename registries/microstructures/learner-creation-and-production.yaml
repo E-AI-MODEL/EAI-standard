@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-LEARNER-CREATE
@@ -14,10 +14,13 @@ registry_focus:
   description: Candidate operations for distinguishing human execution, AI contribution and fitting observations when
     learners generate, select, design and formulate.
   note: Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
-    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI takeover
-    risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie (EAI_Project_Structure/config/matrix_td_structured.json).
-    Definitions draw on the Dutch Human Action Map in registries/human-actions/ and on the observable examples in registries/skills/learner.yaml.
-    Scores, score bands and task-density norms from E_AI 5.6 are not adopted.
+    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI
+    takeover risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie
+    (EAI_Project_Structure/config/matrix_td_structured.json). Definitions draw on the Dutch Human Action Map in
+    registries/human-actions/ and on the observable examples in registries/skills/learner.yaml. Scores, score bands
+    and task-density norms from E_AI 5.6 are not adopted. MS-LCP-13 follows the observable example choose_wording of
+    LSK-033. The EAI promptbook treats formulating as a secondary action that AI may largely take over in many
+    tasks; the operation exists so that a case can record when wording is the target and must stay with the learner.
 scientific_status:
   classification: candidate_taxonomy
   statement: These operational distinctions address the documented registry coverage gaps using earlier EAI material
@@ -40,9 +43,14 @@ microstructures:
   observable_signal: All options come from AI, or the learner stops at the first idea.
   diagnostic_prompt: Which ideas did you come up with before using AI, and how do they differ?
   remediation_hint: Require a small set of own ideas before AI generation and mark which ideas are the learner's.
+  evidence_types:
+  - EV-14
+  - EV-01
   relations:
   - type: contributes_to
     target: LSK-030
+  - type: contributes_to
+    target: LSK-029
 - id: MS-LCP-02
   group: LCP-G1
   actor: learner
@@ -52,6 +60,9 @@ microstructures:
   observable_signal: The ideas are variations of one idea and the learner cannot name the different angle used.
   diagnostic_prompt: What would change if you looked at this from another perspective or dropped one constraint?
   remediation_hint: Give one reframing prompt and ask for one idea that only that angle produces.
+  evidence_types:
+  - EV-14
+  - EV-05
   relations:
   - type: contributes_to
     target: LSK-030
@@ -66,6 +77,9 @@ microstructures:
   observable_signal: The learner cannot trace the new idea back to the ideas it combines.
   diagnostic_prompt: Which ideas did you combine here, and what does the combination solve that neither did alone?
   remediation_hint: Ask the learner to combine two named ideas and explain what is gained.
+  evidence_types:
+  - EV-02
+  - EV-01
   relations:
   - type: contributes_to
     target: LSK-029
@@ -78,6 +92,9 @@ microstructures:
   observable_signal: The idea is novel but ignores a stated constraint.
   diagnostic_prompt: Which constraint does this idea meet, and which one might it break?
   remediation_hint: Let the learner test the idea against the list of constraints before developing it.
+  evidence_types:
+  - EV-02
+  - EV-05
   relations:
   - type: contributes_to
     target: LSK-029
@@ -93,6 +110,9 @@ microstructures:
     explanation.
   diagnostic_prompt: Which criterion made you choose this idea over the others?
   remediation_hint: Remove the AI ranking and ask the learner to apply two criteria to the strongest options.
+  evidence_types:
+  - EV-05
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-031
@@ -105,9 +125,14 @@ microstructures:
   observable_signal: The final version contains detail the learner cannot explain or defend.
   diagnostic_prompt: What did you add or change since the first version, and why?
   remediation_hint: Ask for one weakness and one revision by the learner before further AI input.
+  evidence_types:
+  - EV-04
+  - EV-14
   relations:
   - type: contributes_to
     target: LSK-031
+  - type: contributes_to
+    target: LSK-029
 - id: MS-LCP-07
   group: LCP-G2
   actor: learner
@@ -117,6 +142,9 @@ microstructures:
   observable_signal: The learner cannot connect a requirement to the goal.
   diagnostic_prompt: Which part of the goal does this requirement come from?
   remediation_hint: Ask the learner to derive the requirements from the goal before showing any AI list.
+  evidence_types:
+  - EV-08
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-032
@@ -129,6 +157,9 @@ microstructures:
   observable_signal: The learner cannot explain a design choice or name an alternative that was rejected.
   diagnostic_prompt: Why did you design this part this way rather than another?
   remediation_hint: Require a learner sketch with annotated choices before AI refinement.
+  evidence_types:
+  - EV-03
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-032
@@ -141,6 +172,9 @@ microstructures:
   observable_signal: The learner reports that the design works without a requirement-by-requirement check.
   diagnostic_prompt: Which requirement does the design meet least well, and what would you change?
   remediation_hint: Give the requirements list and ask the learner to test it and record one shortfall.
+  evidence_types:
+  - EV-04
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-032
@@ -153,6 +187,9 @@ microstructures:
   observable_signal: The learner cannot state the audience or the intended reaction.
   diagnostic_prompt: Who is this for, and what should they know or do afterwards?
   remediation_hint: Ask for the audience and the intended reaction before drafting.
+  evidence_types:
+  - EV-02
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-033
@@ -165,6 +202,9 @@ microstructures:
   observable_signal: The learner can edit the draft but cannot state its core message without it.
   diagnostic_prompt: What is your message in one sentence?
   remediation_hint: Require a one-sentence message before AI drafting and check the final text against it.
+  evidence_types:
+  - EV-10
+  - EV-03
   relations:
   - type: contributes_to
     target: LSK-033
@@ -179,6 +219,27 @@ microstructures:
   observable_signal: Revisions are accepted wholesale and the learner cannot say what a change improves.
   diagnostic_prompt: Which passage did you change, and how does the change help the reader?
   remediation_hint: Ask the learner to select one passage, revise it and justify the revision.
+  evidence_types:
+  - EV-04
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: LSK-033
+- id: MS-LCP-13
+  group: LCP-G3
+  actor: learner
+  label: choose_wording_for_purpose_and_audience
+  description: Choose words, register and phrasing that fit the purpose and the audience, and be able to say why a
+    wording was chosen over an alternative.
+  ai_takeover_risk: AI supplies the wording. That is delegable when formulation is not the target, but it displaces
+    the learner operation when the task practises formulation.
+  observable_signal: The learner cannot explain why a wording was chosen, or the text's register shifts to that of the
+    AI.
+  diagnostic_prompt: Why did you choose this wording for this reader, and what would an alternative have changed?
+  remediation_hint: Rewrite one passage for a different audience and explain the wording choices that change.
+  evidence_types:
+  - EV-04
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-033
@@ -193,6 +254,8 @@ relations:
   target: LSK-032
 - type: contributes_to
   target: LSK-033
+- type: contributes_to
+  target: LSK-011
 boundary_notes:
 - Generated volume or fluency is not the measure of creative work (EAI-R006); the operations locate which choice the
   learner made.

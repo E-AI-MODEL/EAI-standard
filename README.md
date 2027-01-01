@@ -267,13 +267,13 @@ Registries whose skills meet the deep-coverage contract:
 - scaffolding, feedback and fading support;
 - pedagogical and relational professional judgement;
 - retrieval, independent reperformance, retention and transfer;
-- learner self-regulation and metacognition.
+- learner self-regulation and metacognition;
+- learner orientation and knowledge building;
+- learner creation and production;
+- learner social interaction and collaboration.
 
 Candidate registries with partial coverage:
 
-- learner orientation and knowledge building;
-- learner creation and production;
-- learner social interaction and collaboration;
 - learner inquiry and source evaluation;
 - learner reasoning and problem solving;
 - learner AI interaction: directing, checking and correcting AI and making its contribution traceable;

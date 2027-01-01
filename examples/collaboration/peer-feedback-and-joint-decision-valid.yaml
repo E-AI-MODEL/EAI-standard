@@ -1,0 +1,97 @@
+id: EX-LSC-VALID-001
+standard_version: 0.6.0
+context: >-
+  Two learners give each other feedback on a draft and then decide together how to combine their work. An AI system
+  shows the success criteria on request and asks one question when the discussion stalls. It does not write feedback
+  or propose a decision. The teacher observes the exchange.
+goal: >-
+  Practise and make visible the learners' ability to give specific feedback, respond to each other's points and reach
+  and justify a joint decision.
+process_positions:
+  - id: PP-LSC-WORK
+    model: null
+    label: peer_feedback_and_joint_decision_with_bounded_ai
+    source_term: learners' own feedback exchange and decision with AI limited to criteria and a question
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LSC-WORK
+actors:
+  - actor: learner
+    core_actions:
+      - id: learners_give_feedback_and_decide_jointly
+        label: give specific feedback respond to points and record a justified joint decision
+        status: confirmed
+        process_position_refs: [PP-LSC-WORK]
+        skill_refs: [LSK-050, LSK-052, LSK-056]
+        microstructures:
+          - id: MS-LSC-05
+            label: locate_feedback_in_the_work
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LSC-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LSC-06
+            label: connect_feedback_to_criterion
+            human_execution: full
+            ai_actions: [AIA-01]
+            evidence_refs: [E-LSC-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LSC-13
+            label: respond_to_point_made_by_other
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LSC-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LSC-11
+            label: list_objections_and_make_tradeoffs_explicit
+            human_execution: full
+            ai_actions: [AIA-02]
+            evidence_refs: [E-LSC-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LSC-12
+            label: record_and_justify_joint_decision
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LSC-03]
+            handback_required: false
+            remediation_ref: null
+claim_type: current_performance
+evidence_items:
+  - id: E-LSC-01
+    evidence_type: EV-08
+    source_actor: learner
+    observation: Each learner's feedback note points to a specific passage and names the criterion it concerns.
+    claim_types: [current_performance]
+    independence: supported
+  - id: E-LSC-02
+    evidence_type: EV-16
+    source_actor: teacher_professional
+    observation: The teacher observes the learners replying to each other's points and weighing two options before choosing.
+    claim_types: [current_performance]
+    independence: independent
+  - id: E-LSC-03
+    evidence_type: EV-12
+    source_actor: teacher_professional
+    observation: Asked separately, each learner explains the joint decision and the trade-off behind it.
+    claim_types: [current_performance]
+    independence: independent
+human_control:
+  responsible_actor: learner
+  decision_authority: final
+  information_available: sufficient
+  timing: during
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: demonstrated
+  evidence_refs: [E-LSC-03]
+unknowns: []
+notes: >-
+  The AI shows criteria and asks one question; feedback, responses and the joint decision are the learners' own and are
+  observed directly. The evidence supports a current-performance claim for this exchange only.

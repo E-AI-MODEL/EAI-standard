@@ -1,0 +1,24 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/collaboration/peer-feedback-and-joint-decision-valid.yaml
+    expected_conformance: conformant
+    expected_information_state: complete
+    expected_diagnostics: []
+    rationale: >-
+      The learners give located, criterion-based feedback, respond to each other's points and explain the joint decision individually; the AI only shows criteria and asks one question. The evidence supports a current-performance claim.
+
+  - case: ../../examples/collaboration/ai-written-group-decision-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Peer feedback and negotiation are claimed although the AI wrote the feedback, compared the options and proposed the decision, and the learners only agreed (EAI-R037). No handback or re-demonstration occurred before the stronger claim.
+
+notes:
+  - These cases exercise the social interaction and collaboration registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).

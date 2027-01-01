@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-LEARNER-KNOW
@@ -18,11 +18,14 @@ registry_focus:
   - LSK-017
   description: Candidate operations for distinguishing human execution, AI contribution and fitting observations when
     learners orient on a task and build, select and organise knowledge.
-  note: Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
-    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI takeover
-    risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie (EAI_Project_Structure/config/matrix_td_structured.json).
-    Definitions draw on the Dutch Human Action Map in registries/human-actions/ and on the observable examples in registries/skills/learner.yaml.
-    Scores, score bands and task-density norms from E_AI 5.6 are not adopted.
+  note: >-
+    Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
+    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI
+    takeover risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie
+    (EAI_Project_Structure/config/matrix_td_structured.json). Definitions draw on the Dutch Human Action Map in
+    registries/human-actions/ and on the observable examples in registries/skills/learner.yaml. Scores, score bands
+    and task-density norms from E_AI 5.6 are not adopted. MS-LKB-20 adapts the micro-skill "Hoofdvraag formuleren" and
+    MS-LKB-21 the micro-skills "Samenvatten" and "Samenvatten van bevindingen" from the same scenarios file.
 scientific_status:
   classification: candidate_taxonomy
   statement: These operational distinctions address the documented registry coverage gaps using earlier EAI material
@@ -46,6 +49,9 @@ microstructures:
   observable_signal: The restatement follows an AI summary but misses a requirement of the original task.
   diagnostic_prompt: In your own words, what does this task ask you to produce, and for whom?
   remediation_hint: Hide the AI summary, let the learner restate the task from the original and compare the two.
+  evidence_types:
+  - EV-02
+  - EV-12
   relations:
   - type: contributes_to
     target: LSK-001
@@ -59,6 +65,9 @@ microstructures:
   observable_signal: The learner cannot say which constraint comes from the task and which was added.
   diagnostic_prompt: Which limits does the task set, and how will you know the result is good enough?
   remediation_hint: Let the learner mark each criterion in the task text before any AI checklist is shown.
+  evidence_types:
+  - EV-02
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-001
@@ -71,6 +80,9 @@ microstructures:
   observable_signal: The learner cannot explain what was narrowed or which broader question was set aside.
   diagnostic_prompt: What was your first question, and what did you change to make it answerable?
   remediation_hint: Ask for the broad version first and let the learner narrow it in one explicit step before AI feedback.
+  evidence_types:
+  - EV-08
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-004
@@ -83,6 +95,9 @@ microstructures:
   observable_signal: The learner cannot name an observation that would show the expectation to be wrong.
   diagnostic_prompt: What do you expect, and which result would make you change your mind?
   remediation_hint: Have the learner write the expectation and one contradicting observation before any AI input.
+  evidence_types:
+  - EV-02
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-005
@@ -96,6 +111,9 @@ microstructures:
   diagnostic_prompt: What do you already know that makes this expectation plausible, and what are you unsure about?
   remediation_hint: Ask the learner to link the expectation to one thing learned earlier, in their own words, before
     AI support.
+  evidence_types:
+  - EV-02
+  - EV-10
   relations:
   - type: contributes_to
     target: LSK-005
@@ -103,12 +121,15 @@ microstructures:
   group: LKB-G2
   actor: learner
   label: select_information_against_task_question
-  description: Decide which information contributes to the current task question and set aside what does not.
+  description: Decide which information contributes to the current task question, set aside what does not and give the reason for the selection.
   ai_takeover_risk: AI filters or summarises the material, so the relevance decision is never made by the learner.
   observable_signal: The learner selects material without weighing its content or stating why it matters for the question.
   diagnostic_prompt: Why does this piece of information matter for your question, and what did you leave out?
   remediation_hint: Give unfiltered material with one plausible distractor; the learner selects and justifies before
     seeing an AI summary.
+  evidence_types:
+  - EV-05
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-010
@@ -123,6 +144,9 @@ microstructures:
   diagnostic_prompt: What is the one point the rest of this text supports, and where do you see it?
   remediation_hint: Ask for the main idea in one sentence without AI, then compare it with an AI summary and explain
     the difference.
+  evidence_types:
+  - EV-12
+  - EV-10
   relations:
   - type: contributes_to
     target: LSK-011
@@ -137,6 +161,9 @@ microstructures:
     reasoning breaks.
   diagnostic_prompt: Which details support the main idea, and which could be removed without loss?
   remediation_hint: Have the learner mark details as main, supporting or peripheral on the original text.
+  evidence_types:
+  - EV-05
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-011
@@ -150,9 +177,16 @@ microstructures:
   observable_signal: The learner cannot explain why this structure was chosen or what another structure would show.
   diagnostic_prompt: Why did you organise it this way, and what would a different order make visible?
   remediation_hint: Let the learner sketch a structure before AI formatting and compare it with one alternative structure.
+  evidence_types:
+  - EV-05
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-017
+  - type: contributes_to
+    target: LSK-013
+  - type: contributes_to
+    target: LSK-033
 - id: MS-LKB-10
   group: LKB-G2
   actor: learner
@@ -162,6 +196,9 @@ microstructures:
   observable_signal: Items in one category follow different criteria, or the learner cannot justify a placement.
   diagnostic_prompt: Which criterion decides where this item goes?
   remediation_hint: Remove the AI placement of a few items and let the learner place and justify them.
+  evidence_types:
+  - EV-03
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-017
@@ -177,6 +214,9 @@ microstructures:
   observable_signal: The learner follows the explanation but cannot classify a new borderline case.
   diagnostic_prompt: Is this a case of the concept, and which feature decides?
   remediation_hint: Present a new borderline case without AI and ask for a classification with the deciding feature.
+  evidence_types:
+  - EV-11
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-012
@@ -189,6 +229,9 @@ microstructures:
   observable_signal: The definition uses source wording and collapses when a related concept is introduced.
   diagnostic_prompt: How would you explain this concept to a classmate, and how does it differ from a related one?
   remediation_hint: Ask for a definition without access to the source, followed by a contrast with a related concept.
+  evidence_types:
+  - EV-10
+  - EV-12
   relations:
   - type: contributes_to
     target: LSK-012
@@ -204,6 +247,9 @@ microstructures:
   observable_signal: Links are present but unlabelled, or the learner cannot explain why a link holds.
   diagnostic_prompt: What is the relation between these two, and why does it hold?
   remediation_hint: Remove the link labels from an AI map and ask the learner to label and explain them.
+  evidence_types:
+  - EV-02
+  - EV-12
   relations:
   - type: contributes_to
     target: LSK-013
@@ -216,6 +262,9 @@ microstructures:
   observable_signal: The learner recognises earlier terms but does not connect them to the new topic.
   diagnostic_prompt: What did you already know that helps here, and what is new?
   remediation_hint: Ask the learner to retrieve prior knowledge before any AI recap and then to state the connection.
+  evidence_types:
+  - EV-02
+  - EV-10
   relations:
   - type: contributes_to
     target: LSK-013
@@ -228,6 +277,9 @@ microstructures:
   observable_signal: The learner states the principle but cannot name a case that fits it or a case where it fails.
   diagnostic_prompt: Which of these cases shows the principle, and where would it not hold?
   remediation_hint: Give the cases without the principle; the learner formulates it and tests it on a new case.
+  evidence_types:
+  - EV-02
+  - EV-07
   relations:
   - type: contributes_to
     target: LSK-013
@@ -240,6 +292,9 @@ microstructures:
   observable_signal: The text swaps synonyms but drops a condition or changes the meaning.
   diagnostic_prompt: Without looking at the text, what does it say, and under which condition does it hold?
   remediation_hint: Remove the source and the AI paraphrase and ask for an explanation with one own example.
+  evidence_types:
+  - EV-10
+  - EV-03
   relations:
   - type: contributes_to
     target: LSK-014
@@ -252,9 +307,14 @@ microstructures:
   observable_signal: The example comes from the source or does not fit the stated meaning.
   diagnostic_prompt: Can you give an example of your own that shows this?
   remediation_hint: Ask for a new example in a different context and check whether it fits.
+  evidence_types:
+  - EV-07
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-014
+  - type: contributes_to
+    target: LSK-051
 - id: MS-LKB-18
   group: LKB-G3
   actor: learner
@@ -264,6 +324,9 @@ microstructures:
   observable_signal: The learner lists similarities and differences but cannot say why these criteria matter.
   diagnostic_prompt: For what purpose are you comparing, and which criteria fit that purpose?
   remediation_hint: Ask for two criteria and their relevance before any AI comparison is shown.
+  evidence_types:
+  - EV-05
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-015
@@ -276,9 +339,45 @@ microstructures:
   observable_signal: Differences are listed without a criterion or concern only surface features.
   diagnostic_prompt: On this criterion, how do the two differ, and does that difference matter?
   remediation_hint: Cover the AI output and ask the learner to apply one criterion to both items and explain the result.
+  evidence_types:
+  - EV-05
+  - EV-03
   relations:
   - type: contributes_to
     target: LSK-015
+- id: MS-LKB-20
+  group: LKB-G1
+  actor: learner
+  label: formulate_main_question_for_task
+  description: Formulate the main question that the task has to answer, before collecting information or asking for
+    help.
+  ai_takeover_risk: AI proposes the main question, so the learner works on a question they did not frame.
+  observable_signal: The learner starts collecting information without being able to say which question it should
+    answer.
+  diagnostic_prompt: What is the main question this task has to answer, in your own words?
+  remediation_hint: Write the main question before searching or prompting, and check it against the task.
+  evidence_types:
+  - EV-02
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: LSK-004
+- id: MS-LKB-21
+  group: LKB-G2
+  actor: learner
+  label: summarise_findings_in_own_words
+  description: Summarise the main findings or points of material in one's own words, keeping what matters for the
+    purpose and leaving out the rest.
+  ai_takeover_risk: AI writes the summary, so the learner never decides what is essential.
+  observable_signal: The summary repeats source wording or contains every detail with equal weight.
+  diagnostic_prompt: Which three points matter most here, and why did you leave the rest out?
+  remediation_hint: Summarise without the source in view, then compare with the source and repair omissions.
+  evidence_types:
+  - EV-10
+  - EV-03
+  relations:
+  - type: contributes_to
+    target: LSK-017
 relations:
 - type: contributes_to
   target: LSK-001
@@ -300,6 +399,10 @@ relations:
   target: LSK-015
 - type: contributes_to
   target: LSK-017
+- type: contributes_to
+  target: LSK-033
+- type: contributes_to
+  target: LSK-051
 boundary_notes:
 - 'Reuse existing operations where the contextual human action is the same: MS-LRP-01 for task interpretation, MS-LIQ-01
   for bounding a question and MS-LRI-03 for reconstructing a relation.'

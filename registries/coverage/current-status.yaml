@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate_status
 purpose: Gives the current registry-coverage position after applying resolutions from the initial coverage audit.
   The detailed audit remains an inspectable baseline; this file records the current state after accepted additions
@@ -14,8 +14,8 @@ current_summary:
     none: 7
   learner:
     skill_count: 56
-    deep: 13
-    partial: 43
+    deep: 33
+    partial: 23
     none: 0
   ai_interaction_cross_cutting:
     skill_count: 24
@@ -23,7 +23,7 @@ current_summary:
     partial: 23
     none: 1
   microstructure_registries: 14
-  microstructure_count: 183
+  microstructure_count: 187
 new_deep_coverage:
 - LSK-040
 - LSK-041
@@ -114,12 +114,12 @@ current_priority_order:
   - LSK-015
   - LSK-016
   - LSK-017
-  progress: Candidate operations added for the ten skills without decomposition; LSK-003 and LSK-016 keep their
-    earlier partial status. Review remaining depth and reuse against concrete cases.
+  progress: The ten skills decomposed in COV-RES-004 meet the deep-coverage contract after COV-RES-007; LSK-003 and
+    LSK-016 keep their earlier partial status.
 - priority: 7
   target: creation_social_collaboration_and_professional_reflection
-  progress: Learner creation, social interaction and collaboration operations added; professional reflection is
-    unchanged.
+  progress: Learner creation, social interaction and collaboration skills meet the deep-coverage contract after
+    COV-RES-007; professional reflection is unchanged.
 - priority: 8
   target: ai_interaction
   rationale: AI-interaction skills describe what a human does with AI participation itself; without operations they

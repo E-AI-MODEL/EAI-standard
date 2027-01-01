@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.6.0-candidate
+artifact_version: 0.7.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -111,6 +111,34 @@ resolved:
   effect_on_audit: Ten AI-interaction skills move from none to partial (AIS-001, 002, 003, 004, 009, 010, 012, 014,
     018 and 019). AIS-011 stays none because the EAI sources treat privacy as a system guardrail rather than a human
     operation. No AI-interaction skill is deep. The microstructure count rises from 165 to 183 in fourteen registries.
+- id: COV-RES-007
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: The twenty learner skills decomposed in COV-RES-004 were partial. Their operations had no evidence types,
+    their registries had no construct-map entry and no worked example, and five observable examples had no operation.
+  action: Added evidence types to all operations of the orientation and knowledge-building, creation and production,
+    and social interaction and collaboration registries. Added MS-LKB-20 and MS-LKB-21 (micro-skills "Hoofdvraag
+    formuleren" and "Samenvatten" in office-prompt-architect-eai), MS-LSC-13 (E_AI 5.6 microdescriptor "reageert op
+    idee van ander") and MS-LCP-13 (choosing wording, recorded as a target only where formulation is practised). Reused
+    MS-LKB-09, MS-LKB-17, MS-LSC-04, MS-LCP-01 and MS-LCP-06 for further skills. Added construct-map entries for the three
+    registries and for the learner AI-interaction registry, a conformant and a non-conformant worked example per
+    registry, and their case listings.
+  files_changed:
+  - registries/microstructures/learner-orientation-and-knowledge-building.yaml
+  - registries/microstructures/learner-creation-and-production.yaml
+  - registries/microstructures/learner-social-interaction-and-collaboration.yaml
+  - registries/index.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  - evidence/construct-map.yaml
+  - examples/knowledge-building/
+  - examples/creation/
+  - examples/collaboration/
+  - tests/conformance/knowledge-building-cases.yaml
+  - tests/conformance/creation-cases.yaml
+  - tests/conformance/collaboration-cases.yaml
+  - implementations/independent-node/compare.mjs
+  effect_on_audit: LSK-001, 004, 005, 010, 011, 012, 013, 014, 015, 017, 029, 030, 031, 032, 033, 050, 051, 052, 054 and
+    056 move from partial to deep; all 57 deep skills meet the contract. The microstructure count rises from 183 to 187.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

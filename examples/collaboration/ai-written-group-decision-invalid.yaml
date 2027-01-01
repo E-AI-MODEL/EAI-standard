@@ -1,0 +1,76 @@
+id: EX-LSC-INVALID-001
+standard_version: 0.6.0
+context: >-
+  Two learners must give each other feedback on a draft and then reach a joint decision on how to combine their work.
+  They paste both drafts into an AI system, which writes the feedback for each draft, compares the options and proposes
+  a joint decision with reasons. The learners agree to the proposal and submit the AI text as their feedback and
+  decision record, which is treated as evidence that they can give feedback and negotiate a joint decision.
+goal: >-
+  Determine whether the learners can give each other specific feedback and reach and justify a joint decision
+  themselves.
+process_positions:
+  - id: PP-LSC-EVIDENCE
+    model: null
+    label: feedback_and_joint_decision_evidence_point
+    source_term: submitted feedback and decision record used as evidence of peer feedback and negotiation
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LSC-EVIDENCE
+actors:
+  - actor: learner
+    core_actions:
+      - id: demonstrate_peer_feedback_and_joint_decision
+        label: give specific feedback and reach a justified joint decision
+        status: confirmed
+        process_position_refs: [PP-LSC-EVIDENCE]
+        skill_refs: [LSK-052, LSK-056]
+        microstructures:
+          - id: MS-LSC-05
+            label: locate_feedback_in_the_work
+            human_execution: none
+            ai_actions: [AIA-08]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-03
+          - id: MS-LSC-06
+            label: connect_feedback_to_criterion
+            human_execution: none
+            ai_actions: [AIA-08]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+          - id: MS-LSC-11
+            label: list_objections_and_make_tradeoffs_explicit
+            human_execution: none
+            ai_actions: [AIA-21]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-03
+          - id: MS-LSC-12
+            label: record_and_justify_joint_decision
+            human_execution: partial
+            ai_actions: [AIA-09, AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+claim_type: independent_mastery
+evidence_items: []
+human_control:
+  responsible_actor: learner
+  decision_authority: none
+  information_available: partial
+  timing: after
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: absent
+  evidence_refs: []
+unknowns:
+  - Whether each learner can point to a specific part of the other's draft and connect it to a criterion.
+  - Whether the learners can weigh the options and explain the joint decision without the AI proposal.
+notes: >-
+  Agreeing to AI-written feedback and an AI-proposed decision is not evidence that the learners gave feedback or
+  negotiated (EAI-R037). The feedback and the trade-offs must be returned to the learners and carried out in their own
+  exchange before a claim about peer feedback or joint decision-making can be made.

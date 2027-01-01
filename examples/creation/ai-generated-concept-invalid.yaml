@@ -1,0 +1,76 @@
+id: EX-LCP-INVALID-001
+standard_version: 0.6.0
+context: >-
+  In a design assignment, learners must propose a solution to a practical problem within stated constraints. A learner
+  asks an AI system for ideas. The AI generates ten options, recommends one and drafts the design with its main
+  choices. The learner adds colours and a name and presents the design, which is assessed as evidence of the learner's
+  creative and design ability.
+goal: >-
+  Determine whether the learner can independently generate options, select one by criteria and develop it into a design
+  that meets the requirements.
+process_positions:
+  - id: PP-LCP-EVIDENCE
+    model: null
+    label: design_ability_evidence_point
+    source_term: presented design used as evidence of creative and design ability
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LCP-EVIDENCE
+actors:
+  - actor: learner
+    core_actions:
+      - id: demonstrate_independent_design
+        label: independently generate select and develop a design idea
+        status: confirmed
+        process_position_refs: [PP-LCP-EVIDENCE]
+        skill_refs: [LSK-030, LSK-031, LSK-032]
+        microstructures:
+          - id: MS-LCP-01
+            label: generate_options_before_selection
+            human_execution: none
+            ai_actions: [AIA-05]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-03
+          - id: MS-LCP-05
+            label: select_idea_by_stated_criteria
+            human_execution: none
+            ai_actions: [AIA-09]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+          - id: MS-LCP-08
+            label: construct_design_with_explicit_choices
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-04
+          - id: MS-LCP-06
+            label: elaborate_and_revise_selected_idea
+            human_execution: partial
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+claim_type: independent_mastery
+evidence_items: []
+human_control:
+  responsible_actor: learner
+  decision_authority: none
+  information_available: partial
+  timing: after
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: absent
+  evidence_refs: []
+unknowns:
+  - Whether the learner can generate several options for this problem without AI generation.
+  - Whether the learner can select an option by stated criteria and explain why the others were rejected.
+notes: >-
+  Decorating and naming an AI-generated and AI-selected design is visible activity, not evidence of idea generation,
+  selection or design (EAI-R037). The options, the selection and the design choices must be returned to the learner
+  before a claim about creative or design ability can be made.

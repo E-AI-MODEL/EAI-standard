@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.3.0-candidate
+artifact_version: 0.4.0-candidate
 status: candidate_status
 baseline_audit: skill-microstructure-coverage.yaml
 interpretation: Coverage is a development status, not conformance or empirical validation. microstructure_refs lists
@@ -476,11 +476,17 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-001
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-01
   - MS-LKB-02
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    restate_task: [MS-LKB-01]
+    identify_constraints: [MS-LKB-02]
+    identify_expected_output: [MS-LKB-01, MS-LKB-02]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-002
   coverage: partial
   microstructure_refs:
@@ -495,66 +501,125 @@ skills:
   - MS-LRP-01
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-004
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-03
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LKB-20
+  observable_coverage:
+    ask_relevant_question: [MS-LKB-20]
+    refine_question: [MS-LKB-03]
+    distinguish_broad_from_answerable_question: [MS-LKB-03]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-005
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-04
   - MS-LKB-05
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    state_expectation: [MS-LKB-04]
+    connect_expectation_to_prior_knowledge: [MS-LKB-05]
+    identify_uncertainty: [MS-LKB-05]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-010
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-06
   - MS-LKB-10
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    identify_relevant_detail: [MS-LKB-06]
+    discard_irrelevant_detail: [MS-LKB-06]
+    justify_selection: [MS-LKB-06, MS-LKB-10]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-011
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LCP-11
   - MS-LKB-07
   - MS-LKB-08
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    identify_main_idea: [MS-LKB-07]
+    classify_supporting_detail: [MS-LKB-08]
+    preserve_red_thread: [MS-LKB-08, MS-LCP-11]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-012
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-11
   - MS-LKB-12
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    define_in_own_words: [MS-LKB-12]
+    identify_example_and_nonexample: [MS-LKB-11]
+    distinguish_related_concepts: [MS-LKB-12]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-013
-  coverage: partial
+  coverage: deep
   microstructure_refs:
+  - MS-LKB-09
   - MS-LKB-13
   - MS-LKB-14
   - MS-LKB-15
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    state_relation: [MS-LKB-13]
+    explain_connection: [MS-LKB-13, MS-LKB-14]
+    build_concept_map: [MS-LKB-09]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-014
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-12
   - MS-LKB-16
   - MS-LKB-17
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LSC-04
+  observable_coverage:
+    paraphrase_accurately: [MS-LKB-16]
+    explain_example: [MS-LKB-17]
+    answer_why_or_how: [MS-LSC-04]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-015
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-18
   - MS-LKB-19
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    name_similarity: [MS-LKB-19]
+    name_difference: [MS-LKB-19]
+    use_comparison_criterion: [MS-LKB-18]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-016
   coverage: partial
   microstructure_refs: []
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-017
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LKB-09
   - MS-LKB-10
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LKB-21
+  observable_coverage:
+    categorise: [MS-LKB-09, MS-LKB-10]
+    sequence: [MS-LKB-09]
+    summarise: [MS-LKB-21]
+    map_relations: [MS-LKB-09]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-020
   coverage: partial
   microstructure_refs:
@@ -648,39 +713,74 @@ skills:
   rationale: Retains the initial audit judgement; ethical reasoning is not treated as covered by a generic choice
     operation.
 - skill_ref: LSK-029
-  coverage: partial
-  microstructure_refs:
-  - MS-LCP-02
-  - MS-LCP-03
-  - MS-LCP-04
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
-- skill_ref: LSK-030
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LCP-01
   - MS-LCP-02
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LCP-03
+  - MS-LCP-04
+  - MS-LCP-06
+  observable_coverage:
+    generate_multiple_ideas: [MS-LCP-01]
+    reframe_problem: [MS-LCP-02]
+    combine_ideas: [MS-LCP-03]
+    elaborate_option: [MS-LCP-06]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
+- skill_ref: LSK-030
+  coverage: deep
+  microstructure_refs:
+  - MS-LCP-01
+  - MS-LCP-02
+  observable_coverage:
+    produce_multiple_options: [MS-LCP-01]
+    vary_approach: [MS-LCP-02]
+    defer_premature_selection: [MS-LCP-01]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-031
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LCP-04
   - MS-LCP-05
   - MS-LCP-06
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    state_selection_criterion: [MS-LCP-05]
+    choose_option: [MS-LCP-05]
+    elaborate_selected_option: [MS-LCP-06]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-032
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LCP-07
   - MS-LCP-08
   - MS-LCP-09
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    identify_requirements: [MS-LCP-07]
+    construct_design: [MS-LCP-08]
+    test_against_requirements: [MS-LCP-09]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-033
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LCP-10
   - MS-LCP-11
   - MS-LCP-12
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LCP-13
+  - MS-LKB-09
+  observable_coverage:
+    choose_wording: [MS-LCP-13]
+    organise_expression: [MS-LKB-09, MS-LCP-11]
+    adjust_to_audience: [MS-LCP-10]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-034
   coverage: partial
   microstructure_refs: []
@@ -802,47 +902,81 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-050
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LSC-01
   - MS-LSC-02
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  - MS-LSC-13
+  observable_coverage:
+    paraphrase_other: [MS-LSC-01]
+    ask_clarifying_question: [MS-LSC-02]
+    respond_to_actual_point: [MS-LSC-13]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-051
-  coverage: partial
+  coverage: deep
   microstructure_refs:
+  - MS-LKB-17
   - MS-LSC-03
   - MS-LSC-04
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    adapt_explanation: [MS-LSC-03]
+    provide_example: [MS-LKB-17]
+    respond_to_question: [MS-LSC-04]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-052
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LSC-05
   - MS-LSC-06
   - MS-LSC-07
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    identify_specific_point: [MS-LSC-05]
+    connect_to_criterion: [MS-LSC-06]
+    suggest_next_step: [MS-LSC-07]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-053
   coverage: partial
   microstructure_refs: []
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-054
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LSC-08
   - MS-LSC-09
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    agree_roles: [MS-LSC-08]
+    contribute: [MS-LSC-09]
+    coordinate: [MS-LSC-09]
+    address_problem: [MS-LSC-09]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-055
   coverage: partial
   microstructure_refs: []
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-056
-  coverage: partial
+  coverage: deep
   microstructure_refs:
   - MS-LSC-10
   - MS-LSC-11
   - MS-LSC-12
-  rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
+  observable_coverage:
+    state_interest: [MS-LSC-10]
+    compare_options: [MS-LSC-11]
+    make_tradeoff: [MS-LSC-11]
+    document_joint_choice: [MS-LSC-12]
+  rationale: Meets the deep-coverage contract after COV-RES-007; every observable example is covered by an operation adapted
+    from earlier EAI material, the operations carry evidence types, and the registries have construct-map entries
+    and listed conformant and non-conformant cases.
 - skill_ref: LSK-060
   coverage: partial
   microstructure_refs:

@@ -1,0 +1,24 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/creation/own-options-then-ai-alternatives-valid.yaml
+    expected_conformance: conformant
+    expected_information_state: complete
+    expected_diagnostics: []
+    rationale: >-
+      The learner derives requirements, records own options before AI alternatives are requested, selects by stated criteria and tests the design. The evidence supports a current-performance claim.
+
+  - case: ../../examples/creation/ai-generated-concept-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Independent creative and design ability is claimed although the AI generated the options, recommended one and drafted the design, and the learner only decorated and named it (EAI-R037). No handback or re-demonstration occurred before the stronger claim.
+
+notes:
+  - These cases exercise the creation and production registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).

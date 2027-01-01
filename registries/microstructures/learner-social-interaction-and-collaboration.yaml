@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-LEARNER-SOCIAL
@@ -13,11 +13,15 @@ registry_focus:
   - LSK-056
   description: Candidate operations for distinguishing human execution, AI contribution and fitting observations when
     learners listen, explain, give feedback, collaborate and decide together.
-  note: Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
-    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI takeover
-    risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie (EAI_Project_Structure/config/matrix_td_structured.json).
-    Definitions draw on the Dutch Human Action Map in registries/human-actions/ and on the observable examples in registries/skills/learner.yaml.
-    Scores, score bands and task-density norms from E_AI 5.6 are not adopted.
+  note: >-
+    Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
+    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI
+    takeover risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie
+    (EAI_Project_Structure/config/matrix_td_structured.json). Definitions draw on the Dutch Human Action Map in
+    registries/human-actions/ and on the observable examples in registries/skills/learner.yaml. Scores, score bands
+    and task-density norms from E_AI 5.6 are not adopted. MS-LSC-13 adapts the minimum microdescriptor "reageert op
+    idee van ander" of the core learning action for constructive collaboration and feedback in the same matrix, and
+    the micro-skill "Doorvragen" in the scenarios file.
 scientific_status:
   classification: candidate_taxonomy
   statement: These operational distinctions address the documented registry coverage gaps using earlier EAI material
@@ -40,6 +44,9 @@ microstructures:
   observable_signal: The response addresses a point the other person did not make.
   diagnostic_prompt: What did your classmate say, in your words, and did they agree with your summary?
   remediation_hint: Before responding, require a paraphrase that the speaker confirms.
+  evidence_types:
+  - EV-16
+  - EV-12
   relations:
   - type: contributes_to
     target: LSK-050
@@ -52,6 +59,9 @@ microstructures:
   observable_signal: Questions are generic or are directed at AI rather than at the speaker.
   diagnostic_prompt: Which part of what they said is unclear to you?
   remediation_hint: Require one clarifying question to the speaker before AI is consulted.
+  evidence_types:
+  - EV-16
+  - EV-01
   relations:
   - type: contributes_to
     target: LSK-050
@@ -64,6 +74,9 @@ microstructures:
   observable_signal: The explanation does not change when the listener signals confusion.
   diagnostic_prompt: What does your listener already know, and which example would help them?
   remediation_hint: Let the learner explain without notes, ask the listener what is unclear and let the learner adjust.
+  evidence_types:
+  - EV-16
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-051
@@ -76,9 +89,14 @@ microstructures:
   observable_signal: The learner repeats the same wording or defers to AI.
   diagnostic_prompt: Can you explain that part in another way?
   remediation_hint: Ask one unplanned follow-up question without AI access.
+  evidence_types:
+  - EV-12
+  - EV-10
   relations:
   - type: contributes_to
     target: LSK-051
+  - type: contributes_to
+    target: LSK-014
 - id: MS-LSC-05
   group: LSC-G2
   actor: learner
@@ -88,6 +106,9 @@ microstructures:
   observable_signal: Feedback is general and is not located in the work.
   diagnostic_prompt: Which sentence or step does your feedback refer to?
   remediation_hint: Require that each feedback point marks or quotes its place in the work.
+  evidence_types:
+  - EV-01
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-052
@@ -100,6 +121,9 @@ microstructures:
   observable_signal: The learner cannot name the criterion behind the feedback.
   diagnostic_prompt: Which criterion does this point relate to?
   remediation_hint: Provide the criteria and ask the learner to link one feedback point to one criterion.
+  evidence_types:
+  - EV-02
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-052
@@ -112,6 +136,9 @@ microstructures:
   observable_signal: The feedback contains a rewritten version instead of a step.
   diagnostic_prompt: What could the author do next, without you doing it for them?
   remediation_hint: Exclude rewritten text from feedback and require one actionable suggestion.
+  evidence_types:
+  - EV-08
+  - EV-01
   relations:
   - type: contributes_to
     target: LSK-052
@@ -124,6 +151,9 @@ microstructures:
   observable_signal: Learners cannot say who agreed to what or why the roles were divided this way.
   diagnostic_prompt: Who is responsible for which part, and how did you decide?
   remediation_hint: Let the group divide the roles before any AI planning and record the agreement.
+  evidence_types:
+  - EV-08
+  - EV-09
   relations:
   - type: contributes_to
     target: LSK-054
@@ -136,6 +166,9 @@ microstructures:
   observable_signal: The final product contains contradictions that no group member noticed or raised.
   diagnostic_prompt: Where does your part depend on someone else's, and which problem did you raise?
   remediation_hint: Hold a short check-in in which each member states progress and one dependency.
+  evidence_types:
+  - EV-09
+  - EV-14
   relations:
   - type: contributes_to
     target: LSK-054
@@ -148,6 +181,9 @@ microstructures:
   observable_signal: Learners argue positions but cannot state another person's underlying interest.
   diagnostic_prompt: What matters most to you here, and what matters most to them?
   remediation_hint: Ask each learner to state their own interest and one other interest before options are discussed.
+  evidence_types:
+  - EV-16
+  - EV-02
   relations:
   - type: contributes_to
     target: LSK-056
@@ -160,6 +196,9 @@ microstructures:
   observable_signal: The decision matches the AI recommendation and no objection is recorded.
   diagnostic_prompt: Which objections did you weigh, and what did you give up?
   remediation_hint: Require a list of objections and a stated trade-off before the decision.
+  evidence_types:
+  - EV-05
+  - EV-08
   relations:
   - type: contributes_to
     target: LSK-056
@@ -172,9 +211,29 @@ microstructures:
   observable_signal: Members give different accounts of what was decided or why.
   diagnostic_prompt: What did you decide together, and why?
   remediation_hint: Ask one member to explain the decision without notes.
+  evidence_types:
+  - EV-08
+  - EV-12
   relations:
   - type: contributes_to
     target: LSK-056
+- id: MS-LSC-13
+  group: LSC-G1
+  actor: learner
+  label: respond_to_point_made_by_other
+  description: Respond to the point another person actually made, by building on it, asking further about it or
+    disagreeing with it, rather than continuing one's own line.
+  ai_takeover_risk: AI prepares the learner's contributions in advance, so the learner responds to a script instead of
+    to the other person.
+  observable_signal: The learner's reply does not refer to what the other person just said.
+  diagnostic_prompt: What did the other person just say, and how does your reply build on it?
+  remediation_hint: Before replying, name the other person's point in one sentence and connect your reply to it.
+  evidence_types:
+  - EV-16
+  - EV-09
+  relations:
+  - type: contributes_to
+    target: LSK-050
 relations:
 - type: contributes_to
   target: LSK-050
@@ -186,6 +245,8 @@ relations:
   target: LSK-054
 - type: contributes_to
   target: LSK-056
+- type: contributes_to
+  target: LSK-014
 boundary_notes:
 - Each operation is performed by an individual learner within a group; group outcomes do not show which learner performed
   it (EAI-R013).
