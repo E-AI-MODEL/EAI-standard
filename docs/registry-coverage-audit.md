@@ -40,9 +40,11 @@ were left out. Subject-specific microsteps, such as the curriculum nodes in
 or case-local operations rather than in these general registries.
 
 New links are partial. They are not promoted to deep coverage merely because a
-file or link exists. Earlier deep judgements remain candidate development
-judgements, not empirical construct validation. The new registries explicitly
-state that their boundaries need independent and contextual testing.
+file or link exists. The earlier deep judgements were checked against the
+deep-coverage contract in COV-RES-005; all 37 meet it after six missing
+operations were added. Deep remains a candidate development status, not
+empirical construct validation. The new registries explicitly state that their
+boundaries need independent and contextual testing.
 
 The per-skill view lists every operation linked to the skill at item level
 and is checked against the operations' `contributes_to` relations. An empty

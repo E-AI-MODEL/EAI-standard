@@ -74,7 +74,7 @@ Context overlays live under `../context/`. They may refine expectations or carry
 
 ## Registries
 
-Reusable skills, microstructures and remediation patterns live under `../registries/`. The presence of a skill does not imply that it already has deep microstructure coverage. The initial audit is stored in `../registries/coverage/skill-microstructure-coverage.yaml`; accepted changes are tracked in `../registries/coverage/resolution-log.yaml`, the exhaustive [per-skill view](../registries/coverage/skill-status.yaml) records current statuses and new item-level links. [Current totals](../registries/coverage/current-status.yaml) are checked against it. New candidate links remain partial until their depth is separately reviewed.
+Reusable skills, microstructures and remediation patterns live under `../registries/`. The presence of a skill does not imply that it already has deep microstructure coverage. The initial audit is stored in `../registries/coverage/skill-microstructure-coverage.yaml`; accepted changes are tracked in `../registries/coverage/resolution-log.yaml`, the exhaustive [per-skill view](../registries/coverage/skill-status.yaml) records current statuses and all item-level links, derived from the operations' relations. [Current totals](../registries/coverage/current-status.yaml) are checked against it. New candidate links remain partial until the skill meets the [deep-coverage contract](registry-coverage-audit.md#deep-coverage-contract).
 
 ## Adapters and examples
 

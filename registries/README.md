@@ -31,11 +31,11 @@ The current teacher/professional and learner skill inventories are intentionally
 
 The audit distinguishes:
 
-- `deep`: current microstructures substantially cover the skill at action level;
+- `deep`: the skill meets the deep-coverage contract: every observable example is covered by an operation, each of those operations states risk, signal, prompt, remediation and evidence type, and its registry is placed in the construct map and used in a conformant and a non-conformant worked example (checked by `scripts/deep_contract.py`);
 - `partial`: material operations are represented, but action-level coverage is not yet complete;
-- `none`: no current microstructure registry provides sufficient action-level coverage.
+- `none`: no operation contributes to the skill.
 
-These are development states, not quality scores and not conformance states.
+These are development states, not quality scores and not conformance states. The current status per skill is in [`coverage/skill-status.yaml`](coverage/skill-status.yaml); the contract is explained in the [registry coverage audit](../docs/registry-coverage-audit.md).
 
 ## When decomposition is needed
 

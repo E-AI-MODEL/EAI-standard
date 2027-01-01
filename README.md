@@ -258,7 +258,9 @@ The models are deliberately not merged. The family index in [`adapters/direct-ex
 
 ## Human action and microstructures
 
-In addition to broad teacher/professional and learner skills, deeper reusable registries currently cover areas including:
+In addition to broad teacher/professional and learner skills, thirteen microstructure registries decompose skills into smaller human operations.
+
+Registries whose skills meet the deep-coverage contract:
 
 - argumentation;
 - professional diagnosis and interpretation of learner evidence;
@@ -267,7 +269,17 @@ In addition to broad teacher/professional and learner skills, deeper reusable re
 - retrieval, independent reperformance, retention and transfer;
 - learner self-regulation and metacognition.
 
-The registry index is in [`registries/index.yaml`](registries/index.yaml).
+Candidate registries with partial coverage:
+
+- learner orientation and knowledge building;
+- learner creation and production;
+- learner social interaction and collaboration;
+- learner inquiry and source evaluation;
+- learner reasoning and problem solving;
+- teacher assessment and evidence judgement;
+- teacher task and evidence design.
+
+Deep coverage is a checked status: every observable example of the skill is covered by an operation, each operation states risk, signal, prompt, remediation and evidence type, and the registry is placed in the construct map and used in a conformant and a non-conformant worked example. [`scripts/deep_contract.py`](scripts/deep_contract.py) checks this in CI; see the [registry coverage audit](docs/registry-coverage-audit.md). The registry index is in [`registries/index.yaml`](registries/index.yaml).
 
 ## Protection assessment
 
