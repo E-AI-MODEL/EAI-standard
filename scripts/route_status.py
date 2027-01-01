@@ -7,6 +7,9 @@ quote the figures in the pull request.
 
     python scripts/route_status.py            # Markdown table
     python scripts/route_status.py --json     # machine-readable
+    python scripts/route_status.py --require-test-coverage
+                                              # exit 1 if a rule or diagnostic
+                                              # has no test case or recorded reason
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -27,13 +31,14 @@ def load(path: str):
 
 
 def tested_targets() -> tuple[set[str], set[str]]:
-    """Return the rules and diagnostic codes that test cases explicitly target.
+    """Return the rules and diagnostic codes that tests explicitly target.
 
-    A diagnostic counts when a case or machine fixture expects it. A rule
-    counts when a machine fixture names it as its rule, or when a case expects
-    a diagnostic whose canonical ``related_rule`` is that rule. An identifier
-    that merely appears elsewhere in a fixture (for example as a protection
-    basis) does not count.
+    A diagnostic counts when a case, machine fixture or review fixture expects
+    it. A rule counts when a machine or review fixture names it as its rule,
+    when a case expects a diagnostic whose canonical ``related_rule`` is that
+    rule, or when the review fixtures record why no case can test it
+    (``not_case_testable``). An identifier that merely appears elsewhere in a
+    fixture (for example as a protection basis) does not count.
     """
     diagnostics: set[str] = set()
     rules: set[str] = set()
@@ -43,6 +48,14 @@ def tested_targets() -> tuple[set[str], set[str]]:
     for fixture in load("tests/conformance/machine-rule-fixtures.yaml")["fixtures"]:
         rules.add(fixture["rule"])
         diagnostics.update(fixture["expected"].get("diagnostics") or [])
+    review = load("tests/conformance/review-rule-fixtures.yaml")
+    for fixture in review["fixtures"]:
+        if fixture.get("rule"):
+            rules.add(fixture["rule"])
+        diagnostics.update(fixture["expected_review"].get("diagnostics") or [])
+    for target, entry in (review.get("not_case_testable") or {}).items():
+        (rules if target.startswith("EAI-R") else diagnostics).add(target)
+        diagnostics.update(entry.get("diagnostics") or [])
     related = {d["code"]: d.get("related_rule") for d in load("standard/diagnostics.yaml")["diagnostics"]}
     rules.update(related[d] for d in diagnostics if related.get(d))
     return rules, diagnostics
@@ -112,13 +125,21 @@ def markdown(m: dict) -> str:
     return "\n".join(out)
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--json", action="store_true", help="print the full measurement as JSON")
+    parser.add_argument("--require-test-coverage", action="store_true",
+                        help="fail when a rule or diagnostic code has no test case or recorded reason")
     args = parser.parse_args()
     m = measure()
     print(json.dumps(m, indent=2) if args.json else markdown(m))
+    if args.require_test_coverage:
+        open_items = m["rules_without_test_case"]["open"] + m["diagnostics_without_test_case"]["open"]
+        if open_items:
+            print("\nWithout a test case or recorded reason: " + ", ".join(open_items))
+            return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

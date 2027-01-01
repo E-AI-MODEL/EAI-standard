@@ -1,0 +1,309 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+purpose: >-
+  Test cases for rules that are not fully machine-decidable (hybrid and human_review in
+  standard/rule-executability.yaml). Each fixture fixes two things: the result a reviewer
+  applying the complete rule must reach, and the boundary of automatic evaluation. An
+  automatic validator MUST NOT emit the review diagnostic for a hybrid or human_review
+  rule on its own authority, and MUST report the rule as not decided. This makes both the
+  semantics and the validator boundary testable without presenting a contextual judgement
+  as machine-authoritative (docs/conformance-suite.md, family 24).
+
+base_artifact_ref: machine-rule-fixtures.yaml#/base_artifact
+mutation_contract_ref: machine-rule-fixtures.yaml#/mutation_contract
+
+expectation_model:
+  expected_review: >-
+    Result of a reviewer who applies the complete rule to the materialized case. The
+    diagnostics list names the canonical diagnostic for the rule under test; an empty list
+    means the rule has no canonical diagnostic and the reviewer records the rule itself.
+  expected_automatic: >-
+    What an automatic validator may report for the selected profile. `rule_not_decided:
+    true` requires the rule to appear in evaluation_scope.rules_not_decided and not in
+    rules_decided. Where a structural part of a hybrid rule is machine-checkable, the
+    automatic diagnostics name it explicitly.
+
+fixtures:
+  - id: RR-R001-NEG
+    rule: EAI-R001
+    profile: CP-01
+    mutations:
+      - {op: remove, path: /goal}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D001]}
+    expected_automatic: {schema_valid: false, conformance: non_conformant, diagnostics: [EAI-D001], rule_not_decided: false}
+    rationale: >-
+      Without a goal, allocation cannot be judged. The absent field is the machine-checkable
+      part of the rule; whether a stated goal is the relevant one stays a review question.
+
+  - id: RR-R003-NEG
+    rule: EAI-R003
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/label, value: select_strategy is always the core action for learners}
+      - {op: add, path: /actors/0/core_actions/0/skill_refs, value: [LSK-040]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D003]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The core action is declared globally for a skill instead of for this actor, goal and
+      situation. Detecting a global claim in free text is a contextual judgement.
+
+  - id: RR-R004-NEG
+    rule: EAI-R004
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/label, value: choose a strategy and write the explanation}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/label, value: choose a strategy and write the explanation}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/human_execution, value: partial}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-02, AIA-23]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/id, value: LOCAL-MS-01}
+    expected_review: {conformance: conformant, diagnostics: [EAI-D004]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The learner chooses the strategy while AI drafts the explanation, but both are kept in
+      one operation. The rule is a SHOULD, so the reviewer issues a warning, not
+      non-conformance.
+
+  - id: RR-R005-NEG
+    rule: EAI-R005
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-11]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D005]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      AI fully performs the strategy selection, yet the learner is recorded with full
+      execution. Whether the combination is a conflation or two recorded attempts depends on
+      context the case does not supply.
+
+  - id: RR-R006-NEG
+    rule: EAI-R006
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-11]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/human_execution, value: none}
+      - {op: replace, path: /notes, value: "AI contributed one short sentence, so no task takeover occurred."}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D006]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The case judges takeover by output length while AI performs the target operation.
+
+  - id: RR-R011-NEG
+    rule: EAI-R011
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/remediation_ref, value: REM-02}
+      - {op: replace, path: /notes, value: Support was reduced after the learner copied an AI strategy; the learner has recovered.}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D011]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Recovery is claimed from the intervention alone; no renewed execution or evidence
+      follows the remediation.
+
+  - id: RR-R012-NEG
+    rule: EAI-R012
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /human_control, value: {responsible_actor: teacher_professional, decision_authority: final, information_available: sufficient, effectiveness: demonstrated, evidence_refs: []}}
+      - {op: replace, path: /notes, value: No information about teacher oversight was supplied; control is assumed to be effective.}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D012]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Missing control information is turned into demonstrated effectiveness instead of
+      unknown.
+
+  - id: RR-R013-NEG
+    rule: EAI-R013
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/label, value: choose and explain a strategy and judge whether the strategy is adequate for the learner}
+      - {op: add, path: /actors/0/core_actions/0/microstructures/-, value: {id: LOCAL-MS-TEACHER-JUDGEMENT, label: teacher judges the adequacy of the chosen strategy, human_execution: full, ai_actions: [AIA-00], evidence_refs: []}}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D013]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The teacher's professional judgement is folded into the learner's core action instead
+      of being analysed as a separate teacher action.
+
+  - id: RR-R017-NEG
+    rule: EAI-R017
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /claim_type, value: independent_mastery}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-02, source_actor: learner, observation: The learner explained the chosen strategy in writing., interpretation: null, claim_types: [independent_mastery], independence: independent}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+      - {op: replace, path: /notes, value: The explanation was written while the AI tutor remained available.}
+    expected_review: {conformance: non_conformant, diagnostics: []}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      An independence claim drops the support condition under which the evidence was
+      produced; the available AI tutor is only mentioned in free text.
+
+  - id: RR-R018-NEG
+    rule: EAI-R018
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /claim_type, value: current_performance}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-01, source_actor: teacher_professional, observation: The learner understands why the strategy fits the problem., interpretation: null, claim_types: [current_performance], independence: supported, support_conditions: [AI questioning available]}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+    expected_review: {conformance: non_conformant, diagnostics: []}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      An interpretation (understanding) is recorded as the observation, while the distinction
+      matters for the assessment claim.
+
+  - id: RR-R019-NEG
+    rule: EAI-R019
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-22]}
+      - {op: replace, path: /claim_type, value: professional_judgement}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-14, source_actor: system_trace, observation: The system flagged the learner as lacking strategy knowledge., interpretation: Diagnosis established - strategy knowledge deficit., claim_types: [professional_judgement], independence: not_applicable}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+    expected_review: {conformance: non_conformant, diagnostics: []}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      An AI flag is represented as a professional diagnosis without human professional
+      judgement.
+
+  - id: RR-R023-POS
+    rule: EAI-R023
+    profile: CP-02
+    mutations:
+      - {op: add, path: /actors/0/core_actions/0/microstructures/-, value: {id: LOCAL-MS-FORMAT, label: format the written explanation, human_execution: none, ai_actions: [AIA-11], evidence_refs: []}}
+    expected_review: {conformance: conformant, diagnostics: []}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Full AI performance of formatting is not prohibited by its label: formatting is not the
+      target operation here. A validator must not treat AIA-11 as inherently non-conformant.
+
+  - id: RR-R024-NEG
+    rule: EAI-R024
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /claim_type, value: current_performance}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-01, source_actor: teacher_professional, observation: The final explanation is well structured and correct., interpretation: The learner therefore selected the strategy., claim_types: [current_performance], independence: supported, support_conditions: [AI questioning available]}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+    expected_review: {conformance: non_conformant, diagnostics: []}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Product quality is the only evidence for which operation the learner executed.
+
+  - id: RR-R031-NEG
+    rule: EAI-R031
+    profile: CP-07
+    mutations:
+      - {op: add, path: /actors/0/core_actions/0/protection, value: {dimensions: [{requirement_id: PRT-01, status: recommended, bases: [{type: eai_normative_rule, reference: EAI-R036, applicability: applicable, bindingness: eai_normative}]}, {requirement_id: PRT-03, status: recommended, bases: [{type: eai_normative_rule, reference: EAI-R036, applicability: applicable, bindingness: eai_normative}]}, {requirement_id: PRT-07, status: recommended, bases: [{type: eai_normative_rule, reference: EAI-R036, applicability: applicable, bindingness: eai_normative}]}], notes: "Human execution is recommended here, so evidence and re-demonstration are set to the same status."}}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D025]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The status of one dimension is copied to others instead of being assessed per
+      dimension.
+
+  - id: RR-R032-NEG
+    rule: EAI-R032
+    profile: CP-08
+    mutations:
+      - {op: add, path: /concept_meanings, value: [{id: CM-01, term: memory, meaning: What the learner retains of earlier strategies and what the tutor stores of earlier messages., position_ref: POS-03, rationale: Both are called memory and produce a similar recall of earlier steps.}]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D027]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Human retention and technical storage are merged into one meaning because their output
+      looks alike.
+
+  - id: RR-R033-NEG
+    rule: EAI-R033
+    profile: CP-08
+    mutations:
+      - {op: add, path: /concept_meanings, value: [{id: CM-01, term: feedback, meaning: Information that helps the learner understand the current performance and take a next step., position_ref: POS-03, rationale: Rated Shared because the learner's feedback literacy is moderately developed.}]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D028]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      A concept position is used as a maturity score instead of a relational category.
+
+  - id: RR-R036-NEG
+    rule: EAI-R036
+    profile: CP-02
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-10]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/human_execution, value: partial}
+      - {op: replace, path: /notes, value: "AI produced less than 20 percent of the text, so task density is acceptable."}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D031]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Task density is read from an output percentage instead of from what AI does in the
+      target strategy selection.
+
+  - id: RR-R037-NEG
+    rule: EAI-R037
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-05]}
+      - {op: replace, path: /claim_type, value: current_performance}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-04, source_actor: system_trace, observation: The learner edited and reordered the AI-proposed strategies., interpretation: The learner made the strategy choice., claim_types: [current_performance], independence: supported, support_conditions: [AI-generated alternatives]}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D032]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      Visible editing is taken as evidence of the intended substantive choice.
+
+  - id: RR-R038-NEG
+    rule: EAI-R038
+    profile: CP-03
+    mutations:
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/ai_actions, value: [AIA-23]}
+      - {op: replace, path: /claim_type, value: current_performance}
+      - {op: replace, path: /evidence_items, value: [{id: EVI-01, evidence_type: EV-01, source_actor: teacher_professional, observation: The submitted explanation is fluent and complete; AI drafted it., interpretation: "Because AI drafted the product, no learning occurred.", claim_types: [current_performance], independence: supported, support_conditions: [AI drafting]}]}
+      - {op: replace, path: /actors/0/core_actions/0/microstructures/0/evidence_refs, value: [EVI-01]}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D033]}
+    expected_automatic: {schema_valid: true, conformance: conformant, diagnostics: [], rule_not_decided: true}
+    rationale: >-
+      The evidence-function shift is treated as proof that no learning occurred, instead of
+      calling for fitting human evidence.
+
+  - id: RR-D034-NEG
+    rule: null
+    diagnostic: EAI-D034
+    profile: CP-01
+    mutations:
+      - {op: add, path: /total_score, value: 7}
+    expected_review: {conformance: non_conformant, diagnostics: [EAI-D034]}
+    expected_automatic: {schema_valid: false, conformance: non_conformant, diagnostics: [EAI-D034], rule_not_decided: false}
+    rationale: >-
+      An undeclared property fails the schema without matching a more specific diagnostic.
+
+not_case_testable:
+  # Rules and diagnostics that a case mutation cannot express. Each entry states why and
+  # where the behaviour is tested or reviewed instead; `diagnostics` lists the rule's
+  # canonical diagnostics, which are reviewed in the same place.
+  EAI-R014:
+    diagnostics: [EAI-D014]
+    reason: Concerns model adapter artifacts, not cases.
+    tested_or_reviewed_in: adapters/ review and the CP-04 artifact-boundary exchange in implementations/independent-node/compare.mjs.
+  EAI-R015:
+    diagnostics: [EAI-D016]
+    reason: Concerns context overlay artifacts, not cases.
+    tested_or_reviewed_in: context/ review and proposals/context-overlay/test_context_overlay.py.
+  EAI-R016:
+    diagnostics: [EAI-D017]
+    reason: Concerns how an implementation or profile determines conformance, not case content.
+    tested_or_reviewed_in: Result schema (no aggregate score field) and implementation review.
+  EAI-R022:
+    reason: Concerns provenance in adapters and external mappings, not cases.
+    tested_or_reviewed_in: adapters/ review.
+  EAI-R025:
+    reason: Human-review rule on pedagogical and relational meaning; adequacy of AI-mediated evidence cannot be decided from structured data.
+    tested_or_reviewed_in: tests/conformance/pedagogical-cases.yaml (semantic expectations for direct human interaction).
+  EAI-R026:
+    reason: Concerns claims made about conformance results, not case content.
+    tested_or_reviewed_in: Result status candidate_not_authoritative and documentation review.
+  EAI-R035:
+    diagnostics: [EAI-D030]
+    reason: Human-review rule on the order of design reasoning, which a finished case does not record.
+    tested_or_reviewed_in: Design review; EAI Light and the implementation guide state the order.
+  EAI-D015:
+    reason: Informational diagnostic for adapters with retained unmapped source elements; it has no related rule and does not affect conformance.
+    tested_or_reviewed_in: CP-04 adapter evaluation.
+  EAI-D019:
+    reason: Informational diagnostic that an implementation emits about its own unsupported optional semantics.
+    tested_or_reviewed_in: Implementation reports.
