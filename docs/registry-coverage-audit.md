@@ -18,11 +18,11 @@ current candidate. Artifact revisions are independent from standard versions.
 
 | Skill inventory | Skills | Deep candidate coverage | Partial | No sufficient decomposition |
 |---|---:|---:|---:|---:|
-| Teacher/professional | 57 | 24 | 26 | 7 |
+| Teacher/professional | 57 | 30 | 24 | 3 |
 | Learner | 56 | 33 | 23 | 0 |
 | Cross-cutting AI interaction | 24 | 0 | 23 | 1 |
 
-Fourteen microstructure registries contain 187 operations. The 23 operations
+Fifteen microstructure registries contain 198 operations. The 23 operations
 added in COV-RES-003 address four documented allocation/evidence gaps:
 assessment judgement, reasoning/problem solving, task design and
 inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the
@@ -68,6 +68,20 @@ point another person made (MS-LSC-13) from the E_AI 5.6 microdescriptor
 AI may largely take over in many tasks; MS-LCP-13 exists so that a case can
 record when wording is the target and must stay with the learner. All twenty
 skills in these registries meet the deep-coverage contract.
+
+COV-RES-008 adds a teacher registry for instruction and modelling. Its sources
+are read against the standard rather than copied. The EAI promptbook
+decomposes the teacher's core action in an instruction phase into activating,
+visualising and checking understanding. Activating is kept, but tied to the
+thinking the goal requires rather than to curiosity alone. Visualising is tied
+to the feature learners find difficult, as in worksheet 8 of the trainer
+manual, and an operation is added for stating where an analogy or model
+misleads, because a representation also carries features that do not match.
+Checking understanding reuses the diagnostic operations. The promptbook's
+division of work for its example (AI generates options, the teacher selects)
+is treated as a description of that case, not as a rule. Wait time is not
+decomposed because no EAI source describes it. TSK-020 to TSK-024 and TSK-026
+meet the deep-coverage contract; TSK-025 stays partial.
 
 New links are partial. They are not promoted to deep coverage merely because a
 file or link exists. The earlier deep judgements were checked against the

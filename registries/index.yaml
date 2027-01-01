@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate
 skill_registries:
 - id: REG-SKILL-TEACHER
@@ -109,6 +109,16 @@ microstructure_registries:
   - LSK-026
   - LSK-027
   path: microstructures/learner-reasoning-and-problem-solving.yaml
+- id: REG-MS-TEACHER-INSTRUCTION
+  actor: teacher_professional
+  skills:
+  - TSK-020
+  - TSK-021
+  - TSK-022
+  - TSK-023
+  - TSK-024
+  - TSK-025
+  path: microstructures/teacher-instruction-and-modelling.yaml
 - id: REG-MS-TEACHER-DESIGN
   actor: teacher_professional
   skills:

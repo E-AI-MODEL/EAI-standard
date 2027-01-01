@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate_status
 baseline_audit: skill-microstructure-coverage.yaml
 interpretation: Coverage is a development status, not conformance or empirical validation. microstructure_refs lists
@@ -58,40 +58,82 @@ skills:
   - MS-TDE-05
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: TSK-020
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-01
+  - MS-TIM-02
+  - MS-TIM-03
+  - MS-TIM-04
+  observable_coverage:
+    state_explanation: [MS-TIM-01]
+    connect_to_prior_knowledge: [MS-TIM-02]
+    adapt_language: [MS-TIM-04]
+  rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
+    manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-021
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-08
+  observable_coverage:
+    show_step: [MS-TIM-08]
+    verbalise_decision: [MS-TIM-08]
+    identify_reason_for_step: [MS-TIM-08]
+  rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
+    manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-022
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-05
+  - MS-TIM-07
+  observable_coverage:
+    state_feature: [MS-TIM-05]
+    choose_example: [MS-TIM-05]
+    explain_fit: [MS-TIM-05, MS-TIM-07]
+  rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
+    manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-023
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-06
+  - MS-TIM-07
+  observable_coverage:
+    select_contrast: [MS-TIM-06]
+    identify_boundary: [MS-TIM-06, MS-TIM-07]
+    explain_difference: [MS-TIM-06]
+  rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
+    manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-024
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TIM-09
+  - MS-TIM-10
+  - MS-TIM-11
+  observable_coverage:
+    chunk_content: [MS-TIM-09]
+    remove_distraction: [MS-TIM-10]
+    increase_complexity_deliberately: [MS-TIM-11]
+  rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
+    manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-025
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-TDJ-02
+  - MS-TIM-03
+  - MS-TSF-04
+  rationale: Partial after COV-RES-008. Operations cover targeting the relevant action; no EAI source was found for wait
+    time, so that observable example is not decomposed.
 - skill_ref: TSK-026
-  coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: deep
+  microstructure_refs:
+  - MS-TDJ-02
+  - MS-TDJ-03
+  - MS-TDJ-11
+  observable_coverage:
+    sample_response: [MS-TDJ-02, MS-TDJ-03]
+    inspect_reasoning: [MS-TDJ-03]
+    adapt_next_step: [MS-TDJ-11]
+  rationale: Meets the deep-coverage contract after COV-RES-008 by reusing the diagnostic operations for eliciting, observing
+    and responding; checking understanding during instruction is the same human operation.
 - skill_ref: TSK-030
   coverage: deep
   microstructure_refs:

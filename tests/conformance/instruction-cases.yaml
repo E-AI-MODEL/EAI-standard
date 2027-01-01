@@ -1,0 +1,30 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/instruction/teacher-adapts-ai-options-valid.yaml
+    expected_conformance: conformant
+    expected_information_state: complete
+    expected_diagnostics: []
+    rationale: >-
+      AI generates options, but the teacher chooses them against the learners' misconception, states where the model
+      misleads, models the reasoning aloud and uses a discriminating check question. The evidence supports the
+      professional-judgement claim about fit.
+
+  - case: ../../examples/instruction/ai-instruction-adopted-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D009
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Professional judgement is claimed although the explanation, analogy and sequence were adopted unchanged from AI
+      and no one judged them against the misconception in this class. Control is nominal, the relevant operations are
+      not evidenced, and no handback to the teacher's own judgement occurred.
+
+notes:
+  - These cases exercise the instruction and modelling registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).
+  - The conformant case follows the seasons example of the EAI promptbook, read against the standard; the stated limit of the model is an addition.
