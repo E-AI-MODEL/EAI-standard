@@ -1,0 +1,75 @@
+id: EX-LKB-INVALID-001
+standard_version: 0.6.0
+context: >-
+  A learner has to study an informative text on a new topic. The learner pastes the text into an AI system, which
+  returns a summary and a concept map of the main ideas and their relations. The learner copies both into their notes,
+  adds a title and hands them in. The notes are then treated as evidence that the learner understands the text.
+goal: >-
+  Determine whether the learner can independently identify the main idea of a text, summarise it in their own words and
+  explain how its concepts relate.
+process_positions:
+  - id: PP-LKB-EVIDENCE
+    model: null
+    label: text_understanding_evidence_point
+    source_term: submitted summary and concept map used as evidence of understanding
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LKB-EVIDENCE
+actors:
+  - actor: learner
+    core_actions:
+      - id: demonstrate_understanding_of_text
+        label: independently identify main idea summarise and relate concepts
+        status: confirmed
+        process_position_refs: [PP-LKB-EVIDENCE]
+        skill_refs: [LSK-011, LSK-013, LSK-017]
+        microstructures:
+          - id: MS-LKB-07
+            label: identify_main_idea
+            human_execution: none
+            ai_actions: [AIA-16]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+          - id: MS-LKB-21
+            label: summarise_findings_in_own_words
+            human_execution: none
+            ai_actions: [AIA-16]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-04
+          - id: MS-LKB-09
+            label: choose_organising_structure
+            human_execution: none
+            ai_actions: [AIA-06]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-03
+          - id: MS-LKB-13
+            label: state_and_explain_relation
+            human_execution: none
+            ai_actions: [AIA-06, AIA-15]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+claim_type: independent_mastery
+evidence_items: []
+human_control:
+  responsible_actor: learner
+  decision_authority: none
+  information_available: partial
+  timing: after
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: absent
+  evidence_refs: []
+unknowns:
+  - Whether the learner can identify the main idea of the text without the AI summary.
+  - Whether the learner can explain the relations in the concept map in their own words.
+notes: >-
+  Copying an AI summary and concept map shows that the learner can hand in notes, not that they selected, summarised or
+  related the content (EAI-R037). The main idea, the summary and the relations must be returned to the learner and
+  demonstrated, for example by summarising without the source in view, before an understanding claim can be made.

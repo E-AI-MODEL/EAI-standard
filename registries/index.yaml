@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate
 skill_registries:
 - id: REG-SKILL-TEACHER
@@ -171,6 +171,8 @@ microstructure_registries:
   - LSK-014
   - LSK-015
   - LSK-017
+  - LSK-033
+  - LSK-051
   path: microstructures/learner-orientation-and-knowledge-building.yaml
 - id: REG-MS-LEARNER-CREATE
   actor: learner
@@ -180,6 +182,7 @@ microstructure_registries:
   - LSK-031
   - LSK-032
   - LSK-033
+  - LSK-011
   path: microstructures/learner-creation-and-production.yaml
 - id: REG-MS-LEARNER-SOCIAL
   actor: learner
@@ -189,6 +192,7 @@ microstructure_registries:
   - LSK-052
   - LSK-054
   - LSK-056
+  - LSK-014
   path: microstructures/learner-social-interaction-and-collaboration.yaml
 human_action_maps:
 - id: REG-HUMAN-ACTION-MAP-NL

@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate
 
 purpose: >-
@@ -158,6 +158,42 @@ registry_families:
       - {claim: CLM-015, relation: conceptual_alignment}
     note: >-
       Recent evidence supports analysing whether AI augments or substitutes relevant learner activity and supports task-specific judgement about AI use, but it does not directly validate this sixteen-item self-regulation taxonomy. Goal setting, planning, monitoring, help regulation and reflective adjustment therefore remain candidate EAI microstructures requiring domain and inter-rater validation.
+
+  learner_orientation_and_knowledge_building:
+    registry: ../registries/microstructures/learner-orientation-and-knowledge-building.yaml
+    evidence:
+      - {claim: CLM-005, relation: conceptual_alignment}
+      - {claim: CLM-009, relation: boundary_support}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      Evidence that AI can augment or substitute relevant learner activity is consistent with separating task orientation, selection, organisation and concept building from AI summaries and structures, and AI-contributed products support weaker inferences about unaided understanding. The operations adapt earlier EAI practice material; the evidence does not validate this decomposition.
+
+  learner_creation_and_production:
+    registry: ../registries/microstructures/learner-creation-and-production.yaml
+    evidence:
+      - {claim: CLM-003, relation: context_support}
+      - {claim: CLM-005, relation: conceptual_alignment}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      When AI supplies ideas, designs or formulations that the learner would otherwise generate, immediate products can improve while the generative work is not performed by the learner. This supports distinguishing idea generation, selection, design and formulation from AI production, but does not validate the twelve-operation decomposition, which adapts earlier EAI practice material.
+
+  learner_social_interaction_and_collaboration:
+    registry: ../registries/microstructures/learner-social-interaction-and-collaboration.yaml
+    evidence:
+      - {claim: CLM-005, relation: conceptual_alignment}
+      - {claim: CLM-015, relation: conceptual_alignment}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      Outcomes depend on which cognitive work stays with the humans involved, which is consistent with keeping listening, explaining, peer feedback and joint decisions with the learners when AI mediates them. Current generative-AI evidence says little directly about collaboration; the decomposition adapts earlier EAI practice material and remains a candidate taxonomy.
+
+  learner_ai_interaction:
+    registry: ../registries/microstructures/learner-ai-interaction.yaml
+    evidence:
+      - {claim: CLM-014, relation: direct_support}
+      - {claim: CLM-006, relation: conceptual_alignment}
+      - {claim: CLM-011, relation: boundary_support}
+    note: >-
+      Assessment-literacy research treats judging whether AI fits a task, verifying AI output and attributing AI contribution as distinguishable capabilities, which directly supports separating these operations. Human work shifting toward verification and integration is consistent with the checking and correcting operations. General familiarity with AI does not show these operations. The individual operations adapt the EAI rubrics and promptbook and are not validated as measurement constructs.
 
 methodological_rule: >-
   A construct may be scientifically aligned without being empirically validated as an EAI measurement construct. This file must preserve that distinction explicitly.

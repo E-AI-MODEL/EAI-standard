@@ -1,0 +1,103 @@
+id: EX-LKB-VALID-001
+standard_version: 0.6.0
+context: >-
+  A learner studies an informative text on a new topic. The learner first identifies the main idea, sorts the details,
+  writes a summary without the text in view and explains one relation with an own example. Only then may an AI system
+  ask follow-up questions and check the summary against the text; it does not write a summary or a concept map.
+goal: >-
+  Practise and make visible the learner's ability to select, summarise and relate the content of a text in their own
+  words.
+process_positions:
+  - id: PP-LKB-WORK
+    model: null
+    label: own_knowledge_building_with_bounded_ai_check
+    source_term: learner summary and explanation before an AI check
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LKB-WORK
+actors:
+  - actor: learner
+    core_actions:
+      - id: learner_builds_understanding_of_text
+        label: identify main idea summarise and relate concepts in own words
+        status: confirmed
+        process_position_refs: [PP-LKB-WORK]
+        skill_refs: [LSK-011, LSK-013, LSK-014, LSK-017]
+        microstructures:
+          - id: MS-LKB-07
+            label: identify_main_idea
+            human_execution: full
+            ai_actions: [AIA-02]
+            evidence_refs: [E-LKB-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LKB-08
+            label: classify_supporting_and_peripheral_detail
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LKB-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LKB-21
+            label: summarise_findings_in_own_words
+            human_execution: full
+            ai_actions: [AIA-07]
+            evidence_refs: [E-LKB-03]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LKB-13
+            label: state_and_explain_relation
+            human_execution: full
+            ai_actions: [AIA-02]
+            evidence_refs: [E-LKB-04]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LKB-17
+            label: explain_with_own_example
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LKB-04]
+            handback_required: false
+            remediation_ref: null
+claim_type: current_performance
+evidence_items:
+  - id: E-LKB-01
+    evidence_type: EV-12
+    source_actor: learner
+    observation: Asked for the central idea, the learner states it in one sentence and names the passage that supports it.
+    claim_types: [current_performance]
+    independence: independent
+  - id: E-LKB-02
+    evidence_type: EV-05
+    source_actor: learner
+    observation: The learner marks details as supporting or peripheral and gives a reason for two of them.
+    claim_types: [current_performance]
+    independence: independent
+  - id: E-LKB-03
+    evidence_type: EV-10
+    source_actor: learner
+    observation: The learner writes the summary with the text closed; the AI check afterwards flags one omission, which the learner repairs.
+    claim_types: [current_performance]
+    independence: supported
+  - id: E-LKB-04
+    evidence_type: EV-02
+    source_actor: learner
+    observation: The learner explains a cause-effect relation from the text and illustrates it with an example not taken from the text.
+    claim_types: [current_performance]
+    independence: independent
+human_control:
+  responsible_actor: learner
+  decision_authority: final
+  information_available: sufficient
+  timing: during
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: demonstrated
+  evidence_refs: [E-LKB-03]
+unknowns: []
+notes: >-
+  The AI asks questions and checks only after the learner has produced the summary. Selection, summarising and relating
+  stay with the learner, so the evidence supports a current-performance claim. Retention and transfer are not claimed.

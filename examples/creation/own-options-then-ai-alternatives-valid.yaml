@@ -1,0 +1,97 @@
+id: EX-LCP-VALID-001
+standard_version: 0.6.0
+context: >-
+  In a design assignment, learners propose a solution to a practical problem within stated constraints. The learner
+  first translates the goal into requirements and produces several options. Only then may an AI system add
+  alternatives from another perspective. The learner selects an option by the stated criteria, builds the design and
+  tests it against each requirement.
+goal: >-
+  Practise and make visible the learner's ability to generate options, select one by criteria and develop it into a
+  design that meets the requirements.
+process_positions:
+  - id: PP-LCP-WORK
+    model: null
+    label: own_design_with_later_ai_alternatives
+    source_term: learner options selection and design with AI alternatives after the learner's own options
+    source_element_id: null
+    primary: true
+primary_process_position: PP-LCP-WORK
+actors:
+  - actor: learner
+    core_actions:
+      - id: learner_generates_and_develops_design
+        label: generate options select by criteria and test the design
+        status: confirmed
+        process_position_refs: [PP-LCP-WORK]
+        skill_refs: [LSK-030, LSK-031, LSK-032]
+        microstructures:
+          - id: MS-LCP-07
+            label: translate_goal_into_requirements
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LCP-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LCP-01
+            label: generate_options_before_selection
+            human_execution: full
+            ai_actions: [AIA-05]
+            evidence_refs: [E-LCP-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LCP-05
+            label: select_idea_by_stated_criteria
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-LCP-03]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-LCP-09
+            label: test_design_against_requirements
+            human_execution: full
+            ai_actions: [AIA-07]
+            evidence_refs: [E-LCP-04]
+            handback_required: false
+            remediation_ref: null
+claim_type: current_performance
+evidence_items:
+  - id: E-LCP-01
+    evidence_type: EV-08
+    source_actor: learner
+    observation: The learner's design sheet lists the requirements derived from the goal and constraints.
+    claim_types: [current_performance]
+    independence: independent
+  - id: E-LCP-02
+    evidence_type: EV-14
+    source_actor: system_trace
+    observation: The trace shows four learner options recorded before the AI alternatives were requested.
+    claim_types: [current_performance]
+    independence: supported
+  - id: E-LCP-03
+    evidence_type: EV-05
+    source_actor: learner
+    observation: The learner scores the options, including one AI alternative, against the criteria and explains why the others were rejected.
+    claim_types: [current_performance]
+    independence: independent
+  - id: E-LCP-04
+    evidence_type: EV-04
+    source_actor: learner
+    observation: The learner records where the design falls short of one requirement and revises it; the AI check confirms the list is complete.
+    claim_types: [current_performance]
+    independence: supported
+human_control:
+  responsible_actor: learner
+  decision_authority: final
+  information_available: sufficient
+  timing: during
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: demonstrated
+  evidence_refs: [E-LCP-03]
+unknowns: []
+notes: >-
+  AI alternatives are added after the learner's own options and are weighed by the learner's criteria, so generation,
+  selection and testing remain learner operations. The evidence supports a current-performance claim only.

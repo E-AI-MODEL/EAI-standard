@@ -1,0 +1,24 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/knowledge-building/own-summary-before-ai-check-valid.yaml
+    expected_conformance: conformant
+    expected_information_state: complete
+    expected_diagnostics: []
+    rationale: >-
+      The learner identifies the main idea, sorts details, summarises without the text and explains a relation with an own example before the AI asks questions or checks. The evidence supports a current-performance claim.
+
+  - case: ../../examples/knowledge-building/ai-summary-as-understanding-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Independent understanding is claimed although the AI wrote the summary and the concept map and the learner only copied them. Copying is not evidence of selection, summarising or relating (EAI-R037), and no handback or re-demonstration occurred before the stronger claim.
+
+notes:
+  - These cases exercise the orientation and knowledge-building registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).

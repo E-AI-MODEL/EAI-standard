@@ -19,10 +19,10 @@ current candidate. Artifact revisions are independent from standard versions.
 | Skill inventory | Skills | Deep candidate coverage | Partial | No sufficient decomposition |
 |---|---:|---:|---:|---:|
 | Teacher/professional | 57 | 24 | 26 | 7 |
-| Learner | 56 | 13 | 43 | 0 |
+| Learner | 56 | 33 | 23 | 0 |
 | Cross-cutting AI interaction | 24 | 0 | 23 | 1 |
 
-Fourteen microstructure registries contain 183 operations. The 23 operations
+Fourteen microstructure registries contain 187 operations. The 23 operations
 added in COV-RES-003 address four documented allocation/evidence gaps:
 assessment judgement, reasoning/problem solving, task design and
 inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the
@@ -54,6 +54,20 @@ confidence from evidence and reperforming without AI are reused from existing
 registries. AIS-011 (what information may be given to an AI system) stays
 `none`: the EAI sources treat privacy as a system guardrail, not as a human
 operation.
+
+COV-RES-007 lifts the three learner registries from COV-RES-004 to deep. Every
+operation now carries evidence types, the registries have construct-map entries,
+and each has a conformant and a non-conformant worked example in
+`examples/knowledge-building/`, `examples/creation/` and
+`examples/collaboration/`. Four operations close the remaining gaps in
+observable examples: a main question (MS-LKB-20) and a summary (MS-LKB-21) from
+the micro-skills "Hoofdvraag formuleren" and "Samenvatten", responding to the
+point another person made (MS-LSC-13) from the E_AI 5.6 microdescriptor
+"reageert op idee van ander", and choosing wording for purpose and audience
+(MS-LCP-13). The EAI promptbook treats formulating as a secondary action that
+AI may largely take over in many tasks; MS-LCP-13 exists so that a case can
+record when wording is the target and must stay with the learner. All twenty
+skills in these registries meet the deep-coverage contract.
 
 New links are partial. They are not promoted to deep coverage merely because a
 file or link exists. The earlier deep judgements were checked against the
