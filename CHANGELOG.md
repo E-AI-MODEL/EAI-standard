@@ -2,6 +2,15 @@
 
 All notable changes to the EAI Standard are recorded here.
 
+## Unreleased
+
+Non-normative additions; no canonical artifact changes.
+
+- Add `docs/philosophy.md`, a position document on the design philosophy and on what the standard deliberately does not yet provide. Sources for the academic lineage are still to be added.
+- Add the EAI Light entry route (`docs/eai-light/`): CP-01 as a complete first level, a minimal case template and a worked example that passes CP-01 automatic checks in the reference and independent Node implementations and is checked in CI.
+- Add a draft proposal for positive decision criteria per AI action (`proposals/positive-decision-criteria/`), covering AIA-02 to AIA-11; the other AI actions and expert review remain open.
+- Add a draft authoring-assistant prompt for EAI Light cases (`implementations/authoring-assistant/`).
+
 ## 0.6.0 — Executable conformance (pre-1.0)
 
 - Canonical version-bound evaluation scope, exhaustive coverage and explicit undecided reasons; CP-06 declaration reporting.
