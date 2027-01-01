@@ -1,0 +1,84 @@
+id: EX-TPR-INVALID-001
+standard_version: 0.6.0
+context: >-
+  After a lesson in which learners analysed sources with an AI tutor, a history teacher pastes a short description of
+  the lesson into an AI system and asks for a reflection and an improvement plan. The AI returns a reflection with
+  general lessons about engagement and differentiation, an improvement plan, and a design for the next lesson that
+  assumes learners already know the period. The teacher hands this in unchanged as their professional reflection for a
+  development conversation. The learners' worksheets were not looked at.
+goal: >-
+  Evaluate one's own lesson on who did the thinking, and adapt the next lesson on the basis of that evaluation and of
+  the learners' starting point.
+process_positions:
+  - id: PP-TPR-ITERATION
+    model: null
+    label: lesson_reflection_and_redesign
+    source_term: reflection and improvement plan written by an AI system
+    source_element_id: null
+    primary: true
+primary_process_position: PP-TPR-ITERATION
+actors:
+  - actor: teacher_professional
+    core_actions:
+      - id: reflect_and_adapt_practice
+        label: reconstruct who did the thinking and adapt the next lesson on that basis
+        status: confirmed
+        process_position_refs: [PP-TPR-ITERATION]
+        skill_refs: [TSK-002, TSK-009, TSK-083, TSK-084]
+        microstructures:
+          - id: MS-TPR-03
+            label: identify_decision_points_in_own_process
+            human_execution: none
+            ai_actions: [AIA-16]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TPR-05
+            label: state_bounded_professional_learning
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TPR-06
+            label: formulate_change_for_next_iteration
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TPR-07
+            label: ground_change_in_evidence
+            human_execution: none
+            ai_actions: [AIA-00]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TDE-09
+            label: elicit_prior_knowledge_from_learners
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TDE-11
+            label: anticipate_misconception_in_task
+            human_execution: none
+            ai_actions: [AIA-00]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+claim_type: professional_judgement
+evidence_items: []
+human_control:
+  responsible_actor: teacher_professional
+  notes: >-
+    The teacher is nominally responsible for the reflection and the next lesson, but did not reconstruct the lesson,
+    look at learner work or judge the assumed starting point.
+unknowns:
+  - Who did the thinking at the source comparison step of the lesson.
+  - What the learners already know about the period.
+notes: >-
+  An AI-written reflection is not evidence of the teacher's reflection, even when the teacher hands it in as their own.
+  The teacher has to reconstruct the decision points, tie a change to learner work and check the learners' starting
+  point before the reflection and the redesign can count as professional judgement.

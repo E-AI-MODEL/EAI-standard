@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.7.0-candidate
+artifact_version: 0.8.0-candidate
 status: candidate_status
 purpose: Gives the current registry-coverage position after applying resolutions from the initial coverage audit.
   The detailed audit remains an inspectable baseline; this file records the current state after accepted additions
@@ -9,9 +9,9 @@ resolution_log: resolution-log.yaml
 current_summary:
   teacher_professional:
     skill_count: 57
-    deep: 30
-    partial: 24
-    none: 3
+    deep: 38
+    partial: 19
+    none: 0
   learner:
     skill_count: 56
     deep: 33
@@ -22,8 +22,8 @@ current_summary:
     deep: 0
     partial: 23
     none: 1
-  microstructure_registries: 15
-  microstructure_count: 198
+  microstructure_registries: 16
+  microstructure_count: 215
 new_deep_coverage:
 - LSK-040
 - LSK-041
@@ -48,7 +48,8 @@ current_priority_order:
   - TSK-054
   rationale: Evidence, mastery and professional judgement are central EAI claims, while these teacher actions still
     lack a coherent action-level decomposition.
-  progress: Candidate operations added; review remaining depth and reuse against concrete cases.
+  progress: Candidate operations added. TSK-002 and TSK-009 meet the deep-coverage contract after COV-RES-009, with
+    the registry's first conformant and non-conformant case; the other design skills stay partial.
 - priority: 2
   target: learner_reasoning_and_problem_solving
   skills:
@@ -121,7 +122,7 @@ current_priority_order:
 - priority: 7
   target: creation_social_collaboration_and_professional_reflection
   progress: Learner creation, social interaction and collaboration skills meet the deep-coverage contract after
-    COV-RES-007; professional reflection is unchanged.
+    COV-RES-007. Professional reflection (TSK-082 to TSK-084) meets it after COV-RES-009 in a new reflection registry.
 - priority: 8
   target: ai_interaction
   rationale: AI-interaction skills describe what a human does with AI participation itself; without operations they

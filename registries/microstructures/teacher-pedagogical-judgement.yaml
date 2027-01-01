@@ -1,8 +1,8 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate
 registry_focus:
-  primary_skills: [TSK-055, TSK-056, TSK-057, TSK-060, TSK-061, TSK-062, TSK-063, TSK-064, TSK-066, TSK-067, TSK-068, TSK-071, TSK-073, TSK-080, TSK-081]
+  primary_skills: [TSK-055, TSK-056, TSK-057, TSK-060, TSK-061, TSK-062, TSK-063, TSK-064, TSK-065, TSK-066, TSK-067, TSK-068, TSK-071, TSK-073, TSK-080, TSK-081]
   id: REG-MS-TEACHER-PEDAGOGICAL
   legacy_id: TSK-PED-JUDGEMENT
   label: pedagogical_relational_judgement
@@ -256,6 +256,7 @@ microstructures:
     evidence_types: [EV-08, EV-16]
     relations:
       - {type: contributes_to, target: TSK-064}
+      - {type: contributes_to, target: TSK-046}
 
   - id: MS-TPJ-15
     group: TPJ-G4
@@ -270,7 +271,37 @@ microstructures:
     relations:
       - {type: contributes_to, target: TSK-068}
       - {type: contributes_to, target: TSK-072}
+      - {type: contributes_to, target: TSK-065}
 
+  - id: MS-TPJ-16
+    group: TPJ-G4
+    actor: teacher_professional
+    label: state_boundary
+    description: Say clearly what is not allowed or not possible in the situation, and which part is not negotiable.
+    ai_takeover_risk: A system refusal or an AI-written rule text stands in for the boundary, so no one states it to the learner.
+    observable_signal: Learners meet the boundary only as a refusal by a tool, or cannot say what the boundary is.
+    diagnostic_prompt: What exactly is not allowed or not possible here, and is any part of it negotiable?
+    remediation_hint: State the boundary in one sentence to the learner and say which part is fixed.
+    evidence_types:
+    - EV-16
+    relations:
+    - type: contributes_to
+      target: TSK-065
+  - id: MS-TPJ-17
+    group: TPJ-G4
+    actor: teacher_professional
+    label: ground_boundary_in_frame
+    description: Explain a boundary by the safety, role, ethical or school frame it comes from.
+    ai_takeover_risk: The boundary is presented as a rule of the tool, so its reason and the frame behind it stay invisible.
+    observable_signal: The boundary is given without a reason, or the reason does not match the class, school or legal frame.
+    diagnostic_prompt: Which frame does this boundary come from, and how do you explain that to the learner?
+    remediation_hint: Name the frame behind the boundary, such as safety, role or a school agreement, when you state it.
+    evidence_types:
+    - EV-16
+    - EV-02
+    relations:
+    - type: contributes_to
+      target: TSK-065
 relations:
   - type: contributes_to
     target: TSK-055
@@ -302,3 +333,5 @@ relations:
     target: TSK-080
   - type: contributes_to
     target: TSK-081
+  - type: contributes_to
+    target: TSK-065

@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.8.0-candidate
+artifact_version: 0.9.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -165,6 +165,34 @@ resolved:
   effect_on_audit: TSK-020, 022, 023 and 024 move from none to deep; TSK-021 and TSK-026 from partial to deep; TSK-025
     stays partial because no EAI source describes wait time. The microstructure count rises from 187 to 198 in fifteen
     registries.
+- id: COV-RES-009
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: Three teacher skills (TSK-065, 083 and 084) had no operation, and five (TSK-002, 009, 046, 070 and 082) were
+    partial without item-level links.
+  action: Added a teacher professional reflection registry with eight operations and nine operations in the design,
+    scaffolding, pedagogical and instruction registries. Sources were read against the standard - worksheet 17 of the
+    EAI trainer manual ("who did the thinking" kept as part of a decision point, "what went well" kept only as a
+    starting question, the next iteration tied to the kind of case instead of a rule for every case), worksheet 4
+    (boundaries grounded in the school frame), the rubric fixes for prior knowledge and metacognitive monitoring, and
+    the promptbook's design prompts (AI options kept, with one option of the teacher's own added). Reused MS-TDJ-02,
+    MS-TDJ-04, MS-TDJ-12, MS-TDJ-13, MS-TPJ-14, MS-TPJ-15, MS-TSF-10 and MS-TIM-04. Added construct-map entries for
+    the design and reflection registries, a conformant and a non-conformant worked example and their listing.
+  files_changed:
+  - registries/microstructures/teacher-professional-reflection.yaml
+  - registries/microstructures/teacher-task-and-evidence-design.yaml
+  - registries/microstructures/teacher-scaffolding-and-feedback.yaml
+  - registries/microstructures/teacher-pedagogical-judgement.yaml
+  - registries/microstructures/teacher-instruction-and-modelling.yaml
+  - registries/microstructures/teacher-diagnostic-judgement.yaml
+  - registries/index.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  - evidence/construct-map.yaml
+  - examples/professional-reflection/
+  - tests/conformance/professional-reflection-cases.yaml
+  - implementations/independent-node/compare.mjs
+  effect_on_audit: TSK-065, 083 and 084 move from none to deep; TSK-002, 009, 046, 070 and 082 from partial to deep.
+    All 57 teacher skills have operations. The microstructure count rises from 198 to 215 in sixteen registries.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

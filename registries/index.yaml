@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.6.0-candidate
+artifact_version: 0.7.0-candidate
 status: candidate
 skill_registries:
 - id: REG-SKILL-TEACHER
@@ -57,6 +57,8 @@ microstructure_registries:
   - TSK-043
   - TSK-044
   - TSK-045
+  - TSK-046
+
 - id: REG-MS-TEACHER-PEDAGOGICAL
   actor: teacher_professional
   path: microstructures/teacher-pedagogical-judgement.yaml
@@ -69,6 +71,7 @@ microstructure_registries:
   - TSK-062
   - TSK-063
   - TSK-064
+  - TSK-065
   - TSK-066
   - TSK-067
   - TSK-068
@@ -76,6 +79,7 @@ microstructure_registries:
   - TSK-073
   - TSK-080
   - TSK-081
+
 - id: REG-MS-LEARNER-RETRIEVAL
   actor: learner
   path: microstructures/learner-retrieval-and-independent-performance.yaml
@@ -118,25 +122,35 @@ microstructure_registries:
   - TSK-023
   - TSK-024
   - TSK-025
+  - TSK-070
   path: microstructures/teacher-instruction-and-modelling.yaml
 - id: REG-MS-TEACHER-DESIGN
   actor: teacher_professional
   skills:
-  - TSK-001
-  - TSK-003
-  - TSK-004
-  - TSK-005
-  - TSK-006
-  - TSK-007
-  - TSK-008
-  - TSK-010
   - AIS-001
   - AIS-009
   - AIS-017
   - AIS-018
   - AIS-019
   - AIS-020
+  - TSK-001
+  - TSK-002
+  - TSK-003
+  - TSK-004
+  - TSK-005
+  - TSK-006
+  - TSK-007
+  - TSK-008
+  - TSK-009
+  - TSK-010
   path: microstructures/teacher-task-and-evidence-design.yaml
+- id: REG-MS-TEACHER-REFLECTION
+  actor: teacher_professional
+  skills:
+  - TSK-082
+  - TSK-083
+  - TSK-084
+  path: microstructures/teacher-professional-reflection.yaml
 - id: REG-MS-LEARNER-AI-INTERACTION
   actor: learner
   skills:

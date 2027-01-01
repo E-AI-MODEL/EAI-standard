@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-TEACHER-INSTRUCTION
@@ -12,6 +12,7 @@ registry_focus:
   - TSK-023
   - TSK-024
   - TSK-025
+  - TSK-070
   description: Candidate operations for explaining, choosing examples and representations, modelling and regulating
     complexity during instruction, distinguishing the teacher's judgement of fit from AI-generated instructional material.
   note: >-
@@ -39,6 +40,8 @@ groups:
   label: examples_and_representations
 - id: TIM-G3
   label: modelling_and_complexity
+- id: TIM-G4
+  label: goals_and_expectations
 microstructures:
 - id: MS-TIM-01
   group: TIM-G1
@@ -108,6 +111,8 @@ microstructures:
   relations:
   - type: contributes_to
     target: TSK-020
+  - type: contributes_to
+    target: TSK-070
 - id: MS-TIM-05
   group: TIM-G2
   actor: teacher_professional
@@ -229,6 +234,36 @@ microstructures:
   relations:
   - type: contributes_to
     target: TSK-024
+- id: MS-TIM-12
+  group: TIM-G4
+  actor: teacher_professional
+  label: state_learning_goal_and_expected_action
+  description: Tell participants what is to be learned and what they are expected to do, and keep the two apart.
+  ai_takeover_risk: An AI-generated goal statement describes the activity, so learners know what to do but not what to learn.
+  observable_signal: Participants can say what they must do but not what they should learn or be able to do afterwards.
+  diagnostic_prompt: What should the participants learn from this, and what must they do to get there?
+  remediation_hint: Rewrite the goal as what learners will be able to do afterwards, separate from the task instructions.
+  evidence_types:
+  - EV-16
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-070
+- id: MS-TIM-13
+  group: TIM-G4
+  actor: teacher_professional
+  label: have_participants_restate_goal
+  description: Ask learners or other participants to restate the goal or expectation in their own words.
+  ai_takeover_risk: An AI check that the message was delivered, such as a read receipt or a quiz on the wording, is taken as understanding.
+  observable_signal: The teacher assumes the message is understood because it was given, without hearing it back.
+  diagnostic_prompt: How do you know the participants understood the goal as you meant it?
+  remediation_hint: Ask two participants to restate the goal in their own words and correct the message where it differs.
+  evidence_types:
+  - EV-12
+  - EV-16
+  relations:
+  - type: contributes_to
+    target: TSK-070
 relations:
 - type: contributes_to
   target: TSK-020
@@ -242,6 +277,8 @@ relations:
   target: TSK-024
 - type: contributes_to
   target: TSK-025
+- type: contributes_to
+  target: TSK-070
 boundary_notes:
 - Choosing, adapting and checking instructional material is the teacher operation here; generating options can be
   delegated where the teacher still judges fit.
