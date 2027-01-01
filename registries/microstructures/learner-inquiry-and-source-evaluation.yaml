@@ -63,6 +63,8 @@ microstructures:
     target: LSK-062
   - type: contributes_to
     target: LSK-064
+  - type: contributes_to
+    target: AIS-005
 - id: MS-LIQ-04
   group: LIQ-G1
   actor: learner

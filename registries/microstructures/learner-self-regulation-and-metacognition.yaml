@@ -184,6 +184,7 @@ microstructures:
       - {type: contributes_to, target: AIS-007}
       - {type: contributes_to, target: AIS-008}
       - {type: contributes_to, target: AIS-024}
+      - {type: contributes_to, target: AIS-016}
 
   - id: MS-LSR-12
     group: LSR-G3

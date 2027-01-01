@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate
 registry_focus:
   id: REG-MS-TEACHER-DESIGN
@@ -14,6 +14,12 @@ registry_focus:
   - TSK-007
   - TSK-008
   - TSK-010
+  - AIS-001
+  - AIS-009
+  - AIS-017
+  - AIS-018
+  - AIS-019
+  - AIS-020
   description: Candidate operations for distinguishing human execution, AI contribution and fitting observations
     in task and evidence design.
 scientific_status:
@@ -80,6 +86,10 @@ microstructures:
     target: TSK-007
   - type: contributes_to
     target: TSK-008
+  - type: contributes_to
+    target: AIS-017
+  - type: contributes_to
+    target: AIS-020
 - id: MS-TDE-05
   group: TDE-G1
   actor: teacher_professional
@@ -92,6 +102,61 @@ microstructures:
   relations:
   - type: contributes_to
     target: TSK-010
+  - type: contributes_to
+    target: AIS-019
+- id: MS-TDE-06
+  group: TDE-G1
+  actor: teacher_professional
+  label: map_thinking_actions_between_learner_and_ai
+  description: Map which thinking actions in a task the learner performs and which the AI performs, with and without
+    AI, and identify actions that become hidden, displaced or newly possible.
+  ai_takeover_risk: AI is added to a task without anyone noticing which learner actions it now performs.
+  observable_signal: The task design does not say which thinking actions stay with the learner once AI is available.
+  diagnostic_prompt: Which thinking actions does the learner still perform once AI is used, and which has the AI taken
+    over?
+  remediation_hint: List the thinking actions of the task and mark for each whether the learner or the AI performs it.
+  evidence_types:
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: AIS-018
+  - type: contributes_to
+    target: AIS-020
+- id: MS-TDE-07
+  group: TDE-G1
+  actor: teacher_professional
+  label: designate_ai_free_step
+  description: Designate steps of a task, such as the first brainstorm, the main question or the final reflection,
+    that learners carry out without AI, and state why.
+  ai_takeover_risk: AI is available at every step, including the step the task is meant to make visible.
+  observable_signal: No step of the task is protected from AI although one core action must be shown by the learner.
+  diagnostic_prompt: Which step must the learner do without AI, and why that step?
+  remediation_hint: Mark one step as AI-free and explain which core action it protects.
+  evidence_types:
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: AIS-017
+  - type: contributes_to
+    target: AIS-001
+- id: MS-TDE-08
+  group: TDE-G1
+  actor: teacher_professional
+  label: revisit_assessment_claim_after_ai_participation
+  description: Determine who did the thinking in an AI-supported product and revise what the product can be claimed to
+    evidence.
+  ai_takeover_risk: An AI-supported product is assessed as if it showed independent learner capability.
+  observable_signal: The assessment claim is unchanged although AI contributed to the product.
+  diagnostic_prompt: Who did the thinking in this product, and what can it still evidence about the learner?
+  remediation_hint: Narrow the claim to what the learner can explain, apply and justify, or add a fresh observation.
+  evidence_types:
+  - EV-08
+  - EV-12
+  relations:
+  - type: contributes_to
+    target: AIS-019
+  - type: contributes_to
+    target: AIS-009
 relations:
 - type: contributes_to
   target: TSK-001
@@ -109,6 +174,18 @@ relations:
   target: TSK-008
 - type: contributes_to
   target: TSK-010
+- type: contributes_to
+  target: AIS-001
+- type: contributes_to
+  target: AIS-009
+- type: contributes_to
+  target: AIS-017
+- type: contributes_to
+  target: AIS-018
+- type: contributes_to
+  target: AIS-019
+- type: contributes_to
+  target: AIS-020
 boundary_notes:
 - Reuse existing diagnostic, argumentation, self-regulation and reperformance operations where the contextual human
   action is the same.

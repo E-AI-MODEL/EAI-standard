@@ -1,0 +1,361 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-LEARNER-AI-INTERACTION
+  label: learner_ai_interaction
+  actor: learner
+  primary_skills:
+  - AIS-001
+  - AIS-002
+  - AIS-003
+  - AIS-004
+  - AIS-005
+  - AIS-006
+  - AIS-009
+  - AIS-010
+  - AIS-012
+  - AIS-013
+  - AIS-014
+  - AIS-016
+  - AIS-017
+  - AIS-022
+  - AIS-023
+  description: Candidate operations that a learner performs on AI participation itself, such as directing the AI,
+    checking and correcting its output and making its contribution traceable. Operations that are not specific to AI
+    are reused from the other registries instead of being repeated here.
+  note: >-
+    Adapted from earlier EAI material rather than newly invented. The rubrics of the EAI Rubrics 12.3 master set
+    describe learner observations and fixes per band; their wording became the observable signals, diagnostic
+    prompts and remediation hints here, without their band scores. MS-LAI-04 to MS-LAI-10 and MS-LAI-12 come from the
+    rubric for epistemic reliability (E0 to E5) and the rubric for technological integration and visibility (T1 to T5);
+    MS-LAI-11 from the rubric for bias correction (B3 and B4); MS-LAI-01 and MS-LAI-03 from the rubrics for task
+    density (TD1, TD2, TD5) and co-regulation (C4, C5); MS-LAI-02 from T3 and C4. MS-LAI-13 and MS-LAI-14 follow the
+    justification mapping and comparison strategies in section 12.3 of the EAI promptbook; MS-LAI-15 follows the
+    rubric for learning continuity (L1) and section 13.2 of the promptbook ("who did the thinking here?").
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions adapt earlier EAI practice material. Their exact boundaries have not been
+    independently or empirically validated. No effectiveness, automatic protection or complete skill coverage is
+    claimed.
+groups:
+- id: LAI-G1
+  label: direct_ai_participation
+- id: LAI-G2
+  label: check_ai_output
+- id: LAI-G3
+  label: correct_ai_and_conclude
+- id: LAI-G4
+  label: make_ai_contribution_traceable
+microstructures:
+- id: MS-LAI-01
+  group: LAI-G1
+  actor: learner
+  label: state_ai_role_and_excluded_action
+  description: Before using AI, state what the AI may do in this task and which step the learner keeps.
+  ai_takeover_risk: AI takes whatever role the request implies and ends up structuring and solving the whole task.
+  observable_signal: The learner cannot say what the AI was meant to do, or the AI output contains the step the
+    learner was meant to take.
+  diagnostic_prompt: What may the AI do in this task, and which step do you do yourself?
+  remediation_hint: Write down one allowed AI role and one step that stays with you before the next request.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-001
+  - type: contributes_to
+    target: AIS-017
+- id: MS-LAI-02
+  group: LAI-G1
+  actor: learner
+  label: frame_request_with_task_constraints
+  description: Give the AI the relevant context, constraint and intent, and adjust the request after the response,
+    without asking for the step that should stay with the learner.
+  ai_takeover_risk: The request hands over the task itself, so the AI produces the work the learner was meant to do.
+  observable_signal: The request repeats the assignment verbatim, or the learner accepts the first response without
+    adjusting the request.
+  diagnostic_prompt: What did you tell the AI about the task, and what did you deliberately not ask it to do?
+  remediation_hint: Rewrite the request with one context element and one constraint, and leave out the step you keep.
+  evidence_types:
+  - EV-08
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: AIS-002
+- id: MS-LAI-03
+  group: LAI-G1
+  actor: learner
+  label: choose_ai_action_for_own_step
+  description: Choose the kind of AI support (question, hint, explanation, check or example) that fits the step the
+    learner is taking, and say why it fits.
+  ai_takeover_risk: The learner asks for a worked answer where a question, hint or check would have been enough.
+  observable_signal: The learner makes the same kind of request, usually for a complete answer, whatever the step.
+  diagnostic_prompt: 'What kind of help do you need for this step: a question, a hint, an explanation or a check? Why
+    that one?'
+  remediation_hint: Replace the request for an answer with a request for a hint or a check, and continue the step
+    yourself.
+  evidence_types:
+  - EV-05
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-003
+  - type: contributes_to
+    target: AIS-022
+- id: MS-LAI-04
+  group: LAI-G2
+  actor: learner
+  label: identify_checkable_claim_in_ai_output
+  description: Pick out the factual claims in an AI response that can and should be checked, and separate them from
+    opinion and phrasing.
+  ai_takeover_risk: The response is read as a whole and accepted, so no individual claim is ever checked.
+  observable_signal: The learner accepts the response as true and cannot say which claim in it could be checked.
+  diagnostic_prompt: Which statement in this answer is a fact you could check, and which is an opinion?
+  remediation_hint: Underline one checkable claim in the response before using it.
+  evidence_types:
+  - EV-12
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-004
+  - type: contributes_to
+    target: AIS-005
+- id: MS-LAI-05
+  group: LAI-G2
+  actor: learner
+  label: request_basis_for_ai_claim
+  description: Ask the AI for the source, reasoning or example behind a material claim instead of accepting the claim
+    on its own.
+  ai_takeover_risk: A fluent answer is taken as its own justification.
+  observable_signal: The learner never asks how the AI knows something.
+  diagnostic_prompt: On what source or theory is this claim based, and did you ask for it?
+  remediation_hint: Ask for the source or reasoning behind one material claim and note what comes back.
+  evidence_types:
+  - EV-14
+  - EV-12
+  relations:
+  - type: contributes_to
+    target: AIS-004
+  - type: contributes_to
+    target: AIS-023
+- id: MS-LAI-06
+  group: LAI-G2
+  actor: learner
+  label: check_ai_claim_outside_the_ai
+  description: Check a material AI claim against a source outside the AI, such as a textbook, a reliable website or an
+    observation, instead of asking the AI whether it is right.
+  ai_takeover_risk: The AI is asked to confirm its own answer, which makes the check circular.
+  observable_signal: The learner checks by asking the AI 'is this correct?'.
+  diagnostic_prompt: Where outside the AI can you check this claim, and what does that source say?
+  remediation_hint: Place the AI answer next to the textbook or a reliable website and note the differences.
+  evidence_types:
+  - EV-13
+  - EV-09
+  relations:
+  - type: contributes_to
+    target: AIS-005
+  - type: contributes_to
+    target: AIS-014
+- id: MS-LAI-07
+  group: LAI-G2
+  actor: learner
+  label: compare_ai_answer_with_own_knowledge
+  description: Compare an AI answer with what the learner already knows or has just worked out, and note where they
+    differ.
+  ai_takeover_risk: The AI answer replaces the learner's own knowledge without any comparison.
+  observable_signal: The learner cannot say whether the AI answer matches what they knew before.
+  diagnostic_prompt: What did you think before you read the answer, and where does the answer differ?
+  remediation_hint: Write your own answer first, then compare it with the AI response point by point.
+  evidence_types:
+  - EV-05
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-004
+  - type: contributes_to
+    target: AIS-014
+- id: MS-LAI-08
+  group: LAI-G2
+  actor: learner
+  label: name_relevant_model_limit
+  description: Name a limit of the AI response that matters for this task, such as a possible hallucination, a missing
+    perspective or bias, without treating every output as unreliable.
+  ai_takeover_risk: Reliability is assumed, or generic distrust replaces a judgement about the specific response.
+  observable_signal: The learner does not notice a fabricated detail or a missing perspective, or dismisses all AI
+    output without reason.
+  diagnostic_prompt: What could be wrong or missing in this particular answer, and does that matter here?
+  remediation_hint: Name one specific limit of this response and decide what it means for how you use it.
+  evidence_types:
+  - EV-02
+  - EV-12
+  relations:
+  - type: contributes_to
+    target: AIS-010
+  - type: contributes_to
+    target: AIS-004
+- id: MS-LAI-09
+  group: LAI-G3
+  actor: learner
+  label: test_ai_answer_by_counterargument
+  description: Test an AI answer by arguing the opposite, presenting conflicting sources or constructing a
+    counterexample.
+  ai_takeover_risk: The first AI answer is treated as final, so no alternative is ever tried.
+  observable_signal: The learner never challenges the logic of an AI answer.
+  diagnostic_prompt: Try to prove the opposite. Which arguments or sources would you use?
+  remediation_hint: Present one conflicting source or counterexample to the AI answer and weigh both.
+  evidence_types:
+  - EV-05
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-023
+  - type: contributes_to
+    target: AIS-014
+- id: MS-LAI-10
+  group: LAI-G3
+  actor: learner
+  label: correct_ai_with_evidence
+  description: Correct an AI response when it conflicts with evidence, and state the evidence.
+  ai_takeover_risk: The learner defers to the AI even when their own evidence points the other way.
+  observable_signal: The learner adopts an AI error although they had evidence against it.
+  diagnostic_prompt: Where is the AI wrong here, and what evidence shows that?
+  remediation_hint: Record the AI claim, the evidence against it and the correction you make.
+  evidence_types:
+  - EV-13
+  - EV-04
+  relations:
+  - type: contributes_to
+    target: AIS-014
+  - type: contributes_to
+    target: AIS-023
+- id: MS-LAI-11
+  group: LAI-G3
+  actor: learner
+  label: revise_one_sided_ai_output
+  description: Notice one-sided or stereotyped wording or examples in AI output and revise them, or ask for more
+    varied examples.
+  ai_takeover_risk: One-sided output is reproduced without being noticed or named.
+  observable_signal: Stereotyped wording or a single perspective from the AI appears unchanged in the learner's work.
+  diagnostic_prompt: Which perspective or group is missing from this output, and how would you rewrite it?
+  remediation_hint: Rewrite one passage so that it is neutral, or ask for examples from several perspectives.
+  evidence_types:
+  - EV-04
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-006
+  - type: contributes_to
+    target: AIS-010
+- id: MS-LAI-12
+  group: LAI-G3
+  actor: learner
+  label: draw_own_conclusion_across_sources
+  description: Weigh the AI answer as one source among others (textbook, reasoning, observation) and state one's own
+    final conclusion.
+  ai_takeover_risk: The AI answer becomes the conclusion by default.
+  observable_signal: The conclusion in the learner's work is the AI's wording, and the learner cannot say how they
+    weighed it against other sources.
+  diagnostic_prompt: After weighing the AI, the textbook and your own reasoning, what is your conclusion, and why?
+  remediation_hint: List the sources you used and state which one decided your conclusion.
+  evidence_types:
+  - EV-02
+  - EV-09
+  relations:
+  - type: contributes_to
+    target: AIS-013
+  - type: contributes_to
+    target: AIS-014
+- id: MS-LAI-13
+  group: LAI-G4
+  actor: learner
+  label: record_request_output_and_own_decision
+  description: Record what was asked of the AI, what it proposed, and what the learner did with it and why.
+  ai_takeover_risk: The AI contribution disappears into the final product, so neither learner nor teacher can see who
+    did the thinking.
+  observable_signal: The learner cannot show which parts were AI-supported or why suggestions were accepted or
+    rejected.
+  diagnostic_prompt: What did you ask, what did the AI suggest, and what did you do with it and why?
+  remediation_hint: 'Add a justification map to the work: request, AI suggestion, your decision and your reason.'
+  evidence_types:
+  - EV-08
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: AIS-012
+  - type: contributes_to
+    target: AIS-009
+- id: MS-LAI-14
+  group: LAI-G4
+  actor: learner
+  label: compare_own_version_with_ai_version
+  description: Put the learner's own version next to an AI-generated version of the same task and analyse the
+    differences.
+  ai_takeover_risk: The AI version replaces the learner's version instead of being compared with it.
+  observable_signal: The learner submits the AI version or cannot say how it differs from their own.
+  diagnostic_prompt: Where does your version differ from the AI version, and which choice do you keep, and why?
+  remediation_hint: Make your own version first, then write a short analysis of the differences with the AI version.
+  evidence_types:
+  - EV-05
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: AIS-013
+- id: MS-LAI-15
+  group: LAI-G4
+  actor: learner
+  label: state_what_own_work_shows_without_ai
+  description: State which part of a combined product the learner can redo or explain without AI, and limit claims
+    about their own capability to that part.
+  ai_takeover_risk: A joint human-AI product is presented as evidence of the learner's own capability.
+  observable_signal: The learner cannot repeat the task without AI or does not know what they have learned.
+  diagnostic_prompt: Which part of this could you redo without the AI, and what does that show about what you learned?
+  remediation_hint: Redo the key step without AI and state what the product does and does not show about you.
+  evidence_types:
+  - EV-02
+  - EV-10
+  relations:
+  - type: contributes_to
+    target: AIS-009
+  - type: contributes_to
+    target: AIS-016
+relations:
+- type: contributes_to
+  target: AIS-001
+- type: contributes_to
+  target: AIS-002
+- type: contributes_to
+  target: AIS-003
+- type: contributes_to
+  target: AIS-004
+- type: contributes_to
+  target: AIS-005
+- type: contributes_to
+  target: AIS-006
+- type: contributes_to
+  target: AIS-009
+- type: contributes_to
+  target: AIS-010
+- type: contributes_to
+  target: AIS-012
+- type: contributes_to
+  target: AIS-013
+- type: contributes_to
+  target: AIS-014
+- type: contributes_to
+  target: AIS-016
+- type: contributes_to
+  target: AIS-017
+- type: contributes_to
+  target: AIS-022
+- type: contributes_to
+  target: AIS-023
+boundary_notes:
+- These operations concern AI participation itself. Checking a source, reasoning about evidence or reperforming a task
+  without AI are reused from the inquiry, retrieval and self-regulation registries instead of being repeated here.
+- The rubric bands in the source material are not carried over. No operation is a score, and absence of an observed
+  operation is not evidence that the learner cannot perform it.
+- Teacher-side operations for AI-free steps, the distribution of thinking actions and assessment claims after AI
+  participation are in the task and evidence design registry.
+- Deciding what information may be given to an AI system (AIS-011) is not decomposed here; the EAI source material
+  treats privacy as a system guardrail rather than as a human operation.

@@ -62,7 +62,7 @@ Some capabilities concern the interaction with AI itself rather than a subject o
 - calibrating reliance;
 - documenting material AI contribution where required.
 
-These are stored separately in `registries/skills/ai-interaction.yaml` so that they do not distort the general teacher and learner skill structures.
+These are stored separately in `registries/skills/ai-interaction.yaml` so that they do not distort the general teacher and learner skill structures. Their operations reuse the general registries where the human action is the same; operations on AI participation itself are in `registries/microstructures/learner-ai-interaction.yaml`.
 
 ## Why skills are not globally protected
 

@@ -70,6 +70,8 @@ micro-skills and state for each how it shows in behaviour or work.
 
 Their microstructure coverage should therefore reuse existing human-action microstructures wherever possible. A dedicated AI-interaction microstructure should only be added when a genuinely distinct human operation remains after reuse.
 
+[`microstructures/learner-ai-interaction.yaml`](microstructures/learner-ai-interaction.yaml) holds those distinct operations, such as checking an AI claim outside the AI or recording what was asked, what the AI proposed and what the learner did with it. Teacher-side operations on AI participation are in the task and evidence design registry. Its note records the EAI rubric and promptbook sources.
+
 ## Version metadata
 
 Every live skill, microstructure and intervention registry declares

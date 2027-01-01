@@ -159,6 +159,8 @@ microstructures:
     relations:
     - type: contributes_to
       target: LSK-071
+    - type: contributes_to
+      target: AIS-016
 
   - id: MS-LRI-10
     group: LRI-G4
@@ -205,6 +207,8 @@ microstructures:
       target: LSK-047
     - type: contributes_to
       target: LSK-043
+    - type: contributes_to
+      target: AIS-014
 
   - id: MS-LRI-13
     group: LRI-G4
