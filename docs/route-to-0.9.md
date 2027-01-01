@@ -33,6 +33,7 @@ No new semantics. Each item is done when its indicator reaches the stated value.
 - [ ] **Dutch adapter variants.** Decide whether ADI/IGDI get adapters, and record the decision.
 - [ ] **Philosophy sources.** Replace the note in [`philosophy.md`](philosophy.md) with citations, or remove the lineage paragraph.
 - [x] **Deep-coverage contract.** Deep is a checked status: every deep skill has a complete, usable, positioned and exemplified decomposition (`scripts/deep_contract.py --require` in CI), and every operation is linked to a skill at item level. Indicator: deep skills not meeting the contract = 0 of 37. (E-AI-MODEL/EAI-standard#39) After COV-RES-007 (E-AI-MODEL/EAI-standard#42): 0 of 57. After COV-RES-008 (E-AI-MODEL/EAI-standard#43): 0 of 63. After COV-RES-009 (E-AI-MODEL/EAI-standard#44): 0 of 71.
+- [x] **Teacher skills.** The teacher skills without microstructures have at least partial decomposition. Not in the baseline list: [ADR-0001](decisions/0001-route-to-0.9.md) starts registry depth with learner and AI-interaction skills, and this item records the teacher work that followed. Instruction and modelling registry (COV-RES-008, E-AI-MODEL/EAI-standard#43) and professional reflection registry with new operations in four teacher registries (COV-RES-009, E-AI-MODEL/EAI-standard#44). Teacher skills without microstructures 7 → 0 of 57; 38 deep.
 
 ## 0.7: align with the book and close the known gaps
 
