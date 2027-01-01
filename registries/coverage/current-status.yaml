@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.6.0-candidate
+artifact_version: 0.7.0-candidate
 status: candidate_status
 purpose: Gives the current registry-coverage position after applying resolutions from the initial coverage audit.
   The detailed audit remains an inspectable baseline; this file records the current state after accepted additions
@@ -9,9 +9,9 @@ resolution_log: resolution-log.yaml
 current_summary:
   teacher_professional:
     skill_count: 57
-    deep: 24
-    partial: 26
-    none: 7
+    deep: 30
+    partial: 24
+    none: 3
   learner:
     skill_count: 56
     deep: 33
@@ -22,8 +22,8 @@ current_summary:
     deep: 0
     partial: 23
     none: 1
-  microstructure_registries: 14
-  microstructure_count: 187
+  microstructure_registries: 15
+  microstructure_count: 197
 new_deep_coverage:
 - LSK-040
 - LSK-041
@@ -99,6 +99,8 @@ current_priority_order:
   - TSK-024
   - TSK-025
   - TSK-026
+  progress: Candidate operations adapted from the EAI promptbook, trainer manual and instruction adapters; TSK-020 to
+    TSK-024 and TSK-026 meet the deep-coverage contract after COV-RES-008, and TSK-025 stays partial.
 - priority: 6
   target: learner_knowledge_building_and_orientation
   skills:

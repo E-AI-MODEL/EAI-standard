@@ -1,0 +1,235 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-TEACHER-INSTRUCTION
+  label: instruction_and_modelling
+  actor: teacher_professional
+  primary_skills:
+  - TSK-020
+  - TSK-021
+  - TSK-022
+  - TSK-023
+  - TSK-024
+  - TSK-025
+  description: Candidate operations for explaining, choosing examples and representations, modelling and regulating
+    complexity during instruction, distinguishing the teacher's judgement of fit from AI-generated instructional material.
+  note: >-
+    Adapted, not copied, from earlier EAI material. The EAI promptbook decomposes the teacher's core action in an
+    instruction phase into activating, visualising and checking understanding. Activating is kept as MS-TIM-03 but
+    tied to the thinking the goal requires rather than to curiosity alone. Visualising becomes MS-TIM-05, tied to the
+    feature learners find difficult as in worksheet 8 of the EAI trainer manual; MS-TIM-07 is added because an analogy
+    or model also carries features that do not match the target knowledge. Checking understanding reuses the
+    diagnostic operations MS-TDJ-02, MS-TDJ-03 and MS-TDJ-11 instead of repeating them. The promptbook's division of
+    work for its example (AI generates options, the teacher selects and adapts) describes that case and appears here
+    only as a takeover risk. MS-TIM-01, MS-TIM-04, MS-TIM-06, MS-TIM-08 and MS-TIM-09 follow the instruction elements
+    and displacement risks in the EDI 2.0 and explicit instruction adapters (EDI-P3, EI-F2); MS-TIM-10 follows the
+    multimedia checklist in worksheet 8 of the trainer manual. No EAI source was found for wait time or for checking
+    all learners, so those are not decomposed here.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions adapt earlier EAI material and the repository's instruction adapters. Their
+    exact boundaries have not been independently or empirically validated. No effectiveness, automatic protection or
+    complete skill coverage is claimed.
+groups:
+- id: TIM-G1
+  label: explanation
+- id: TIM-G2
+  label: examples_and_representations
+- id: TIM-G3
+  label: modelling_and_complexity
+microstructures:
+- id: MS-TIM-01
+  group: TIM-G1
+  actor: teacher_professional
+  label: state_focused_explanation
+  description: Give an accurate explanation of the target knowledge that stays focused on the goal and leaves out what
+    does not serve it.
+  ai_takeover_risk: An AI-generated explanation is adopted without checking its accuracy or its focus on this goal.
+  observable_signal: The teacher cannot say which part of the explanation carries the goal, or the explanation
+    contains an error that came from the AI draft.
+  diagnostic_prompt: What must learners understand after this explanation, and which part of it carries that?
+  remediation_hint: Rewrite the explanation around the one idea it must carry and check each statement for accuracy.
+  evidence_types:
+  - EV-08
+  - EV-16
+  relations:
+  - type: contributes_to
+    target: TSK-020
+- id: MS-TIM-02
+  group: TIM-G1
+  actor: teacher_professional
+  label: connect_explanation_to_prior_knowledge
+  description: Link the new content explicitly to what these learners already know, and say what is new or different.
+  ai_takeover_risk: A generic AI explanation assumes prior knowledge the group does not have, or none at all.
+  observable_signal: The explanation starts from zero, or from knowledge the teacher has not checked in this group.
+  diagnostic_prompt: What do these learners already know that this builds on, and where does the new content differ?
+  remediation_hint: Name the prior knowledge the explanation builds on and add one sentence that connects the two.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-020
+- id: MS-TIM-03
+  group: TIM-G1
+  actor: teacher_professional
+  label: pose_question_that_elicits_target_thinking
+  description: Open or interrupt an explanation with a question or problem that makes learners perform the thinking
+    the goal requires, such as recalling, predicting or relating.
+  ai_takeover_risk: An AI-suggested opening question is chosen because it is attractive rather than because it elicits
+    the relevant thinking.
+  observable_signal: The question can be answered by guessing or recall alone, or it is interesting but unrelated to
+    the target thinking.
+  diagnostic_prompt: Which thinking should this question make learners do, and could they answer it without doing
+    that?
+  remediation_hint: Replace the question with one that can only be answered by doing the target thinking.
+  evidence_types:
+  - EV-08
+  - EV-16
+  relations:
+  - type: contributes_to
+    target: TSK-025
+  - type: contributes_to
+    target: TSK-020
+- id: MS-TIM-04
+  group: TIM-G1
+  actor: teacher_professional
+  label: adapt_explanation_to_learner_group
+  description: Adjust wording, level of detail and examples of an explanation to the learners in front of the teacher.
+  ai_takeover_risk: One AI explanation is reused for every group, so its level and wording are not judged for these
+    learners.
+  observable_signal: The explanation uses terms the learners do not know, or stays at a level below the group.
+  diagnostic_prompt: Which words or steps in this explanation would these learners stumble over?
+  remediation_hint: Identify two terms or steps that need adjusting for this group and revise them.
+  evidence_types:
+  - EV-16
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-020
+- id: MS-TIM-05
+  group: TIM-G2
+  actor: teacher_professional
+  label: select_representation_for_target_difficulty
+  description: Choose an example, analogy, model or visual because it makes visible the feature learners find
+    difficult, and mark that feature.
+  ai_takeover_risk: AI offers attractive representations and one is adopted without checking whether it addresses
+    where the learners' thinking goes wrong.
+  observable_signal: The representation decorates the explanation, or the teacher cannot say in a few sentences how it
+    helps the thinking.
+  diagnostic_prompt: Where does the learners' thinking go wrong here, and how does this example or model show the
+    relevant feature?
+  remediation_hint: Start from the difficulty, choose the representation that shows the relevant feature and remove
+    decorative elements.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-022
+- id: MS-TIM-06
+  group: TIM-G2
+  actor: teacher_professional
+  label: select_nonexample_at_concept_boundary
+  description: Choose a contrasting case that looks similar but falls outside the concept, rule or criterion, and
+    state the feature that decides.
+  ai_takeover_risk: AI-generated non-examples are used without checking that they differ in the deciding feature.
+  observable_signal: The non-example differs in many respects at once, so learners cannot see which feature decides.
+  diagnostic_prompt: Which single feature makes this case fall outside the concept?
+  remediation_hint: Choose a non-example that matches the example in all but the deciding feature.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-023
+- id: MS-TIM-07
+  group: TIM-G2
+  actor: teacher_professional
+  label: state_where_representation_misleads
+  description: Identify where an example, analogy or model differs from the target knowledge and tell learners where
+    it stops applying.
+  ai_takeover_risk: An AI-suggested analogy or model is used as it stands, and the features that do not match become
+    new misconceptions.
+  observable_signal: Learners reproduce a feature of the model that is not true of the target knowledge.
+  diagnostic_prompt: Where does this model or analogy differ from the real thing, and have you told learners?
+  remediation_hint: List one way the representation misleads and add it explicitly to the explanation.
+  evidence_types:
+  - EV-08
+  - EV-02
+  relations:
+  - type: contributes_to
+    target: TSK-022
+  - type: contributes_to
+    target: TSK-023
+- id: MS-TIM-08
+  group: TIM-G3
+  actor: teacher_professional
+  label: model_process_with_visible_decisions
+  description: Demonstrate a procedure, strategy or reasoning process while saying aloud which step is taken, which
+    decision is made and why.
+  ai_takeover_risk: An AI worked solution replaces the demonstration, so the decisions and their reasons stay
+    invisible; AI modelling is also taken as evidence that learners can perform the process.
+  observable_signal: The demonstration shows the steps but not the decisions or the reasons behind them.
+  diagnostic_prompt: At which point in this process is a decision made, and how do you make that decision visible?
+  remediation_hint: Model the process again and name the decision and its reason at each step.
+  evidence_types:
+  - EV-16
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: TSK-021
+- id: MS-TIM-09
+  group: TIM-G3
+  actor: teacher_professional
+  label: introduce_content_in_manageable_steps
+  description: Divide new content or a new procedure into steps that these learners can process, and add the next step
+    only when the previous one is understood.
+  ai_takeover_risk: An AI lesson sequence fixes the size and order of steps without reference to how these learners
+    respond.
+  observable_signal: The teacher moves to the next step without evidence that the previous one was understood, or the
+    steps are too large for this group.
+  diagnostic_prompt: How large is each step for these learners, and what tells you it is time for the next one?
+  remediation_hint: Split the largest step and decide what response will show it is understood.
+  evidence_types:
+  - EV-08
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: TSK-024
+- id: MS-TIM-10
+  group: TIM-G3
+  actor: teacher_professional
+  label: remove_information_that_distracts_from_goal
+  description: Leave out decoration, duplicate information and detail that does not serve the goal, so attention goes
+    to what matters.
+  ai_takeover_risk: AI-generated material adds text, images or detail that compete with the target content.
+  observable_signal: The same information is presented twice in different forms, or decoration draws attention away
+    from the core.
+  diagnostic_prompt: What in this material could be removed without losing anything the goal needs?
+  remediation_hint: Remove one decorative or duplicate element and mark the core that learners must notice.
+  evidence_types:
+  - EV-08
+  relations:
+  - type: contributes_to
+    target: TSK-024
+relations:
+- type: contributes_to
+  target: TSK-020
+- type: contributes_to
+  target: TSK-021
+- type: contributes_to
+  target: TSK-022
+- type: contributes_to
+  target: TSK-023
+- type: contributes_to
+  target: TSK-024
+- type: contributes_to
+  target: TSK-025
+boundary_notes:
+- Choosing, adapting and checking instructional material is the teacher operation here; generating options can be
+  delegated where the teacher still judges fit.
+- Checking understanding during instruction reuses the diagnostic registry. Support during practice and fading are in
+  the scaffolding registry.
+- AI modelling of a process is not evidence that learners can perform it.

@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.7.0-candidate
+artifact_version: 0.8.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -139,6 +139,31 @@ resolved:
   - implementations/independent-node/compare.mjs
   effect_on_audit: LSK-001, 004, 005, 010, 011, 012, 013, 014, 015, 017, 029, 030, 031, 032, 033, 050, 051, 052, 054 and
     056 move from partial to deep; all 57 deep skills meet the contract. The microstructure count rises from 183 to 187.
+- id: COV-RES-008
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: Four instruction skills (TSK-020, 022, 023 and 024) had no operation, and TSK-021, 025 and 026 were partial
+    without item-level links.
+  action: Added the teacher instruction and modelling registry with ten operations. The EAI promptbook decomposition of
+    the instruction phase (activating, visualising, checking) was read against the standard - activating tied to target
+    thinking, visualising tied to the learners' difficulty with an added operation for where a representation misleads,
+    checking reused from the diagnostic registry - and the promptbook's division of work for its example was kept as a
+    takeover risk only. Other operations follow the EDI 2.0 and explicit instruction adapters and the multimedia
+    checklist of the EAI trainer manual. Reused MS-TDJ-02, MS-TDJ-03, MS-TDJ-11 and MS-TSF-04. Added a construct-map
+    entry, a conformant and a non-conformant worked example and their listing.
+  files_changed:
+  - registries/microstructures/teacher-instruction-and-modelling.yaml
+  - registries/microstructures/teacher-diagnostic-judgement.yaml
+  - registries/microstructures/teacher-scaffolding-and-feedback.yaml
+  - registries/index.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  - evidence/construct-map.yaml
+  - examples/instruction/
+  - tests/conformance/instruction-cases.yaml
+  - implementations/independent-node/compare.mjs
+  effect_on_audit: TSK-020, 022, 023 and 024 move from none to deep; TSK-021 and TSK-026 from partial to deep; TSK-025
+    stays partial because no EAI source describes wait time. The microstructure count rises from 187 to 197 in fifteen
+    registries.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

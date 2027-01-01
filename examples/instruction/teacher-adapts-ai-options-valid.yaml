@@ -1,0 +1,93 @@
+id: EX-TIM-VALID-001
+standard_version: 0.6.0
+context: >-
+  A geography teacher prepares instruction on why there are seasons for a lower-secondary class. Several learners think
+  seasons are caused by the earth's distance to the sun. The teacher asks an AI system for options for an opening
+  question, a hands-on model and check questions. The teacher chooses and adapts from these options, tells learners
+  where the lamp-and-ball model misleads, models the reasoning aloud and checks understanding with a question that
+  separates the tilt explanation from the distance explanation.
+goal: >-
+  Design and give instruction that makes learners build the relation between the earth's tilt, its orbit and the
+  seasons, fitted to the misconception present in this class.
+process_positions:
+  - id: PP-TIM-INSTRUCTION
+    model: null
+    label: instruction_design_and_delivery
+    source_term: instruction phase with AI-generated options
+    source_element_id: null
+    primary: true
+primary_process_position: PP-TIM-INSTRUCTION
+actors:
+  - actor: teacher_professional
+    core_actions:
+      - id: fit_instruction_to_learners_misconception
+        label: choose adapt and deliver instruction that targets where learners' thinking goes wrong
+        status: confirmed
+        process_position_refs: [PP-TIM-INSTRUCTION]
+        skill_refs: [TSK-020, TSK-021, TSK-022, TSK-025, TSK-026]
+        microstructures:
+          - id: MS-TIM-03
+            label: pose_question_that_elicits_target_thinking
+            human_execution: full
+            ai_actions: [AIA-05]
+            evidence_refs: [E-TIM-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TIM-05
+            label: select_representation_for_target_difficulty
+            human_execution: full
+            ai_actions: [AIA-05]
+            evidence_refs: [E-TIM-01]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TIM-07
+            label: state_where_representation_misleads
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TIM-01, E-TIM-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TIM-08
+            label: model_process_with_visible_decisions
+            human_execution: full
+            ai_actions: [AIA-00]
+            evidence_refs: [E-TIM-02]
+            handback_required: false
+            remediation_ref: null
+          - id: MS-TDJ-02
+            label: elicit_discriminating_response
+            human_execution: full
+            ai_actions: [AIA-05]
+            evidence_refs: [E-TIM-02, E-TIM-03]
+            handback_required: false
+            remediation_ref: null
+claim_type: professional_judgement
+evidence_items:
+  - id: E-TIM-01
+    evidence_type: EV-08
+    source_actor: teacher_professional
+    observation: The lesson plan records which AI options were rejected and why, the misconception the chosen model targets, and where the model does not match the real situation.
+    claim_types: [professional_judgement]
+    independence: independent
+  - id: E-TIM-02
+    evidence_type: EV-16
+    source_actor: external_observer
+    observation: A colleague observes the teacher naming the decision at each step of the reasoning and telling learners that moving the ball closer to the lamp is not what causes the seasons.
+    claim_types: [professional_judgement]
+    independence: independent
+  - id: E-TIM-03
+    evidence_type: EV-02
+    source_actor: teacher_professional
+    observation: The teacher explains why the check question separates the tilt explanation from the distance explanation and what the next step is for each answer.
+    claim_types: [professional_judgement]
+    independence: independent
+human_control:
+  responsible_actor: teacher_professional
+  notes: >-
+    The teacher judges the fit of every AI option to this class and goal, adds the limit of the model and remains
+    responsible for the instruction.
+unknowns: []
+notes: >-
+  AI generating options is not a problem in itself. The claim concerns the teacher's judgement of fit, which is
+  visible in the choices, the stated limit of the model and the check question. The case makes no claim about what
+  learners understood.

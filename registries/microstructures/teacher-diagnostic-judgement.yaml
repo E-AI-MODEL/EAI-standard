@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate
 registry_focus:
   primary_skills: [TSK-030, TSK-031, TSK-032, TSK-033, TSK-034, TSK-035, TSK-036, TSK-055, TSK-056, TSK-057]
@@ -53,6 +53,10 @@ microstructures:
       target: TSK-031
     - type: contributes_to
       target: TSK-034
+    - type: contributes_to
+      target: TSK-025
+    - type: contributes_to
+      target: TSK-026
 
   - id: MS-TDJ-03
     group: TDJ-G2
@@ -69,6 +73,8 @@ microstructures:
       target: TSK-030
     - type: contributes_to
       target: TSK-031
+    - type: contributes_to
+      target: TSK-026
 
   - id: MS-TDJ-04
     group: TDJ-G2
@@ -197,6 +203,8 @@ microstructures:
     relations:
     - type: contributes_to
       target: TSK-055
+    - type: contributes_to
+      target: TSK-026
 
   - id: MS-TDJ-12
     group: TDJ-G4

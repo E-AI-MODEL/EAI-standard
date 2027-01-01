@@ -258,7 +258,7 @@ The models are deliberately not merged. The family index in [`adapters/direct-ex
 
 ## Human action and microstructures
 
-In addition to broad teacher/professional and learner skills, fourteen microstructure registries decompose skills into smaller human operations.
+In addition to broad teacher/professional and learner skills, fifteen microstructure registries decompose skills into smaller human operations.
 
 Registries whose skills meet the deep-coverage contract:
 
@@ -266,6 +266,7 @@ Registries whose skills meet the deep-coverage contract:
 - professional diagnosis and interpretation of learner evidence;
 - scaffolding, feedback and fading support;
 - pedagogical and relational professional judgement;
+- instruction and modelling: explaining, choosing examples and representations, modelling and regulating complexity;
 - retrieval, independent reperformance, retention and transfer;
 - learner self-regulation and metacognition;
 - learner orientation and knowledge building;

@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate
 
 purpose: >-
@@ -194,6 +194,15 @@ registry_families:
       - {claim: CLM-011, relation: boundary_support}
     note: >-
       Assessment-literacy research treats judging whether AI fits a task, verifying AI output and attributing AI contribution as distinguishable capabilities, which directly supports separating these operations. Human work shifting toward verification and integration is consistent with the checking and correcting operations. General familiarity with AI does not show these operations. The individual operations adapt the EAI rubrics and promptbook and are not validated as measurement constructs.
+
+  teacher_instruction_and_modelling:
+    registry: ../registries/microstructures/teacher-instruction-and-modelling.yaml
+    evidence:
+      - {claim: CLM-008, relation: direct_support}
+      - {claim: CLM-015, relation: conceptual_alignment}
+      - {claim: CLM-012, relation: boundary_support}
+    note: >-
+      Teacher-AI research supports distinguishing the teacher's pedagogical judgement from AI-generated recommendations and nominal approval, which directly supports separating judging the fit of an explanation, example or model from adopting AI-generated instructional material. The individual operations adapt the EAI promptbook, the EAI trainer manual and the repository's instruction adapters; they are not validated as measurement constructs.
 
 methodological_rule: >-
   A construct may be scientifically aligned without being empirically validated as an EAI measurement construct. This file must preserve that distinction explicitly.
