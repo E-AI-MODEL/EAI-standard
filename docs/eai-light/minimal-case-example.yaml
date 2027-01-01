@@ -25,9 +25,9 @@ actors:
         process_position_refs: [PP-01]
         microstructures:
           - id: LOCAL-MS-01
-            label: gives a hint without giving the rule or the answer
-            human_execution: full
-            ai_actions: [AIA-03]   # give_hint — support family, not performance
+            label: take the discriminating step of applying the rule to the problem
+            human_execution: full   # the tutor's hint leaves this step to the learner
+            ai_actions: [AIA-03]    # give_hint — support family, not performance
             evidence_refs: []
 claim_type: none
 notes: >-

@@ -16,7 +16,7 @@ A teacher can produce a valid, machine-checkable EAI case in about five minutes,
 2. **Goal** — what should the human be doing here, and why does it matter? (goal)
 3. **Where** — at what point in which process or model? (process position)
 4. **Core action** — which human action must stay genuinely human here? (core action, broad level)
-5. **AI action** — what does AI actually do? (one or more AIA codes)
+5. **AI action and human share** — what does AI actually do (one or more AIA codes), and how much of the relevant operation does the human still perform? (`human_execution`; leave `unknown` until this is known)
 6. **Claim** — if anyone claims the learner/staff member mastered something: which claim type, and is there evidence for *that* claim? (claim_type; default `none`)
 
 Everything else stays out. The result is schema-valid, runs through the reference validator under CP-01, and can later be grown into a deeper case **without rewriting**: the six fields remain exactly where they are.

@@ -26,15 +26,19 @@ actors:
           usability of two sources for a historical question".>
         status: confirmed        # confirmed | candidate | unknown
         process_position_refs: [PP-01]
-        # AI action is recorded through exactly ONE broad microstructure.
+        # One broad microstructure: the HUMAN operation inside the core action
+        # that the AI contribution relates to. The label names what the human
+        # does; what AI does is recorded only through ai_actions.
         # Use LOCAL-MS-* (case-local, no registry lookup) at Light level.
         microstructures:
           - id: LOCAL-MS-01
             label: >-
-              <What AI actually does within this action, in plain words,
-              e.g. "gives a hint without giving the rule or answer".>
-            human_execution: full   # none | partial | full | unknown
-            ai_actions: [<AIA-xx>]  # e.g. [AIA-03] (give_hint)
+              <The human operation within this action that AI's contribution
+              touches, e.g. "take the discriminating step of applying the rule".>
+            human_execution: unknown  # none | partial | full | unknown
+                                      # keep unknown until the teacher has said how
+                                      # much of this operation the human performs
+            ai_actions: [<AIA-xx>]    # what AI does, e.g. [AIA-03] (give_hint)
             evidence_refs: []
 claim_type: none                 # default. Use another value ONLY if you record a
                                  # claim AND matching evidence; see README.
