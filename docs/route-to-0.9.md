@@ -23,9 +23,9 @@ Baseline, measured on 2027-01-01 at 0.6.0:
 
 No new semantics. Each item is done when its indicator reaches the stated value.
 
-- [x] **Test coverage per rule.** Every rule is targeted by at least one test case (a machine fixture for the rule, or a case that expects one of its diagnostics), or `tests/` records why automatic testing is not possible (human review). Indicator: rules without a test case = 0.
-- [x] **Test coverage per diagnostic code.** Same standard for every diagnostic code. Indicator: diagnostic codes without a test case = 0.
-- [x] **CI guard for coverage.** CI fails when a new rule or diagnostic code lacks a test case or a recorded reason.
+- [x] **Test coverage per rule.** Every rule is targeted by at least one test case (a machine fixture for the rule, or a case that expects one of its diagnostics), or `tests/` records why automatic testing is not possible (human review). Indicator: rules without a test case = 0. (E-AI-MODEL/EAI-standard#36)
+- [x] **Test coverage per diagnostic code.** Same standard for every diagnostic code. Indicator: diagnostic codes without a test case = 0. (E-AI-MODEL/EAI-standard#36)
+- [x] **CI guard for coverage.** CI fails when a new rule or diagnostic code lacks a test case or a recorded reason. (E-AI-MODEL/EAI-standard#36)
 - [ ] **Dictionary links.** Every EAI-specific term links to a canonical definition, identifier, rule or profile, or is marked as deliberately descriptive. Indicator: terms without a standard link = 0.
 - [ ] **Dictionary link kinds.** `eai_refs` can point to rules, diagnostics and profiles, not only definitions and identifiers.
 - [ ] **Learner skills.** The 20 learner skills without microstructures have at least partial decomposition.
