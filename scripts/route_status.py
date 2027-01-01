@@ -26,12 +26,26 @@ def load(path: str):
     return yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
 
 
-def text_under(folder: str) -> str:
-    return "\n".join(
-        p.read_text(encoding="utf-8", errors="ignore")
-        for p in sorted((ROOT / folder).rglob("*"))
-        if p.is_file()
-    )
+def tested_targets() -> tuple[set[str], set[str]]:
+    """Return the rules and diagnostic codes that test cases explicitly target.
+
+    A diagnostic counts when a case or machine fixture expects it. A rule
+    counts when a machine fixture names it as its rule, or when a case expects
+    a diagnostic whose canonical ``related_rule`` is that rule. An identifier
+    that merely appears elsewhere in a fixture (for example as a protection
+    basis) does not count.
+    """
+    diagnostics: set[str] = set()
+    rules: set[str] = set()
+    for path in sorted((ROOT / "tests/conformance").glob("*-cases.yaml")):
+        for case in load(str(path.relative_to(ROOT)))["cases"]:
+            diagnostics.update(case.get("expected_diagnostics") or [])
+    for fixture in load("tests/conformance/machine-rule-fixtures.yaml")["fixtures"]:
+        rules.add(fixture["rule"])
+        diagnostics.update(fixture["expected"].get("diagnostics") or [])
+    related = {d["code"]: d.get("related_rule") for d in load("standard/diagnostics.yaml")["diagnostics"]}
+    rules.update(related[d] for d in diagnostics if related.get(d))
+    return rules, diagnostics
 
 
 def ids(path: str, prefix: str, digits: int = 3) -> list[str]:
@@ -40,7 +54,7 @@ def ids(path: str, prefix: str, digits: int = 3) -> list[str]:
 
 
 def measure() -> dict:
-    tests = text_under("tests")
+    tested_rules, tested_diagnostics = tested_targets()
     rules = ids("standard/rules.yaml", "EAI-R")
     diagnostics = ids("standard/diagnostics.yaml", "EAI-D")
     executability = load("standard/rule-executability.yaml")["rules"]
@@ -63,12 +77,12 @@ def measure() -> dict:
 
     return {
         "rules_without_test_case": {
-            "open": [r for r in rules if r not in tests],
+            "open": [r for r in rules if r not in tested_rules],
             "total": len(rules),
-            "by_class": dict(Counter(executability[r] for r in rules if r not in tests)),
+            "by_class": dict(Counter(executability[r] for r in rules if r not in tested_rules)),
         },
         "diagnostics_without_test_case": {
-            "open": [d for d in diagnostics if d not in tests],
+            "open": [d for d in diagnostics if d not in tested_diagnostics],
             "total": len(diagnostics),
         },
         "skills_by_microstructure_depth": {

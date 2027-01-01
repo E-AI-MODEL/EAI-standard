@@ -11,7 +11,7 @@ positioning (0.8) and open maintenance (0.9). A measurement of the repository
 with the current EAI book, *De ruimte om te leren* (Hans Visser, v37), showed
 work that should be finished before outside parties test the standard:
 
-- 27 of 38 rules and 21 of 34 diagnostic codes occur in no test case;
+- 24 of 38 rules and 21 of 34 diagnostic codes are targeted by no test case;
 - 41 of 137 skills have no microstructure decomposition and 59 are partial;
 - 15 of 30 EAI-specific dictionary terms are not linked to any canonical artifact;
 - the positive decision criteria cover 10 of 26 AI actions;

@@ -13,7 +13,7 @@ Baseline, measured on 2027-01-01 at 0.6.0:
 
 | Indicator | Open |
 |---|---|
-| Rules without a test case | 27 of 38 |
+| Rules without a test case | 24 of 38 |
 | Diagnostic codes without a test case | 21 of 34 |
 | Skills without microstructures | 41 of 137 (partial 59, deep 37) |
 | EAI-specific terms without a standard link | 15 of 30 |
@@ -23,7 +23,7 @@ Baseline, measured on 2027-01-01 at 0.6.0:
 
 No new semantics. Each item is done when its indicator reaches the stated value.
 
-- [ ] **Test coverage per rule.** Every rule occurs in at least one test case, or `tests/` records why automatic testing is not possible (human review). Indicator: rules without a test case = 0.
+- [ ] **Test coverage per rule.** Every rule is targeted by at least one test case (a machine fixture for the rule, or a case that expects one of its diagnostics), or `tests/` records why automatic testing is not possible (human review). Indicator: rules without a test case = 0.
 - [ ] **Test coverage per diagnostic code.** Same standard for every diagnostic code. Indicator: diagnostic codes without a test case = 0.
 - [ ] **CI guard for coverage.** CI fails when a new rule or diagnostic code lacks a test case or a recorded reason.
 - [ ] **Dictionary links.** Every EAI-specific term links to a canonical definition, identifier, rule or profile, or is marked as deliberately descriptive. Indicator: terms without a standard link = 0.
