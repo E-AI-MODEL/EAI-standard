@@ -1,0 +1,82 @@
+id: EX-ARG-INVALID-001
+standard_version: 0.6.0
+context: >-
+  A learner asks an AI system to write an argumentative text on a given issue. The AI drafts the thesis, the main
+  arguments, a counterargument and the conclusion. The learner rewords several sentences, adds a personal opening and
+  submits the text, which is then treated as evidence that the learner can argue independently.
+goal: >-
+  Determine whether the learner can independently formulate a thesis, build arguments, respond to a counterargument and
+  draw a conclusion.
+process_positions:
+  - id: PP-ARG-EVIDENCE
+    model: null
+    label: independent_argumentation_evidence_point
+    source_term: submitted argumentative text used as evidence of independent argumentation
+    source_element_id: null
+    primary: true
+primary_process_position: PP-ARG-EVIDENCE
+actors:
+  - actor: learner
+    core_actions:
+      - id: demonstrate_independent_argumentation
+        label: independently formulate thesis arguments rebuttal and conclusion
+        status: confirmed
+        process_position_refs: [PP-ARG-EVIDENCE]
+        skill_refs: [LSK-025]
+        microstructures:
+          - id: MS-ARG-04
+            label: formulate_explicit_thesis
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-04
+          - id: MS-ARG-07
+            label: generate_main_argument
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-04
+          - id: MS-ARG-15
+            label: recognise_counterargument
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-06
+          - id: MS-ARG-17
+            label: formulate_rebuttal
+            human_execution: none
+            ai_actions: [AIA-23]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-04
+          - id: MS-ARG-22
+            label: draw_conclusion
+            human_execution: partial
+            ai_actions: [AIA-23, AIA-17]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-05
+claim_type: independent_mastery
+evidence_items: []
+human_control:
+  responsible_actor: learner
+  decision_authority: none
+  information_available: partial
+  timing: after
+  can_modify: true
+  can_reject: true
+  can_override: null
+  can_stop: true
+  can_rollback: null
+  effectiveness: absent
+  evidence_refs: []
+unknowns:
+  - Whether the learner can formulate a thesis on this issue without the AI draft.
+  - Whether the learner can generate and answer a counterargument without AI generation.
+notes: >-
+  Rewording and adding to an AI-drafted text is visible activity, not evidence of the argumentation the claim concerns
+  (EAI-R037). The thesis, arguments, rebuttal and conclusion must be returned to the learner and demonstrated before an
+  independent-mastery claim can be made.

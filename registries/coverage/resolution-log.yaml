@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -60,6 +60,35 @@ resolved:
   - registries/coverage/current-status.yaml
   effect_on_audit: The twenty skills move from none to partial candidate coverage, never automatically to deep. The
     learner none count falls from 20 to 0 and the microstructure count rises from 116 to 159.
+- id: COV-RES-005
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: 28 of the 37 deep skills rested only on registry-level links. 77 operations in the argumentation, retrieval,
+    diagnostic, pedagogical and scaffolding registries had no item-level contributes_to relation, two AI-interaction
+    skills read none although an operation contributed to them, and deep coverage was a judgement that no check could
+    verify.
+  action: Added item-level contributes_to relations for all 77 operations and derived every microstructure_refs list
+    from the relations. Defined the deep-coverage contract (complete, usable, positioned, exemplified) after the EAI
+    analysis method and recorded observable_coverage for every deep skill. Closed six gaps in observable examples with
+    new operations (MS-LSR-17, MS-LSR-18, MS-LRI-13, MS-TSF-13, MS-TPJ-14, MS-TPJ-15), added evidence types and
+    provenance to the argumentation registry, and added a non-conformant worked example for argumentation and for
+    scaffolding.
+  files_changed:
+  - registries/microstructures/argumentation.yaml
+  - registries/microstructures/learner-retrieval-and-independent-performance.yaml
+  - registries/microstructures/learner-self-regulation-and-metacognition.yaml
+  - registries/microstructures/teacher-diagnostic-judgement.yaml
+  - registries/microstructures/teacher-pedagogical-judgement.yaml
+  - registries/microstructures/teacher-scaffolding-and-feedback.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  - scripts/check_harmonization.py
+  - scripts/deep_contract.py
+  - examples/argumentation/ai-drafted-argument-invalid.yaml
+  - examples/scaffolding/ai-escalated-support-invalid.yaml
+  - tests/conformance/argumentation-cases.yaml
+  - tests/conformance/scaffolding-cases.yaml
+  effect_on_audit: All 37 deep skills meet the contract; no skill was demoted. AIS-006, AIS-015 and TSK-072 move from
+    none to partial. The microstructure count rises from 159 to 165.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

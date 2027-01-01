@@ -32,6 +32,9 @@ microstructures:
     diagnostic_prompt: What do you need to hear or observe directly from the learner before interpreting the situation?
     remediation_hint: Return to direct human interaction and collect the learner's own account before making the consequential judgement.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-060
 
   - id: MS-TPJ-02
     group: TPJ-G1
@@ -43,6 +46,9 @@ microstructures:
     diagnostic_prompt: What is the learner trying to tell you before you decide what should happen next?
     remediation_hint: Pause solution generation and reconstruct the learner's account in neutral terms first.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-061
 
   - id: MS-TPJ-03
     group: TPJ-G1
@@ -54,6 +60,13 @@ microstructures:
     diagnostic_prompt: Which part comes directly from the learner, and which part is your interpretation?
     remediation_hint: Rewrite the account using separate fields for learner statement, observation and interpretation.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-066
+    - type: contributes_to
+      target: TSK-061
+    - type: contributes_to
+      target: TSK-063
 
   - id: MS-TPJ-04
     group: TPJ-G2
@@ -65,6 +78,17 @@ microstructures:
     diagnostic_prompt: How have you checked that your interpretation matches the learner's intended meaning?
     remediation_hint: Reflect the interpretation back to the learner and invite correction or elaboration.
     evidence_types: [EV-02, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-061
+    - type: contributes_to
+      target: TSK-071
+    - type: contributes_to
+      target: TSK-062
+    - type: contributes_to
+      target: TSK-063
+    - type: contributes_to
+      target: TSK-066
 
   - id: MS-TPJ-05
     group: TPJ-G2
@@ -76,6 +100,13 @@ microstructures:
     diagnostic_prompt: Which contextual information is relevant now, and which assumptions are you importing from earlier situations?
     remediation_hint: Identify current evidence separately from historical context and test whether the latter is still applicable.
     evidence_types: [EV-02, EV-08, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-066
+    - type: contributes_to
+      target: TSK-081
+    - type: contributes_to
+      target: TSK-062
 
   - id: MS-TPJ-06
     group: TPJ-G2
@@ -87,6 +118,9 @@ microstructures:
     diagnostic_prompt: What makes you think this is how the learner sees the situation?
     remediation_hint: Ask the learner to confirm, reject or refine the proposed perspective before using it in a decision.
     evidence_types: [EV-02, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-063
 
   - id: MS-TPJ-07
     group: TPJ-G2
@@ -98,6 +132,13 @@ microstructures:
     diagnostic_prompt: What do you still not know, and could that change what you decide to do?
     remediation_hint: Record the uncertainty and obtain the smallest additional human information needed before a consequential decision.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-057
+    - type: contributes_to
+      target: TSK-062
+    - type: contributes_to
+      target: TSK-067
 
   - id: MS-TPJ-08
     group: TPJ-G3
@@ -109,6 +150,11 @@ microstructures:
     diagnostic_prompt: Which educational and relational considerations matter here, and where do they conflict?
     remediation_hint: Reconstruct the decision using all material considerations before comparing it with the AI proposal.
     evidence_types: [EV-05, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-067
+    - type: contributes_to
+      target: TSK-055
 
   - id: MS-TPJ-09
     group: TPJ-G3
@@ -120,6 +166,11 @@ microstructures:
     diagnostic_prompt: Where is the learner's own perspective represented in the decision?
     remediation_hint: Add the learner's confirmed account separately from the professional judgement.
     evidence_types: [EV-08, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-064
+    - type: contributes_to
+      target: TSK-063
 
   - id: MS-TPJ-10
     group: TPJ-G3
@@ -131,6 +182,11 @@ microstructures:
     diagnostic_prompt: What is the least intrusive professional response that adequately addresses the current situation?
     remediation_hint: Compare available options against necessity, proportionality and uncertainty before deciding.
     evidence_types: [EV-05, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-068
+    - type: contributes_to
+      target: TSK-055
 
   - id: MS-TPJ-11
     group: TPJ-G3
@@ -142,6 +198,15 @@ microstructures:
     diagnostic_prompt: If the AI recommendation disappeared, how would you justify this decision from the learner interaction and context?
     remediation_hint: Reconstruct the rationale from direct evidence before reviewing the AI-generated rationale.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-056
+    - type: contributes_to
+      target: TSK-073
+    - type: contributes_to
+      target: TSK-055
+    - type: contributes_to
+      target: TSK-067
 
   - id: MS-TPJ-12
     group: TPJ-G4
@@ -153,6 +218,13 @@ microstructures:
     diagnostic_prompt: How will you communicate the decision so the learner can understand and respond to it?
     remediation_hint: Adapt the wording and interaction to the learner, then verify understanding directly.
     evidence_types: [EV-01, EV-02]
+    relations:
+    - type: contributes_to
+      target: TSK-071
+    - type: contributes_to
+      target: TSK-060
+    - type: contributes_to
+      target: TSK-064
 
   - id: MS-TPJ-13
     group: TPJ-G4
@@ -164,6 +236,40 @@ microstructures:
     diagnostic_prompt: What changed for the learner after the action, and what remains unresolved?
     remediation_hint: Re-engage with the learner and collect follow-up evidence before closing the professional judgement cycle.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-080
+    - type: contributes_to
+      target: TSK-062
+    - type: contributes_to
+      target: TSK-060
+
+  - id: MS-TPJ-14
+    group: TPJ-G4
+    actor: teacher_professional
+    label: offer_bounded_choice
+    description: Offer the learner a real choice within stated boundaries where the situation and the learning goal allow it.
+    ai_takeover_risk: AI personalises options or routes automatically, so the learner's choice is replaced by a system recommendation.
+    observable_signal: The learner is presented with one recommended option, or with choices that do not change anything that matters to them.
+    diagnostic_prompt: Which decision could the learner make here, and within which boundaries?
+    remediation_hint: Identify one decision that can return to the learner, state its boundary and record the learner's choice.
+    evidence_types: [EV-08, EV-16]
+    relations:
+      - {type: contributes_to, target: TSK-064}
+
+  - id: MS-TPJ-15
+    group: TPJ-G4
+    actor: teacher_professional
+    label: assign_follow_up_responsibility
+    description: Make explicit who will carry out each follow-up action, by when, and who checks whether it happened.
+    ai_takeover_risk: AI drafts an action list that no person owns, so the follow-up looks settled without a responsible human.
+    observable_signal: A follow-up plan exists but nobody can say who acts next or who checks the result.
+    diagnostic_prompt: Who will do what next, and who checks that it happened?
+    remediation_hint: Assign each follow-up action to a named role with a moment to check it, and confirm this with those involved.
+    evidence_types: [EV-08, EV-09]
+    relations:
+      - {type: contributes_to, target: TSK-068}
+      - {type: contributes_to, target: TSK-072}
 
 relations:
   - type: contributes_to

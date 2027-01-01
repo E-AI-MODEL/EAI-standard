@@ -1,0 +1,21 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/scaffolding/ai-escalated-support-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D009
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      A professional judgement that support can be faded is recorded although AI selected and escalated the support,
+      no human inspected the learner's responses and reperformance with less support was not checked. The teacher's
+      approval is nominal, the evidence does not match the claim and the target operation was not handed back.
+
+notes:
+  - The conformant counterpart for this registry is examples/edi-2.0/guided-practice-valid.yaml in edi-2.0-cases.yaml.
+  - These cases exercise the scaffolding registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).

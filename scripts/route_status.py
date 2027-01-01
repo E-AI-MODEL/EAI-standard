@@ -10,6 +10,9 @@ quote the figures in the pull request.
     python scripts/route_status.py --require-test-coverage
                                               # exit 1 if a rule or diagnostic
                                               # has no test case or recorded reason
+
+Deep coverage is checked separately by ``scripts/deep_contract.py``; this
+script reports how many deep skills meet that contract.
 """
 
 from __future__ import annotations
@@ -22,6 +25,8 @@ from collections import Counter
 from pathlib import Path
 
 import yaml
+
+from deep_contract import context as deep_context, deep_gaps
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +79,7 @@ def measure() -> dict:
 
     skill_items = load("registries/coverage/skill-status.yaml")["skills"]
     skill_depth = Counter(item["coverage"] for item in skill_items)
+    deep_failing = sorted(deep_gaps(deep_context()))
 
     dictionary = load("dictionary/terms.yaml")["entries"]
     eai_specific = [e for e in dictionary if e.get("label") != "common_term"]
@@ -103,6 +109,7 @@ def measure() -> dict:
             "partial": skill_depth.get("partial", 0),
             "none": skill_depth.get("none", 0),
             "total": len(skill_items),
+            "deep_not_meeting_contract": deep_failing,
         },
         "eai_terms_without_standard_link": {"open": unlinked, "total": len(eai_specific)},
         "ai_actions_without_positive_criterion": {
@@ -118,6 +125,7 @@ def markdown(m: dict) -> str:
         ("Rules without a test case", f"{len(r['open'])} of {r['total']}"),
         ("Diagnostic codes without a test case", f"{len(d['open'])} of {d['total']}"),
         ("Skills without microstructures", f"{s['none']} of {s['total']} (partial {s['partial']}, deep {s['deep']})"),
+        ("Deep skills not meeting the deep contract", f"{len(s['deep_not_meeting_contract'])} of {s['deep']}"),
         ("EAI-specific terms without a standard link", f"{len(t['open'])} of {t['total']}"),
         ("AI actions without a positive criterion", f"{len(a['open'])} of {a['total']}"),
     ]
