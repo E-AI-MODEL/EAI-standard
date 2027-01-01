@@ -19,6 +19,7 @@ independent implementation gate remain 0.6 work.
 File names carry no numbers; the reading order is defined here.
 
 1. [`overview.md`](overview.md) — what the standard is for.
+   - [`philosophy.md`](philosophy.md) — the design position behind the standard and what it deliberately does not provide (non-normative).
 2. [`scope.md`](scope.md) — what is inside and outside scope.
 3. [`core-concepts.md`](core-concepts.md) — core human action, microstructures, AI action, evidence and protection.
 4. [`conformance.md`](conformance.md) — conformance profiles, information state and diagnostics.
@@ -46,6 +47,7 @@ The original proposal is preserved for change provenance; the public-interface m
 - [`conformance-suite.md`](conformance-suite.md) — the executable machine fixtures, broader review requirements and 0.6 release gate.
 - [`validator-core-contract.md`](validator-core-contract.md) — framework-agnostic contract and boundaries of the candidate implementation.
 - [`independent-conformance-0.6.md`](independent-conformance-0.6.md) — scoped implementation comparison and REST integration evidence for 0.6.0.
+- [`eai-light/`](eai-light/README.md) — the CP-01 entry route: six questions, a minimal case template and a worked example (non-normative).
 - [`implementation-guide.md`](implementation-guide.md) — how to build an independent validator or tool: profiles, loading the standard, processing order, results, testing against the fixtures and the 0.6 exchange trial.
 - [`migration-0.5-to-0.5.1.md`](migration-0.5-to-0.5.1.md) — current contract changes and preservation of released snapshots.
 - [`migration-0.3-to-0.4.md`](migration-0.3-to-0.4.md) — migration of conformance serialization, diagnostics and version metadata.

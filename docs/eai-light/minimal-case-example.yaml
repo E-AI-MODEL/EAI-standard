@@ -1,0 +1,36 @@
+# EAI Light worked example — guided practice with a hint-giving AI tutor
+# Schema-valid against schemas/case.schema.json (validated with jsonschema Draft 2020-12).
+id: EX-LIGHT-001
+standard_version: "0.6.0"
+context: >-
+  During guided practice in a lower-secondary mathematics lesson, a learner
+  works through multi-step percentage problems. An AI tutor is available and
+  responds to questions with a hint, without giving the rule or the answer.
+goal: >-
+  The learner retrieves and applies the percentage rule personally, so that
+  independent problem-solving is practised rather than demonstrated by the tool.
+process_positions:
+  - id: PP-01
+    label: guided_practice
+    model: edi-2.0
+    primary: true
+actors:
+  - actor: learner
+    core_actions:
+      - id: CHA-001
+        label: >-
+          apply the percentage rule to a multi-step problem without being given
+          the rule or the answer
+        status: confirmed
+        process_position_refs: [PP-01]
+        microstructures:
+          - id: LOCAL-MS-01
+            label: gives a hint without giving the rule or the answer
+            human_execution: full
+            ai_actions: [AIA-03]   # give_hint — support family, not performance
+            evidence_refs: []
+claim_type: none
+notes: >-
+  EAI Light case: no mastery, retention or transfer claim is recorded, so no
+  evidence items are supplied. An AI answer that gave the rule outright would
+  be AIA-10/AIA-11 and would change the allocation analysis.

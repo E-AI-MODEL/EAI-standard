@@ -1,0 +1,46 @@
+# EAI Light minimal case template (CP-01, broad action level)
+# Once the <...> placeholders are filled in, schema-valid against
+# schemas/case.schema.json (standard_version 0.6.0). With placeholders it is not.
+# Copy this file, replace the <...> placeholders, keep the structure.
+# Everything not shown here is OPTIONAL at this level — leave it out.
+id: <stable-local-id>            # your own identifier, e.g. CASE-2027-001
+standard_version: "0.6.0"        # fixed
+context: >-
+  <Concrete situation, one to three sentences: who, where, when, what is happening.
+  Specific enough that a colleague understands why this situation matters.>
+goal: >-
+  <Intended human outcome: what should the learner/professional be doing here,
+  and why? Distinct from "producing a product".>
+process_positions:
+  - id: PP-01
+    label: <phase-or-stage>      # use YOUR model's terminology, e.g. guided_practice
+    model: <your-model-or-null>  # e.g. edi-2.0, formatieve-toetscyclus, or null
+    primary: true
+actors:
+  - actor: <learner|teacher_professional|multiple_humans>
+    core_actions:
+      - id: <CHA-local-id>       # e.g. CHA-001
+        label: >-
+          <The human action that must stay genuinely human here, in one precise
+          sentence. Verb + object + contextual precision. E.g. "weigh the
+          usability of two sources for a historical question".>
+        status: confirmed        # confirmed | candidate | unknown
+        process_position_refs: [PP-01]
+        # AI action is recorded through exactly ONE broad microstructure.
+        # Use LOCAL-MS-* (case-local, no registry lookup) at Light level.
+        microstructures:
+          - id: LOCAL-MS-01
+            label: >-
+              <What AI actually does within this action, in plain words,
+              e.g. "gives a hint without giving the rule or answer".>
+            human_execution: full   # none | partial | full | unknown
+            ai_actions: [<AIA-xx>]  # e.g. [AIA-03] (give_hint)
+            evidence_refs: []
+claim_type: none                 # default. Use another value ONLY if you record a
+                                 # claim AND matching evidence; see README.
+notes: >-
+  <Optional: one sentence on what you deliberately did not record.>
+# Deliberately omitted at Light level (all optional in the schema):
+#   concept_meanings, evidence_items, human_control, unknowns, extensions,
+#   handback, remediation, and any further or registry (MS-*) microstructures.
+# The one LOCAL-MS-01 entry above is kept only to record what AI does.
