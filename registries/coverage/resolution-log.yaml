@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.3.0-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -42,6 +42,24 @@ resolved:
   - scripts/check_harmonization.py
   effect_on_audit: The initial audit remains unchanged. New links move previously uncovered skills to partial, never
     automatically to deep.
+- id: COV-RES-004
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: Twenty learner skills in orientation, knowledge building, creation, social interaction and collaboration
+    had no operation-level decomposition, although earlier EAI material already described core actions and their
+    constituent micro-skills.
+  action: Added three learner registries with 43 candidate operations. Operation names adapt the microvaardigheden
+    per kernhandeling in E-AI-MODEL/office-prompt-architect-eai and the learner core learning actions,
+    microdescriptors and AI takeover risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie.
+    Organisation-only micro-skills, scores, score bands and task-density norms were not adopted.
+  files_changed:
+  - registries/microstructures/learner-orientation-and-knowledge-building.yaml
+  - registries/microstructures/learner-creation-and-production.yaml
+  - registries/microstructures/learner-social-interaction-and-collaboration.yaml
+  - registries/index.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  effect_on_audit: The twenty skills move from none to partial candidate coverage, never automatically to deep. The
+    learner none count falls from 20 to 0 and the microstructure count rises from 116 to 159.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

@@ -19,12 +19,25 @@ current candidate. Artifact revisions are independent from standard versions.
 | Skill inventory | Skills | Deep candidate coverage | Partial | No sufficient decomposition |
 |---|---:|---:|---:|---:|
 | Teacher/professional | 57 | 24 | 25 | 8 |
-| Learner | 56 | 13 | 23 | 20 |
+| Learner | 56 | 13 | 43 | 0 |
 | Cross-cutting AI interaction | 24 | 0 | 11 | 13 |
 
-Ten microstructure registries contain 116 operations. The 23 added operations
-address four documented allocation/evidence gaps: assessment judgement,
-reasoning/problem solving, task design and inquiry/source evaluation.
+Thirteen microstructure registries contain 159 operations. The 23 operations
+added in COV-RES-003 address four documented allocation/evidence gaps:
+assessment judgement, reasoning/problem solving, task design and
+inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the
+twenty learner skills that had no decomposition: orientation and knowledge
+building, creation and production, and social interaction and collaboration.
+
+COV-RES-004 reuses earlier EAI material instead of inventing new operations.
+Operation names adapt the micro-skills listed per core action in
+`office-prompt-architect-eai` and the learner core learning actions,
+microdescriptors and AI takeover risks of the E_AI 5.6 task-density matrix in
+`eai-model-5-serie`. Micro-skills that concern project organisation rather
+than a learner operation, and all scores, score bands and task-density norms,
+were left out. Subject-specific microsteps, such as the curriculum nodes in
+`eai-classroom` and `education-knowledge-framework`, belong in context profiles
+or case-local operations rather than in these general registries.
 
 New links are partial. They are not promoted to deep coverage merely because a
 file or link exists. Earlier deep judgements remain candidate development
@@ -44,11 +57,11 @@ Argumentation is not a substitute for all reasoning. A generic choice operation
 is not treated as ethical reasoning. AI-interaction skills reuse human operations
 where possible rather than acquiring a parallel tree by default.
 
-The initial priorities remain relevant for review. The four added domains have
-candidate operations, not a claim of exhaustive coverage. Instruction/modelling,
-knowledge building, creation, collaboration and professional reflection retain
-their existing partial or uncovered status unless an actual mapping supports an
-update.
+The initial priorities remain relevant for review. The added domains have
+candidate operations, not a claim of exhaustive coverage. Teacher
+instruction/modelling, professional reflection and the cross-cutting
+AI-interaction skills retain their existing partial or uncovered status unless
+an actual mapping supports an update.
 
 ## Executable consistency checks
 
