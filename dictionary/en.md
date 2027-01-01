@@ -113,6 +113,8 @@ The human process in which learning actually happens: searching, choosing, tryin
 
 Related: [Core Learning Action](#core_learning_action) · [Meaning-Making vs Addition](#meaning_making_vs_addition) · [Question Emergence](#question_emergence) · [Process Evidence](#process_evidence)
 
+EAI references: `core_learning_action`
+
 <a id="action"></a>
 ### Action · *Handeling*
 
@@ -173,6 +175,8 @@ A gradual shift in which the focus, intent or distribution of action within a ta
 **Practical use.** Compare the intended and actual division of work at several moments in the activity.
 
 Related: [Task Density](#task_density) · [Cognitive Displacement](#cognitive_displacement) · [Didactic Distortion](#didactic_distortion)
+
+EAI references: `task_density`, `allocation`
 
 <a id="ai_support"></a>
 ### AI Support · *AI-ondersteuning*
@@ -287,6 +291,8 @@ The shifting of relevant cognitive or learning actions from the learner to the A
 **Practical use.** Identify the core learning action first, then check who actually performs it.
 
 Related: [Task Density](#task_density) · [Reverse Scaffolding](#reverse_scaffolding) · [Oversupport](#oversupport)
+
+EAI references: `allocation`, `support_replacement_boundary`, `AIA-10`, `AIA-11`
 
 <a id="cognitive_offloading"></a>
 ### Cognitive Offloading · *Cognitieve uitbesteding*
@@ -419,6 +425,8 @@ A shift in which the visible form of a learning activity largely remains intact 
 **Practical use.** Compare the original learner action with the action that remains after AI is added.
 
 Related: [AI Drift](#ai_drift) · [Cognitive Displacement](#cognitive_displacement) · [Task Density](#task_density)
+
+EAI references: `task_density`, `core_learning_action`
 
 <a id="education_in_the_loop"></a>
 ### Education in the Loop (EITL) · *Onderwijs in de beslislus (EITL)*
@@ -740,6 +748,8 @@ Information derived from the final product or performance. It shows what was pro
 
 Related: [Learning Evidence](#learning_evidence) · [Evidence-Function Shift](#evidence_function_shift)
 
+EAI references: `evidence_function_shift`, `human_evidence`
+
 <a id="oversupport"></a>
 ### Oversupport · *Overondersteuning*
 
@@ -816,6 +826,8 @@ The distinction between demonstrable human cognitive activity during the process
 
 Related: [Learning Evidence](#learning_evidence) · [Process Evidence](#process_evidence) · [Task Density](#task_density)
 
+EAI references: `performance`, `human_evidence`
+
 <a id="problem_solving"></a>
 ### Problem Solving · *Probleemoplossen*
 
@@ -869,6 +881,8 @@ The appearance of depth or complexity created by rich, mature or technically con
 
 Related: [Illusion of Completeness](#illusion_of_completeness) · [Output Evidence](#output_evidence)
 
+EAI references: `evidence_function_shift`, `human_evidence`
+
 <a id="question_emergence"></a>
 ### Question Emergence · *Het ontstaan van de vraag*
 
@@ -921,6 +935,8 @@ The deliberate re-entry into the thinking process after AI use by reconstructing
 
 Related: [Trace-back Prompting](#trace_back_prompting) · [Justification Mapping](#justification_mapping) · [Controlled Detachment](#controlled_detachment)
 
+EAI references: `EV-08`, `EV-10`, `REM-04`
+
 <a id="responsibility"></a>
 ### Responsibility · *Verantwoordelijkheid*
 
@@ -971,6 +987,8 @@ A pattern in which AI support does not fade as the learner progresses, but persi
 **Practical use.** Map the support over time and mark which part must be handed back to the learner next.
 
 Related: [Oversupport](#oversupport) · [Controlled Detachment](#controlled_detachment) · [Task Density](#task_density)
+
+EAI references: `support_replacement_boundary`, `REM-02`
 
 <a id="scaffolding"></a>
 ### Scaffolding
@@ -1052,6 +1070,8 @@ An intervention in which the learner traces backwards from a final product, choi
 **Practical use.** Start with one concrete passage or decision and trace it back to the AI proposal, the learner’s choice and the reason.
 
 Related: [Justification Mapping](#justification_mapping) · [Reflective Re-Entry](#reflective_re_entry) · [Didactic Controllability](#didactic_controllability)
+
+EAI references: `EV-08`, `EV-14`
 
 <a id="transfer"></a>
 ### Transfer

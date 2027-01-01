@@ -161,6 +161,8 @@ Een geleidelijke verschuiving waarbij de focus, intentie of handelingsverdeling 
 
 Verwant: [Taakdichtheid](#task_density) · [Cognitieve verplaatsing](#cognitive_displacement) · [Didactische vervorming](#didactic_distortion)
 
+EAI-verwijzingen: `task_density`, `allocation`
+
 <a id="ai_support"></a>
 ### AI-ondersteuning · *AI Support*
 
@@ -329,6 +331,8 @@ Het onderscheid tussen aantoonbare menselijke cognitieve activiteit tijdens het 
 
 Verwant: [Bewijs van leren](#learning_evidence) · [Procesbewijs](#process_evidence) · [Taakdichtheid](#task_density)
 
+EAI-verwijzingen: `performance`, `human_evidence`
+
 <a id="cognitive_offloading"></a>
 ### Cognitieve uitbesteding · *Cognitive Offloading*
 
@@ -354,6 +358,8 @@ Het verschuiven van relevante denk- of leerhandelingen van de leerling naar het 
 **Praktisch gebruik.** Bepaal eerst de kernhandeling en controleer daarna wie die handeling feitelijk uitvoert.
 
 Verwant: [Taakdichtheid](#task_density) · [Reverse Scaffolding](#reverse_scaffolding) · [Overondersteuning](#oversupport)
+
+EAI-verwijzingen: `allocation`, `support_replacement_boundary`, `AIA-10`, `AIA-11`
 
 <a id="context"></a>
 ### Context
@@ -420,6 +426,8 @@ Het menselijke proces waarin leren daadwerkelijk plaatsvindt: zoeken, kiezen, pr
 
 Verwant: [Kernhandeling](#core_learning_action) · [Betekenis geven versus toevoegen](#meaning_making_vs_addition) · [Het ontstaan van de vraag](#question_emergence) · [Procesbewijs](#process_evidence)
 
+EAI-verwijzingen: `core_learning_action`
+
 <a id="didactic_controllability"></a>
 ### Didactische controleerbaarheid · *Didactic Controllability*
 
@@ -447,6 +455,8 @@ Een verschuiving waarbij de zichtbare vorm van een leeractiviteit grotendeels in
 **Praktisch gebruik.** Vergelijk de oorspronkelijke leerlinghandeling met wat na toevoeging van AI nog bij de leerling ligt.
 
 Verwant: [AI-drift](#ai_drift) · [Cognitieve verplaatsing](#cognitive_displacement) · [Taakdichtheid](#task_density)
+
+EAI-verwijzingen: `task_density`, `core_learning_action`
 
 <a id="goal"></a>
 ### Doel · *Goal*
@@ -769,6 +779,8 @@ Informatie die uit het eindproduct of de uiteindelijke prestatie wordt afgeleid.
 
 Verwant: [Bewijs van leren](#learning_evidence) · [Evidence-Function Shift](#evidence_function_shift)
 
+EAI-verwijzingen: `evidence_function_shift`, `human_evidence`
+
 <a id="oversupport"></a>
 ### Overondersteuning · *Oversupport*
 
@@ -874,6 +886,8 @@ De indruk van diepgang of complexiteit die ontstaat door rijke, volwassen of tec
 
 Verwant: [Illusie van volledigheid](#illusion_of_completeness) · [Outputbewijs](#output_evidence)
 
+EAI-verwijzingen: `evidence_function_shift`, `human_evidence`
+
 <a id="reasoning"></a>
 ### Redeneren · *Reasoning*
 
@@ -910,6 +924,8 @@ Het doelgericht opnieuw betreden van het denkproces na AI-gebruik door te recons
 **Praktisch gebruik.** Ga terug naar één concrete beslissing en reconstrueer de AI-bijdrage, de eigen afweging en een alternatieve route.
 
 Verwant: [Trace-back Prompting](#trace_back_prompting) · [Justification Mapping](#justification_mapping) · [Controlled Detachment](#controlled_detachment)
+
+EAI-verwijzingen: `EV-08`, `EV-10`, `REM-04`
 
 <a id="retention"></a>
 ### Retentie · *Retention*
@@ -948,6 +964,8 @@ Een patroon waarin AI-ondersteuning niet afneemt naarmate de leerling verder kom
 **Praktisch gebruik.** Breng de ondersteuning door de tijd in kaart en markeer welk deel vervolgens moet worden teruggegeven aan de leerling.
 
 Verwant: [Overondersteuning](#oversupport) · [Controlled Detachment](#controlled_detachment) · [Taakdichtheid](#task_density)
+
+EAI-verwijzingen: `support_replacement_boundary`, `REM-02`
 
 <a id="scaffolding"></a>
 ### Scaffolding
@@ -1002,6 +1020,8 @@ Een interventie waarbij de leerling vanaf een eindproduct, keuze of wijziging te
 **Praktisch gebruik.** Start bij één concrete passage of beslissing en traceer terug naar AI-voorstel, eigen keuze en reden.
 
 Verwant: [Justification Mapping](#justification_mapping) · [Reflective Re-Entry](#reflective_re_entry) · [Didactische controleerbaarheid](#didactic_controllability)
+
+EAI-verwijzingen: `EV-08`, `EV-14`
 
 <a id="transfer"></a>
 ### Transfer
