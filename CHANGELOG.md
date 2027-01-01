@@ -10,6 +10,7 @@ Non-normative additions; no canonical artifact changes.
 - Add the EAI Light entry route (`docs/eai-light/`): CP-01 as a complete first level, a minimal case template and a worked example that passes CP-01 automatic checks in the reference and independent Node implementations and is checked in CI.
 - Add a draft proposal for positive decision criteria per AI action (`proposals/positive-decision-criteria/`), covering AIA-02 to AIA-11; the other AI actions and expert review remain open.
 - Add a draft authoring-assistant prompt for EAI Light cases (`implementations/authoring-assistant/`).
+- Add ADR-0001 (complete and align the standard before pilots), the route checklist `docs/route-to-0.9.md` and `scripts/route_status.py`, which measures its open items. The roadmap now places completion and book alignment before pilots; former 0.7 and 0.8 are merged into 0.8.
 
 ## 0.6.0 — Executable conformance (pre-1.0)
 
