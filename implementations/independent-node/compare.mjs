@@ -84,7 +84,7 @@ try{
  for(const fixture of machineFixtures(root))report.tests.push(compare(fixture.id,fixture.artifact,fixture.profile));
  // All listed worked conformance cases go through both tools. Human-review expectations
  // are documented in the source files, not converted into automatic verdicts.
- const examples=["edi-2.0","pedagogical","protection","self-regulation"];
+ const examples=["argumentation","edi-2.0","pedagogical","protection","scaffolding","self-regulation"];
  for(const group of examples){
    const suite=readArtifact(join(root,"tests/conformance",group+"-cases.yaml"));
    for(const [i,row] of suite.cases.entries()){

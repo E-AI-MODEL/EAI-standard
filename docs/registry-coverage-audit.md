@@ -18,11 +18,11 @@ current candidate. Artifact revisions are independent from standard versions.
 
 | Skill inventory | Skills | Deep candidate coverage | Partial | No sufficient decomposition |
 |---|---:|---:|---:|---:|
-| Teacher/professional | 57 | 24 | 25 | 8 |
+| Teacher/professional | 57 | 24 | 26 | 7 |
 | Learner | 56 | 13 | 43 | 0 |
-| Cross-cutting AI interaction | 24 | 0 | 11 | 13 |
+| Cross-cutting AI interaction | 24 | 0 | 13 | 11 |
 
-Thirteen microstructure registries contain 159 operations. The 23 operations
+Thirteen microstructure registries contain 165 operations. The 23 operations
 added in COV-RES-003 address four documented allocation/evidence gaps:
 assessment judgement, reasoning/problem solving, task design and
 inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the
@@ -44,9 +44,30 @@ file or link exists. Earlier deep judgements remain candidate development
 judgements, not empirical construct validation. The new registries explicitly
 state that their boundaries need independent and contextual testing.
 
-The per-skill view lists new item-level links. An empty list means no new
-item-level mapping was introduced in this round; earlier bundle-level coverage
-and its basis remain in the initial audit and resolution log.
+The per-skill view lists every operation linked to the skill at item level
+and is checked against the operations' `contributes_to` relations. An empty
+list means that no operation is linked at item level; earlier bundle-level
+coverage and its basis remain in the initial audit and resolution log.
+
+## Deep-coverage contract
+
+Deep used to be a judgement that the registry covered a skill "directly and
+substantially". Since COV-RES-005 it is a checked status. The contract follows
+the EAI analysis method from the promptbook and trainer materials: inventory
+the actions, select the core action, decompose it into micro-skills and state
+for each how it shows in behaviour or work.
+
+| Criterion | A deep skill meets it when |
+|---|---|
+| D1 complete | every observable example of the skill is covered by at least one operation that contributes to it, recorded as `observable_coverage` in `skill-status.yaml` |
+| D2 usable | every operation named in D1 states an AI takeover risk, an observable signal, a diagnostic prompt, a remediation hint and at least one canonical evidence type |
+| D3 positioned | the registry of every operation named in D1 has an entry in `evidence/construct-map.yaml` |
+| D4 exemplified | the registry of every operation named in D1 is used by at least one conformant and one non-conformant case in `tests/conformance/*-cases.yaml` |
+
+`scripts/deep_contract.py --require` runs in CI and fails when a deep skill
+misses a criterion. Meeting the contract means the decomposition is complete
+and usable; it is still a candidate status, not empirical construct
+validation. Partial skills are not held to the contract.
 
 ## Selection rule
 
@@ -68,8 +89,12 @@ an actual mapping supports an update.
 `scripts/validate.py` validates complete registry envelopes and item schemas.
 `scripts/check_harmonization.py` checks identifier uniqueness, skill families,
 operation groups, explicit relations, evidence-type references, all per-skill
-coverage entries and summary counts. It also checks the historical snapshot pins
-and the unchanged initial audit.
+coverage entries and summary counts. It also requires an item-level
+`contributes_to` relation for every operation, derives `microstructure_refs`
+from those relations, rejects labels that are not verb + object and checks
+`observable_coverage` entries. `scripts/deep_contract.py` checks the
+deep-coverage contract. The historical snapshot pins and the unchanged initial
+audit are checked as before.
 
 Those checks detect inconsistent representation. They do not decide whether a
 decomposition is educationally sufficient or empirically validated.

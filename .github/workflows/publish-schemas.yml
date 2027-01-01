@@ -27,6 +27,7 @@ jobs:
       - run: python scripts/validate.py
       - run: python scripts/check_migration_0_5.py
       - run: python scripts/check_harmonization.py
+      - run: python scripts/deep_contract.py --require
       - run: python scripts/render_dictionary.py --check
       - run: python implementations/reference-validator/run_fixtures.py
       - run: python implementations/reference-validator/run_review_fixtures.py

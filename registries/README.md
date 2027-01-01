@@ -50,6 +50,20 @@ A dedicated microstructure registry is **not** required for every skill. Decompo
 
 Where the same smaller operation recurs across skills, reuse is preferred over duplicating a separate decomposition for each parent skill.
 
+## Writing operations
+
+Follow the EAI analysis method: inventory the actions in the situation, select the core action, decompose it into
+micro-skills and state for each how it shows in behaviour or work.
+
+- **Label:** verb + object, optionally with a context or criterion, in snake_case (`select_idea_by_stated_criteria`,
+  `evaluate_source_for_argument`). A topic (`sources`, `feedback`) is not an operation. CI rejects labels that are not
+  at least two words.
+- **Description:** one observable human operation, not a goal or an attitude.
+- **Fields:** state the AI takeover risk, an observable signal, a diagnostic prompt, a remediation hint and at least one
+  canonical evidence type. Deep coverage requires all of them.
+- **Relations:** every operation has at least one item-level `contributes_to` relation. The per-skill
+  `microstructure_refs` in `coverage/skill-status.yaml` are derived from these relations and checked against them.
+
 ## Cross-cutting AI-interaction skills
 
 `skills/ai-interaction.yaml` describes human capabilities that become relevant when AI participates in a task. These skills do not create a separate human actor and do not replace teacher/professional or learner skills.

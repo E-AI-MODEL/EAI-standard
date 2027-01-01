@@ -32,6 +32,13 @@ microstructures:
     diagnostic_prompt: What must the learner still do themselves after this support is given?
     remediation_hint: Name the target learner action before choosing or accepting any support.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-042
+    - type: contributes_to
+      target: TSK-040
+    - type: contributes_to
+      target: TSK-045
 
   - id: MS-TSF-02
     group: TSF-G1
@@ -43,6 +50,11 @@ microstructures:
     diagnostic_prompt: At which step does the learner actually need help?
     remediation_hint: Isolate the smallest relevant breakdown before adding support.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-041
+    - type: contributes_to
+      target: TSK-032
 
   - id: MS-TSF-03
     group: TSF-G2
@@ -54,6 +66,11 @@ microstructures:
     diagnostic_prompt: What is the smallest cue that could allow the learner to resume?
     remediation_hint: Replace solution-level help with a question, cue or partial prompt and observe whether the learner continues.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-041
+    - type: contributes_to
+      target: TSK-042
 
   - id: MS-TSF-04
     group: TSF-G2
@@ -65,6 +82,9 @@ microstructures:
     diagnostic_prompt: Does the question elicit the target operation, or does it encode the operation for the learner?
     remediation_hint: Rewrite the prompt so the learner must supply the missing relation, choice or reasoning step.
     evidence_types: [EV-01, EV-02]
+    relations:
+    - type: contributes_to
+      target: TSK-041
 
   - id: MS-TSF-05
     group: TSF-G2
@@ -76,6 +96,9 @@ microstructures:
     diagnostic_prompt: What information does the learner need in order to make the correction themselves?
     remediation_hint: Remove the rewritten answer and return only the relevant error signal or criterion.
     evidence_types: [EV-04, EV-02]
+    relations:
+    - type: contributes_to
+      target: TSK-040
 
   - id: MS-TSF-06
     group: TSF-G2
@@ -87,6 +110,11 @@ microstructures:
     diagnostic_prompt: Is modelling necessary now, and what will the learner do immediately after the model?
     remediation_hint: Follow modelling with a fresh learner attempt that requires reconstruction rather than copying.
     evidence_types: [EV-01, EV-03]
+    relations:
+    - type: contributes_to
+      target: TSK-042
+    - type: contributes_to
+      target: TSK-044
 
   - id: MS-TSF-07
     group: TSF-G3
@@ -98,6 +126,13 @@ microstructures:
     diagnostic_prompt: What changed in the learner's performance after this support?
     remediation_hint: Pause support and collect one response before deciding whether more help is needed.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-043
+    - type: contributes_to
+      target: TSK-030
+    - type: contributes_to
+      target: TSK-041
 
   - id: MS-TSF-08
     group: TSF-G3
@@ -109,6 +144,11 @@ microstructures:
     diagnostic_prompt: Which support can be removed now without making the task inaccessible?
     remediation_hint: Remove one support layer and inspect a fresh attempt.
     evidence_types: [EV-03, EV-04]
+    relations:
+    - type: contributes_to
+      target: TSK-043
+    - type: contributes_to
+      target: TSK-042
 
   - id: MS-TSF-09
     group: TSF-G3
@@ -120,6 +160,11 @@ microstructures:
     diagnostic_prompt: Which part of the target operation is now being performed by the support rather than the learner?
     remediation_hint: Reclassify the allocation, stop claiming independent learner performance and plan handback.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-042
+    - type: contributes_to
+      target: TSK-040
 
   - id: MS-TSF-10
     group: TSF-G4
@@ -131,6 +176,11 @@ microstructures:
     diagnostic_prompt: Where in this sequence does the learner regain responsibility for the target action?
     remediation_hint: Add a fresh equivalent item after support and require human execution.
     evidence_types: [EV-03, EV-04]
+    relations:
+    - type: contributes_to
+      target: TSK-045
+    - type: contributes_to
+      target: TSK-043
 
   - id: MS-TSF-11
     group: TSF-G4
@@ -142,6 +192,11 @@ microstructures:
     diagnostic_prompt: Can the learner now perform the same operation on a fresh item with less help?
     remediation_hint: Use a fresh item and reduce support to the level required by the claim.
     evidence_types: [EV-03, EV-04]
+    relations:
+    - type: contributes_to
+      target: TSK-045
+    - type: contributes_to
+      target: TSK-043
 
   - id: MS-TSF-12
     group: TSF-G4
@@ -153,6 +208,24 @@ microstructures:
     diagnostic_prompt: Is the learner missing understanding, execution stability, or both?
     remediation_hint: Use diagnostic evidence to distinguish knowledge gap from insufficient practice before choosing the route.
     evidence_types: [EV-05, EV-08, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-044
+    - type: contributes_to
+      target: TSK-045
+
+  - id: MS-TSF-13
+    group: TSF-G4
+    actor: teacher_professional
+    label: isolate_target_operation_for_practice
+    description: Separate the missing or displaced operation from the larger task and arrange focused practice on it before reconnecting it to the whole task.
+    ai_takeover_risk: AI generates more complete tasks, so the operation that needs practice stays hidden inside work that AI can still complete.
+    observable_signal: Remediation consists of repeating the whole task, and the learner again skips or outsources the same operation.
+    diagnostic_prompt: Which single operation needs practice, and how will the learner practise it on its own?
+    remediation_hint: Name the target operation, design one short practice item for it alone, and plan when it returns to the full task.
+    evidence_types: [EV-08, EV-11]
+    relations:
+      - {type: contributes_to, target: TSK-045}
 
 relations:
   - type: contributes_to

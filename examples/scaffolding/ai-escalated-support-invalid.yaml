@@ -1,0 +1,68 @@
+id: EX-TSF-INVALID-001
+standard_version: 0.6.0
+context: >-
+  During practice, an AI tutor increases its support automatically each time a learner hesitates, moving from hints to
+  worked steps and finally to the complete solution. The teacher does not inspect what the learner did after each
+  support step. Because the learner completed all items, the teacher records the professional judgement that support
+  can now be removed.
+goal: >-
+  Decide on the basis of learner evidence whether support can be faded and the target operation returned to the learner.
+process_positions:
+  - id: PP-TSF-FADE
+    model: null
+    label: support_fading_decision
+    source_term: decision to remove support after AI-supported practice
+    source_element_id: null
+    primary: true
+primary_process_position: PP-TSF-FADE
+actors:
+  - actor: teacher_professional
+    core_actions:
+      - id: decide_on_fading_support
+        label: select and fade support from evidence of the learner's own execution
+        status: confirmed
+        process_position_refs: [PP-TSF-FADE]
+        skill_refs: [TSK-041, TSK-043]
+        microstructures:
+          - id: MS-TSF-03
+            label: select_least_intrusive_support
+            human_execution: none
+            ai_actions: [AIA-24]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TSF-07
+            label: inspect_response_to_support
+            human_execution: none
+            ai_actions: [AIA-07]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TSF-09
+            label: prevent_support_escalation_from_becoming_takeover
+            human_execution: none
+            ai_actions: [AIA-24]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+          - id: MS-TSF-11
+            label: verify_reperformance_with_less_support
+            human_execution: none
+            ai_actions: [AIA-00]
+            evidence_refs: []
+            handback_required: true
+            remediation_ref: REM-09
+claim_type: professional_judgement
+evidence_items: []
+human_control:
+  responsible_actor: teacher_professional
+  notes: >-
+    The teacher is nominally responsible for the fading decision, but did not select the support, inspect the learner's
+    responses or check reperformance with less support.
+unknowns:
+  - Which items the learner completed before the AI supplied worked steps or the solution.
+  - Whether the learner can perform the target operation with reduced support.
+notes: >-
+  Completed items do not show that support can be removed when the support itself performed the target operation. The
+  teacher has to inspect the learner's responses to support and check reperformance with less support before the
+  fading judgement is demonstrated.

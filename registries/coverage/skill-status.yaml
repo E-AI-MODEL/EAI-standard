@@ -1,10 +1,11 @@
 standard_version: 0.6.0
-artifact_version: 0.1.0-candidate
+artifact_version: 0.2.0-candidate
 status: candidate_status
 baseline_audit: skill-microstructure-coverage.yaml
-interpretation: Coverage is a development status, not conformance or empirical validation. An empty microstructure_refs
-  list means no new item-level mapping was added in this round; earlier bundle-level coverage remains in the baseline
-  and resolution log.
+interpretation: Coverage is a development status, not conformance or empirical validation. microstructure_refs lists
+  every operation whose contributes_to relation targets the skill and is checked against those relations. An empty list
+  means that no operation is linked at item level; earlier bundle-level coverage remains in the baseline and resolution
+  log.
 skills:
 - skill_ref: TSK-001
   coverage: partial
@@ -93,67 +94,164 @@ skills:
     baseline basis for this skill.
 - skill_ref: TSK-030
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-03
+  - MS-TDJ-04
+  - MS-TSF-07
+  observable_coverage:
+    identify_signal: [MS-TDJ-03]
+    separate_signal_from_noise: [MS-TDJ-03, MS-TDJ-04]
+    record_observation: [MS-TDJ-03]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-031
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-01
+  - MS-TDJ-02
+  - MS-TDJ-03
+  observable_coverage:
+    ask_discriminating_question: [MS-TDJ-02]
+    select_probe: [MS-TDJ-01, MS-TDJ-02]
+    collect_response: [MS-TDJ-03]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-032
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-05
+  - MS-TDJ-06
+  - MS-TSF-02
+  observable_coverage:
+    trace_steps: [MS-TDJ-05]
+    identify_breakpoint: [MS-TDJ-05]
+    distinguish_upstream_from_downstream_error: [MS-TDJ-05]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-033
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-06
+  - MS-TDJ-07
+  - MS-TDJ-08
+  observable_coverage:
+    name_alternative_explanations: [MS-TDJ-07]
+    connect_to_evidence: [MS-TDJ-08]
+    avoid_single-cause_assumption: [MS-TDJ-07]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-034
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-02
+  - MS-TDJ-08
+  - MS-TDJ-13
+  observable_coverage:
+    design_follow_up: [MS-TDJ-02]
+    compare_prediction_to_response: [MS-TDJ-08]
+    revise_explanation: [MS-TDJ-08]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-035
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-04
+  - MS-TDJ-09
+  - MS-TDJ-10
+  observable_coverage:
+    state_interpretation: [MS-TDJ-09]
+    state_uncertainty: [MS-TDJ-10]
+    separate_observation_from_inference: [MS-TDJ-04]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-036
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-01
+  - MS-TDJ-08
+  - MS-TDJ-09
+  observable_coverage:
+    name_gap: [MS-TDJ-01]
+    avoid_overclaim: [MS-TDJ-09]
+    request_new_evidence: [MS-TDJ-08]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-040
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-01
+  - MS-TSF-05
+  - MS-TSF-09
+  observable_coverage:
+    identify_feedback_target: [MS-TSF-01]
+    choose_specific_feedback: [MS-TSF-05]
+    avoid_unnecessary_solution: [MS-TSF-05, MS-TSF-09]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-041
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-02
+  - MS-TSF-03
+  - MS-TSF-04
+  - MS-TSF-07
+  observable_coverage:
+    locate_impasse: [MS-TSF-02]
+    choose_hint_level: [MS-TSF-03, MS-TSF-04]
+    observe_resume: [MS-TSF-07]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-042
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-01
+  - MS-TSF-03
+  - MS-TSF-06
+  - MS-TSF-08
+  - MS-TSF-09
+  observable_coverage:
+    add_support: [MS-TSF-03, MS-TSF-06]
+    define_target_action: [MS-TSF-01]
+    plan_removal: [MS-TSF-08]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-043
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-07
+  - MS-TSF-08
+  - MS-TSF-10
+  - MS-TSF-11
+  observable_coverage:
+    identify_support_layer: [MS-TSF-08]
+    remove_support: [MS-TSF-08, MS-TSF-10]
+    inspect_reperformance: [MS-TSF-11, MS-TSF-07]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-044
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-06
+  - MS-TSF-12
+  observable_coverage:
+    identify_underlying_gap: [MS-TSF-12]
+    compare_options: [MS-TSF-12]
+    justify_reinstruction: [MS-TSF-12, MS-TSF-06]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-045
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TSF-01
+  - MS-TSF-10
+  - MS-TSF-11
+  - MS-TSF-12
+  - MS-TSF-13
+  observable_coverage:
+    identify_target_microstructure: [MS-TSF-01]
+    isolate_practice: [MS-TSF-13]
+    reconnect_to_parent_action: [MS-TSF-10]
+    collect_new_evidence: [MS-TSF-11]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-046
@@ -188,42 +286,101 @@ skills:
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: TSK-055
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-11
+  - MS-TPJ-08
+  - MS-TPJ-10
+  - MS-TPJ-11
+  observable_coverage:
+    identify_options: [MS-TPJ-10]
+    weigh_information: [MS-TPJ-08]
+    choose: [MS-TDJ-11, MS-TPJ-10]
+    record_reason: [MS-TPJ-11]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-056
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-12
+  - MS-TPJ-11
+  observable_coverage:
+    state_evidence: [MS-TDJ-12, MS-TPJ-11]
+    state_considerations: [MS-TPJ-11]
+    explain_tradeoff: [MS-TPJ-11]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-057
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-09
+  - MS-TDJ-10
+  - MS-TPJ-07
+  observable_coverage:
+    use_unknown: [MS-TDJ-10, MS-TPJ-07]
+    state_limit: [MS-TDJ-09]
+    request_follow_up: [MS-TPJ-07]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-060
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-01
+  - MS-TPJ-12
+  - MS-TPJ-13
+  observable_coverage:
+    invite_response: [MS-TPJ-01]
+    attend_to_reaction: [MS-TPJ-13]
+    adjust_interaction: [MS-TPJ-12]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-061
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-02
+  - MS-TPJ-03
+  - MS-TPJ-04
+  observable_coverage:
+    paraphrase: [MS-TPJ-04]
+    clarify: [MS-TPJ-04]
+    distinguish_statement_from_interpretation: [MS-TPJ-03]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-062
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-04
+  - MS-TPJ-05
+  - MS-TPJ-07
+  - MS-TPJ-13
+  observable_coverage:
+    identify_signal: [MS-TPJ-13]
+    check_with_learner: [MS-TPJ-04]
+    avoid_unsupported_diagnosis: [MS-TPJ-05]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-063
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-03
+  - MS-TPJ-04
+  - MS-TPJ-06
+  - MS-TPJ-09
+  observable_coverage:
+    state_learner_view: [MS-TPJ-06]
+    check_understanding: [MS-TPJ-04]
+    distinguish_own_view: [MS-TPJ-03]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-064
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-09
+  - MS-TPJ-12
+  - MS-TPJ-14
+  observable_coverage:
+    offer_choice: [MS-TPJ-14]
+    explain_boundary: [MS-TPJ-12]
+    return_decision: [MS-TPJ-09]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-065
@@ -233,17 +390,38 @@ skills:
     baseline basis for this skill.
 - skill_ref: TSK-066
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-07
+  - MS-TPJ-03
+  - MS-TPJ-04
+  - MS-TPJ-05
+  observable_coverage:
+    consider_context: [MS-TPJ-05]
+    generate_alternatives: [MS-TDJ-07]
+    test_interpretation: [MS-TPJ-04]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-067
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-07
+  - MS-TPJ-08
+  - MS-TPJ-11
+  observable_coverage:
+    state_considerations: [MS-TPJ-08]
+    identify_uncertainty: [MS-TPJ-07]
+    justify_action: [MS-TPJ-11]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-068
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-10
+  - MS-TPJ-15
+  observable_coverage:
+    identify_options: [MS-TPJ-10]
+    choose_follow_up: [MS-TPJ-10]
+    define_responsibility: [MS-TPJ-15]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-070
@@ -253,27 +431,33 @@ skills:
     baseline basis for this skill.
 - skill_ref: TSK-071
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-04
+  - MS-TPJ-12
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-072
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-TPJ-15
+  rationale: New operation MS-TPJ-15 assigns follow-up responsibility (COV-RES-005); coordination with other professionals is not yet decomposed.
 - skill_ref: TSK-073
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-11
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-080
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TDJ-13
+  - MS-TPJ-13
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-081
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-TPJ-05
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: TSK-082
@@ -299,7 +483,10 @@ skills:
   rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
 - skill_ref: LSK-002
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-01
+  - MS-LRI-02
+  - MS-LRI-10
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-003
@@ -327,9 +514,9 @@ skills:
 - skill_ref: LSK-011
   coverage: partial
   microstructure_refs:
+  - MS-LCP-11
   - MS-LKB-07
   - MS-LKB-08
-  - MS-LCP-11
   rationale: Candidate operations adapted from earlier EAI kernhandeling and microvaardigheden descriptions (COV-RES-004); full decomposition not yet demonstrated.
 - skill_ref: LSK-012
   coverage: partial
@@ -371,11 +558,16 @@ skills:
 - skill_ref: LSK-020
   coverage: partial
   microstructure_refs:
+  - MS-ARG-01
+  - MS-ARG-11
+  - MS-ARG-20
   - MS-LRP-01
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-021
   coverage: partial
   microstructure_refs:
+  - MS-ARG-14
+  - MS-ARG-22
   - MS-LRP-02
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-022
@@ -386,6 +578,13 @@ skills:
 - skill_ref: LSK-023
   coverage: partial
   microstructure_refs:
+  - MS-ARG-02
+  - MS-ARG-05
+  - MS-ARG-06
+  - MS-ARG-15
+  - MS-ARG-16
+  - MS-ARG-18
+  - MS-ARG-19
   - MS-LRP-05
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-024
@@ -396,12 +595,46 @@ skills:
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-025
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-ARG-01
+  - MS-ARG-02
+  - MS-ARG-03
+  - MS-ARG-04
+  - MS-ARG-05
+  - MS-ARG-06
+  - MS-ARG-07
+  - MS-ARG-08
+  - MS-ARG-09
+  - MS-ARG-10
+  - MS-ARG-11
+  - MS-ARG-12
+  - MS-ARG-13
+  - MS-ARG-14
+  - MS-ARG-15
+  - MS-ARG-16
+  - MS-ARG-17
+  - MS-ARG-18
+  - MS-ARG-19
+  - MS-ARG-20
+  - MS-ARG-21
+  - MS-ARG-22
+  - MS-ARG-23
+  - MS-ARG-24
+  - MS-ARG-25
+  - MS-ARG-26
+  - MS-ARG-27
+  observable_coverage:
+    formulate_thesis: [MS-ARG-04]
+    generate_argument: [MS-ARG-07]
+    respond_to_counterargument: [MS-ARG-15, MS-ARG-17]
+    draw_conclusion: [MS-ARG-22]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-026
   coverage: partial
   microstructure_refs:
+  - MS-ARG-08
+  - MS-ARG-25
   - MS-LRP-05
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-027
@@ -455,47 +688,117 @@ skills:
     baseline basis for this skill.
 - skill_ref: LSK-040
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-01
+  - MS-LSR-02
+  observable_coverage:
+    state_goal: [MS-LSR-02]
+    distinguish_learning_from_performance_goal: [MS-LSR-01]
+    refine_goal: [MS-LSR-02]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-041
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-03
+  - MS-LSR-05
+  - MS-LSR-11
+  - MS-LSR-17
+  observable_coverage:
+    sequence_steps: [MS-LSR-03]
+    estimate_time: [MS-LSR-17]
+    identify_resources: [MS-LSR-03]
+    prioritise: [MS-LSR-17]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-042
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-04
+  - MS-LSR-10
+  - MS-LSR-12
+  observable_coverage:
+    name_strategy: [MS-LSR-04]
+    explain_fit: [MS-LSR-04]
+    switch_strategy_when_needed: [MS-LSR-12]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-043
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-05
+  - MS-LRI-06
+  - MS-LRI-12
+  - MS-LSR-05
+  - MS-LSR-06
+  - MS-LSR-11
+  - MS-LSR-12
+  - MS-LSR-18
+  observable_coverage:
+    self_question: [MS-LSR-05, MS-LRI-05]
+    detect_confusion: [MS-LRI-06]
+    compare_progress_to_goal: [MS-LSR-06]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-044
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-06
+  - MS-LSR-07
+  - MS-LSR-09
+  - MS-LSR-18
+  observable_coverage:
+    name_where_stuck: [MS-LSR-07]
+    distinguish_knowledge_gap_from_execution_error: [MS-LSR-18]
+    request_targeted_help: [MS-LSR-09]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-045
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-07
+  - MS-LSR-08
+  - MS-LSR-09
+  observable_coverage:
+    state_problem: [MS-LSR-09]
+    ask_targeted_question: [MS-LSR-09]
+    use_help_then_resume: [MS-LRI-07]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-046
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-13
+  observable_coverage:
+    resume_after_distraction: [MS-LSR-13]
+    persist: [MS-LSR-13]
+    change_environment: [MS-LSR-13]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-047
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-08
+  - MS-LRI-12
+  - MS-LSR-14
+  - MS-LSR-16
+  observable_coverage:
+    identify_strength: [MS-LSR-14]
+    identify_error: [MS-LSR-14, MS-LRI-08]
+    compare_to_goal: [MS-LSR-14]
+    propose_next_step: [MS-LSR-16]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-048
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-ARG-27
+  - MS-LSR-15
+  - MS-LSR-16
+  observable_coverage:
+    name_difficult_step: [MS-LSR-15]
+    explain_change: [MS-LSR-15]
+    identify_future_adjustment: [MS-LSR-16]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-050
@@ -553,6 +856,7 @@ skills:
 - skill_ref: LSK-062
   coverage: partial
   microstructure_refs:
+  - MS-ARG-13
   - MS-LIQ-02
   - MS-LIQ-03
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
@@ -584,22 +888,47 @@ skills:
   rationale: Candidate operations added for a documented allocation/evidence gap; full decomposition not yet demonstrated.
 - skill_ref: LSK-070
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-ARG-26
+  - MS-LRI-03
+  - MS-LRI-13
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-071
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-01
+  - MS-LRI-03
+  - MS-LRI-04
+  - MS-LRI-07
+  - MS-LRI-08
+  - MS-LRI-09
+  observable_coverage:
+    fresh_attempt: [MS-LRI-09, MS-LRI-01]
+    no_answer_access: [MS-LRI-01]
+    complete_target_action: [MS-LRI-04]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-072
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-03
+  - MS-LRI-10
+  observable_coverage:
+    delayed_attempt: [MS-LRI-10]
+    reconstruct_without_prior_output: [MS-LRI-10, MS-LRI-03]
+    maintain_quality: [MS-LRI-10]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: LSK-073
   coverage: deep
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LRI-11
+  - MS-LRI-13
+  observable_coverage:
+    new_context: [MS-LRI-11]
+    preserve_underlying_operation: [MS-LRI-11]
+    explain_adaptation: [MS-LRI-13]
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-001
@@ -628,18 +957,20 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-006
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LSR-10
+  rationale: An existing operation already contributed to this skill while the status read none; corrected to partial from item-level relations (COV-RES-005).
 - skill_ref: AIS-007
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-11
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-008
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-11
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-009
@@ -673,10 +1004,10 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-015
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LSR-10
+  rationale: An existing operation already contributed to this skill while the status read none; corrected to partial from item-level relations (COV-RES-005).
 - skill_ref: AIS-016
   coverage: partial
   microstructure_refs: []
@@ -704,12 +1035,15 @@ skills:
     baseline basis for this skill.
 - skill_ref: AIS-021
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-10
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-022
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-08
+  - MS-LSR-09
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-023
@@ -719,6 +1053,7 @@ skills:
     baseline basis for this skill.
 - skill_ref: AIS-024
   coverage: partial
-  microstructure_refs: []
+  microstructure_refs:
+  - MS-LSR-11
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.

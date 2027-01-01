@@ -150,6 +150,7 @@ microstructures:
     relations:
       - {type: contributes_to, target: LSK-045}
       - {type: contributes_to, target: AIS-022}
+      - {type: contributes_to, target: LSK-044}
 
   - id: MS-LSR-10
     group: LSR-G3
@@ -249,6 +250,34 @@ microstructures:
     evidence_types: [EV-02, EV-08, EV-14]
     relations:
       - {type: contributes_to, target: LSK-048}
+      - {type: contributes_to, target: LSK-047}
+
+  - id: MS-LSR-17
+    group: LSR-G1
+    actor: learner
+    label: prioritise_and_time_steps
+    description: Decide which steps matter most for the goal and estimate how much time each needs within the available time.
+    ai_takeover_risk: AI sets the order and timing of the work, so the learner executes a schedule without weighing priorities.
+    observable_signal: The learner follows a generated timetable but cannot say which step comes first and why, or what to drop when time runs short.
+    diagnostic_prompt: Which step matters most for your goal, and how much time will it take?
+    remediation_hint: Ask the learner to rank the steps and estimate their time before any AI planning, then compare the estimate with the actual time.
+    evidence_types: [EV-02, EV-08, EV-14]
+    relations:
+      - {type: contributes_to, target: LSK-041}
+
+  - id: MS-LSR-18
+    group: LSR-G2
+    actor: learner
+    label: distinguish_knowledge_gap_from_execution_error
+    description: Judge whether an impasse comes from missing knowledge or understanding, or from an error in carrying out a known step.
+    ai_takeover_risk: AI diagnoses the difficulty and supplies the matching help, so the learner never decides what kind of problem it is.
+    observable_signal: The learner asks for a full explanation when a slip was the problem, or for a correction when the underlying idea is missing.
+    diagnostic_prompt: Do you not yet know how to do this, or did something go wrong while doing it?
+    remediation_hint: Before help is given, ask the learner to classify the impasse and check the classification against a worked step.
+    evidence_types: [EV-02, EV-12, EV-14]
+    relations:
+      - {type: contributes_to, target: LSK-044}
+      - {type: contributes_to, target: LSK-043}
 
 relations:
   - {type: contributes_to, target: LSK-040}

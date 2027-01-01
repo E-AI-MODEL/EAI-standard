@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -68,12 +69,27 @@ def check_registries():
     assert rows["standard_version"] == version
     assert len(rows["skills"]) == len(skills)
     assert {r["skill_ref"] for r in rows["skills"]} == set(skills)
+    contributors = {}
+    for mid, item in microstructures.items():
+        targets = [r["target"] for r in item.get("relations", []) if r["type"] == "contributes_to"]
+        # Every operation is usable for allocation only through a skill it contributes to.
+        assert targets, f"operation without contributes_to relation: {mid}"
+        # Writing rule: verb + object (+ context or criterion), snake_case, at least two words.
+        assert re.fullmatch(r"[a-z]+(_[a-z0-9]+)+", item["label"]), f"operation label is not verb_object: {mid}"
+        for target in targets:
+            contributors.setdefault(target, set()).add(mid)
     for row in rows["skills"]:
         assert row["coverage"] in {"deep", "partial", "none"}
         assert row["rationale"].strip()
-        for mid in row["microstructure_refs"]:
-            assert mid in microstructures
-            assert {"type": "contributes_to", "target": row["skill_ref"]} in microstructures[mid].get("relations", [])
+        linked = contributors.get(row["skill_ref"], set())
+        # microstructure_refs is derived from the item-level relations, never maintained separately.
+        assert set(row["microstructure_refs"]) == linked, f"microstructure_refs differ from relations: {row['skill_ref']}"
+        assert len(row["microstructure_refs"]) == len(set(row["microstructure_refs"])), row["skill_ref"]
+        assert not (linked and row["coverage"] == "none"), f"coverage none although operations contribute: {row['skill_ref']}"
+        examples = set(skills[row["skill_ref"]].get("observable_examples") or [])
+        for example, ops in (row.get("observable_coverage") or {}).items():
+            assert example in examples, f"unknown observable example {example} for {row['skill_ref']}"
+            assert ops and set(ops) <= linked, f"observable_coverage uses a non-contributing operation: {row['skill_ref']}"
     current = load("registries/coverage/current-status.yaml")
     assert current["standard_version"] == version
     for name, prefix in (("teacher_professional", "TSK-"), ("learner", "LSK-"), ("ai_interaction_cross_cutting", "AIS-")):

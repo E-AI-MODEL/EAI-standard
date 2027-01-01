@@ -32,6 +32,11 @@ microstructures:
     diagnostic_prompt: What exactly do you need to know about the learner before deciding the next step?
     remediation_hint: Restate the instructional question and identify the minimum evidence needed before looking at AI analysis.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-036
+    - type: contributes_to
+      target: TSK-031
 
   - id: MS-TDJ-02
     group: TDJ-G1
@@ -43,6 +48,11 @@ microstructures:
     diagnostic_prompt: What response would help you distinguish between the two most plausible explanations?
     remediation_hint: Define competing explanations first, then design one human-selected probe that would separate them.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-031
+    - type: contributes_to
+      target: TSK-034
 
   - id: MS-TDJ-03
     group: TDJ-G2
@@ -54,6 +64,11 @@ microstructures:
     diagnostic_prompt: What did the learner actually say, write or do before you interpret it?
     remediation_hint: Return to the original response and record the observation separately from any interpretation.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-030
+    - type: contributes_to
+      target: TSK-031
 
   - id: MS-TDJ-04
     group: TDJ-G2
@@ -65,6 +80,11 @@ microstructures:
     diagnostic_prompt: Which part is directly visible, and which part is your interpretation?
     remediation_hint: 'Rewrite the judgement in two columns: observation and inference.'
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-030
+    - type: contributes_to
+      target: TSK-035
 
   - id: MS-TDJ-05
     group: TDJ-G2
@@ -76,6 +96,9 @@ microstructures:
     diagnostic_prompt: At which step does the learner first depart from a workable approach?
     remediation_hint: Reconstruct the learner path step by step and identify the first unsupported transition.
     evidence_types: [EV-02, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-032
 
   - id: MS-TDJ-06
     group: TDJ-G2
@@ -87,6 +110,11 @@ microstructures:
     diagnostic_prompt: What alternative explanation could produce the same response?
     remediation_hint: Name at least two plausible error types and seek evidence that discriminates between them.
     evidence_types: [EV-02, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-032
+    - type: contributes_to
+      target: TSK-033
 
   - id: MS-TDJ-07
     group: TDJ-G3
@@ -98,6 +126,11 @@ microstructures:
     diagnostic_prompt: What else could explain the same learner response?
     remediation_hint: Delay the AI recommendation and generate at least one alternative explanation from the raw evidence.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-033
+    - type: contributes_to
+      target: TSK-066
 
   - id: MS-TDJ-08
     group: TDJ-G3
@@ -109,6 +142,13 @@ microstructures:
     diagnostic_prompt: What evidence would make you revise this explanation?
     remediation_hint: Use a fresh probe selected to challenge the current interpretation.
     evidence_types: [EV-01, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-034
+    - type: contributes_to
+      target: TSK-036
+    - type: contributes_to
+      target: TSK-033
 
   - id: MS-TDJ-09
     group: TDJ-G3
@@ -120,6 +160,13 @@ microstructures:
     diagnostic_prompt: What is the strongest claim the current evidence actually supports?
     remediation_hint: Narrow the judgement to the task, action or evidence currently available.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-035
+    - type: contributes_to
+      target: TSK-057
+    - type: contributes_to
+      target: TSK-036
 
   - id: MS-TDJ-10
     group: TDJ-G3
@@ -131,6 +178,11 @@ microstructures:
     diagnostic_prompt: What remains unknown, and does that uncertainty matter for the next decision?
     remediation_hint: Record the unknown explicitly and collect the smallest additional evidence that would matter.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-057
+    - type: contributes_to
+      target: TSK-035
 
   - id: MS-TDJ-11
     group: TDJ-G4
@@ -142,6 +194,9 @@ microstructures:
     diagnostic_prompt: Which specific evidence makes this the best next response?
     remediation_hint: Compare at least two plausible responses and justify the selection against the evidence.
     evidence_types: [EV-05, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-055
 
   - id: MS-TDJ-12
     group: TDJ-G4
@@ -153,6 +208,9 @@ microstructures:
     diagnostic_prompt: If the AI recommendation disappeared, how would you justify the same decision from the learner evidence?
     remediation_hint: Hide the recommendation and reconstruct the decision from original evidence before comparing with AI output.
     evidence_types: [EV-02, EV-08]
+    relations:
+    - type: contributes_to
+      target: TSK-056
 
   - id: MS-TDJ-13
     group: TDJ-G4
@@ -164,6 +222,11 @@ microstructures:
     diagnostic_prompt: What changed in the learner's performance after the intervention?
     remediation_hint: Require a fresh learner performance and compare it with the earlier breakdown.
     evidence_types: [EV-03, EV-04, EV-09]
+    relations:
+    - type: contributes_to
+      target: TSK-080
+    - type: contributes_to
+      target: TSK-034
 
 relations:
   - type: contributes_to

@@ -32,6 +32,7 @@ No new semantics. Each item is done when its indicator reaches the stated value.
 - [ ] **AI-interaction skills.** The 13 AI-interaction skills without microstructures have at least partial decomposition; at least one is deep.
 - [ ] **Dutch adapter variants.** Decide whether ADI/IGDI get adapters, and record the decision.
 - [ ] **Philosophy sources.** Replace the note in [`philosophy.md`](philosophy.md) with citations, or remove the lineage paragraph.
+- [x] **Deep-coverage contract.** Deep is a checked status: every deep skill has a complete, usable, positioned and exemplified decomposition (`scripts/deep_contract.py --require` in CI), and every operation is linked to a skill at item level. Indicator: deep skills not meeting the contract = 0 of 37. (PR link follows)
 
 ## 0.7: align with the book and close the known gaps
 

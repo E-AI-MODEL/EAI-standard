@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.2.0-candidate
+artifact_version: 0.3.0-candidate
 status: candidate
 registry_focus:
   primary_skills: [LSK-025]
@@ -10,6 +10,10 @@ registry_focus:
   description: Building, testing, structuring and justifying a reasoned position.
   note: >-
     These microstructures are reusable operations. None is automatically a core human action; that depends on goal, process position and context.
+    Provenance: MS-ARG-01, 04, 07, 08, 12, 13, 15, 17, 21, 22, 23, 24 and 27 originate in the earlier EAI microstructure
+    matrix for the core action argumenteren, which lists per micro-skill the risk of AI takeover, an awareness question
+    and a mitigating work form; these became the takeover risk, diagnostic prompt and remediation hint. The registry
+    extends that matrix to 27 operations.
 
 groups:
   - id: ARG-G1
@@ -33,6 +37,12 @@ microstructures:
     observable_signal: The learner cannot restate the issue or delimit what is being argued.
     diagnostic_prompt: What is the issue exactly, in your own words?
     remediation_hint: Remove the AI framing and require a new human problem description before continuing.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-020
 
   - id: MS-ARG-02
     actor: learner
@@ -43,6 +53,12 @@ microstructures:
     observable_signal: The learner accepts labels but cannot explain the criterion used.
     diagnostic_prompt: Which part is presented as fact and which as opinion, and how can you tell?
     remediation_hint: Give fresh statements and require classification with justification.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-03
     actor: learner
@@ -53,6 +69,10 @@ microstructures:
     observable_signal: The learner cannot explain what the position commits them to.
     diagnostic_prompt: What exactly is the position here?
     remediation_hint: Require the learner to formulate the position again without the AI wording.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-04
     actor: learner
@@ -63,6 +83,10 @@ microstructures:
     observable_signal: The learner can repeat the thesis but cannot explain why this formulation was chosen.
     diagnostic_prompt: Why did you formulate the thesis this way?
     remediation_hint: Return to the issue and require two human formulations followed by a reasoned choice.
+    evidence_types: [EV-01, EV-02, EV-14]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-05
     actor: learner
@@ -73,6 +97,12 @@ microstructures:
     observable_signal: The learner cannot point to language features that support the distinction.
     diagnostic_prompt: What in the wording makes this more objective, subjective or evaluative?
     remediation_hint: Use a new passage and require evidence from the wording.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-06
     actor: learner
@@ -83,6 +113,12 @@ microstructures:
     observable_signal: The learner recognises an assumption after being shown it but cannot find one independently.
     diagnostic_prompt: What has to be true for this reasoning to work?
     remediation_hint: Present a fresh argument and require the learner to complete the missing premise.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-07
     actor: learner
@@ -93,6 +129,10 @@ microstructures:
     observable_signal: The learner cannot explain why the argument supports the standpoint or generate an alternative.
     diagnostic_prompt: What is your strongest reason for this position, and why?
     remediation_hint: Hide prior AI suggestions and require a new argument from source material or prior knowledge.
+    evidence_types: [EV-01, EV-02, EV-10]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-08
     actor: learner
@@ -103,6 +143,12 @@ microstructures:
     observable_signal: The learner treats all plausible-sounding reasons as equally relevant.
     diagnostic_prompt: How does this reason support this specific position?
     remediation_hint: Compare one relevant and one weakly related argument and require a criterion-based choice.
+    evidence_types: [EV-02, EV-05]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-026
 
   - id: MS-ARG-09
     actor: learner
@@ -113,6 +159,10 @@ microstructures:
     observable_signal: The learner cannot identify how the text signals reason or conclusion.
     diagnostic_prompt: Which words or phrases show that a reason or conclusion is being introduced?
     remediation_hint: Annotate a new short passage without AI assistance.
+    evidence_types: [EV-01, EV-11]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-10
     actor: learner
@@ -123,6 +173,10 @@ microstructures:
     observable_signal: The learner can name a type only after AI classification and cannot justify it.
     diagnostic_prompt: What kind of support is this argument using, and what makes it that type?
     remediation_hint: Classify fresh examples and require a short justification for each.
+    evidence_types: [EV-02, EV-11]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-11
     actor: learner
@@ -133,6 +187,12 @@ microstructures:
     observable_signal: The learner cannot show which reason supports which claim.
     diagnostic_prompt: Which claim does each reason support, directly or indirectly?
     remediation_hint: Reconstruct the argument as a simple map from an unseen example.
+    evidence_types: [EV-02, EV-10]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-020
 
   - id: MS-ARG-12
     actor: learner
@@ -143,6 +203,10 @@ microstructures:
     observable_signal: The learner gives an example but cannot explain its relevance.
     diagnostic_prompt: What does this example show that strengthens your argument?
     remediation_hint: Require a different example from the learner's own knowledge or context.
+    evidence_types: [EV-01, EV-02]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-13
     actor: learner
@@ -153,6 +217,12 @@ microstructures:
     observable_signal: The learner cites a source but cannot explain why it is suitable for this claim.
     diagnostic_prompt: Why is this source suitable evidence for this particular argument?
     remediation_hint: Compare two sources and require a reasoned selection using explicit criteria.
+    evidence_types: [EV-02, EV-13]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-062
 
   - id: MS-ARG-14
     actor: learner
@@ -163,6 +233,12 @@ microstructures:
     observable_signal: The learner can provide evidence but cannot explain what follows from it.
     diagnostic_prompt: How does this information lead to your position?
     remediation_hint: Require a because-therefore explanation without reusing the AI sentence.
+    evidence_types: [EV-02, EV-13]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-021
 
   - id: MS-ARG-15
     actor: learner
@@ -173,6 +249,12 @@ microstructures:
     observable_signal: The learner cannot generate a credible objection independently.
     diagnostic_prompt: What would a well-informed opponent object to here?
     remediation_hint: Use role reversal or peer perspective before allowing AI-generated counterarguments.
+    evidence_types: [EV-01, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-16
     actor: learner
@@ -183,6 +265,12 @@ microstructures:
     observable_signal: The learner lists perspectives but cannot explain how they affected the conclusion.
     diagnostic_prompt: Which perspective changed or challenged your reasoning most, and why?
     remediation_hint: Require an explicit comparison table followed by a human judgement.
+    evidence_types: [EV-02, EV-05]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-17
     actor: learner
@@ -193,6 +281,10 @@ microstructures:
     observable_signal: The learner cannot rebuild the rebuttal when the wording changes.
     diagnostic_prompt: What exactly is weak or incomplete in the counterargument, and how do you respond?
     remediation_hint: Remove the AI rebuttal and require a fresh response to a similar counterargument.
+    evidence_types: [EV-01, EV-02, EV-04]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-18
     actor: learner
@@ -203,6 +295,12 @@ microstructures:
     observable_signal: The learner names a fallacy but cannot explain the defect.
     diagnostic_prompt: What goes wrong in the reasoning, apart from its label?
     remediation_hint: Present a new example and require explanation before naming the fallacy.
+    evidence_types: [EV-02, EV-11]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-19
     actor: learner
@@ -213,6 +311,12 @@ microstructures:
     observable_signal: The learner does not test premises unless prompted with a ready-made objection.
     diagnostic_prompt: What evidence supports this assumption, and what changes if it does not hold?
     remediation_hint: Require one supporting and one disconfirming check from the learner.
+    evidence_types: [EV-02, EV-13]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-023
 
   - id: MS-ARG-20
     actor: learner
@@ -223,6 +327,12 @@ microstructures:
     observable_signal: The learner understands the summary but cannot reconstruct the steps.
     diagnostic_prompt: What are the reasoning steps, and where is the weakest link?
     remediation_hint: Reconstruct a fresh complex argument step by step before using AI analysis.
+    evidence_types: [EV-02, EV-10]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-020
 
   - id: MS-ARG-21
     actor: learner
@@ -233,6 +343,10 @@ microstructures:
     observable_signal: The learner cannot justify the order of sections or reasoning steps.
     diagnostic_prompt: Why does this argument come before the next one?
     remediation_hint: Give the components unordered and require the learner to sequence and justify them.
+    evidence_types: [EV-02, EV-10]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-22
     actor: learner
@@ -243,6 +357,12 @@ microstructures:
     observable_signal: The learner accepts a conclusion but cannot state what the evidence warrants.
     diagnostic_prompt: What conclusion follows from your reasoning, and how strong can that conclusion be?
     remediation_hint: Remove the AI ending and require a new conclusion from the preceding argument only.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-021
 
   - id: MS-ARG-23
     actor: learner
@@ -253,6 +373,10 @@ microstructures:
     observable_signal: The learner repeats the AI summary but cannot produce a short reasoning chain independently.
     diagnostic_prompt: Can you state your reasoning in three steps without losing the logic?
     remediation_hint: Require an oral or written three-step summary without AI access.
+    evidence_types: [EV-10, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-24
     actor: learner
@@ -263,6 +387,10 @@ microstructures:
     observable_signal: The learner cannot distinguish personal judgement from AI-suggested wording.
     diagnostic_prompt: Which consideration matters most to your own conclusion, and why?
     remediation_hint: Require a brief first-person justification based on the learner's selected reasons.
+    evidence_types: [EV-02, EV-12]
+    relations:
+    - type: contributes_to
+      target: LSK-025
 
   - id: MS-ARG-25
     actor: learner
@@ -273,6 +401,12 @@ microstructures:
     observable_signal: The learner can repeat the judgement but cannot explain the criteria used.
     diagnostic_prompt: What criteria did you use to reach this judgement?
     remediation_hint: Require explicit criteria, weighting and a fresh judgement on a related case.
+    evidence_types: [EV-02, EV-05]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-026
 
   - id: MS-ARG-26
     actor: learner
@@ -283,6 +417,12 @@ microstructures:
     observable_signal: The learner cannot describe which information or objection changed the position.
     diagnostic_prompt: How did your position develop from the first idea to the final conclusion?
     remediation_hint: Reconstruct the decision path from notes, sources or a fresh related task.
+    evidence_types: [EV-02, EV-14]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-070
 
   - id: MS-ARG-27
     actor: learner
@@ -293,3 +433,9 @@ microstructures:
     observable_signal: Reflection contains plausible statements but no specific decision, difficulty or change.
     diagnostic_prompt: Which reasoning step was hardest, what did you change, and why?
     remediation_hint: Require a short AI-free reflection tied to concrete steps in the learner's own work.
+    evidence_types: [EV-02, EV-08, EV-14]
+    relations:
+    - type: contributes_to
+      target: LSK-025
+    - type: contributes_to
+      target: LSK-048

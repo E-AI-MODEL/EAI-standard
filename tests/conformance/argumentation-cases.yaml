@@ -1,0 +1,29 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+
+cases:
+  - case: ../../examples/argumentation/explicit-guided-practice.yaml
+    expected_conformance: conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D020
+    rationale: >-
+      The thesis, main argument and rebuttal are human-executed and support only a current-performance claim. The
+      AI-generated counterargument is recorded with a required handback, so no independent claim about counterargument
+      generation is made. Retention and transfer remain unknown. See CASE-ARG-EI-001.md for the required conclusions.
+
+  - case: ../../examples/argumentation/ai-drafted-argument-invalid.yaml
+    expected_conformance: non_conformant
+    expected_information_state: contains_unknowns
+    expected_diagnostics:
+      - EAI-D007
+      - EAI-D010
+      - EAI-D020
+    rationale: >-
+      Independent argumentation is claimed although AI drafted the thesis, arguments, counterargument and rebuttal and
+      the learner only reworded and added text. Visible editing is not evidence of the argumentation (EAI-R037), and no
+      handback or re-demonstration occurred before the stronger claim.
+
+notes:
+  - These cases exercise the argumentation registry at case level, as required for deep coverage (D4 in scripts/deep_contract.py).

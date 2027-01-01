@@ -32,6 +32,11 @@ microstructures:
     diagnostic_prompt: What can you produce before looking at any answer or hint?
     remediation_hint: Use a fresh item with answer access removed and collect the first human attempt.
     evidence_types: [EV-01, EV-03]
+    relations:
+    - type: contributes_to
+      target: LSK-071
+    - type: contributes_to
+      target: LSK-002
 
   - id: MS-LRI-02
     group: LRI-G1
@@ -43,6 +48,9 @@ microstructures:
     diagnostic_prompt: What do you already know that is relevant here?
     remediation_hint: Remove the supplied content and use a new prompt that requires recall before support.
     evidence_types: [EV-01, EV-03]
+    relations:
+    - type: contributes_to
+      target: LSK-002
 
   - id: MS-LRI-03
     group: LRI-G1
@@ -54,6 +62,13 @@ microstructures:
     diagnostic_prompt: What are the steps or relations you need, in your own order?
     remediation_hint: Hide the model and require reconstruction before execution.
     evidence_types: [EV-02, EV-03]
+    relations:
+    - type: contributes_to
+      target: LSK-070
+    - type: contributes_to
+      target: LSK-071
+    - type: contributes_to
+      target: LSK-072
 
   - id: MS-LRI-04
     group: LRI-G2
@@ -65,6 +80,9 @@ microstructures:
     diagnostic_prompt: Which part of this result did you actually perform yourself?
     remediation_hint: Give a fresh equivalent task and require human execution of the target operation.
     evidence_types: [EV-01, EV-03]
+    relations:
+    - type: contributes_to
+      target: LSK-071
 
   - id: MS-LRI-05
     group: LRI-G2
@@ -76,6 +94,9 @@ microstructures:
     diagnostic_prompt: How can you tell whether your current step is still on track?
     remediation_hint: Pause automated checking and require one human self-check using an explicit criterion.
     evidence_types: [EV-02, EV-04]
+    relations:
+    - type: contributes_to
+      target: LSK-043
 
   - id: MS-LRI-06
     group: LRI-G2
@@ -87,6 +108,11 @@ microstructures:
     diagnostic_prompt: Where do you think your own response may be weak or uncertain?
     remediation_hint: Delay detailed feedback and first ask the learner to inspect the work against a criterion.
     evidence_types: [EV-04, EV-02]
+    relations:
+    - type: contributes_to
+      target: LSK-044
+    - type: contributes_to
+      target: LSK-043
 
   - id: MS-LRI-07
     group: LRI-G3
@@ -98,6 +124,11 @@ microstructures:
     diagnostic_prompt: What can you now do yourself because of the hint?
     remediation_hint: Reduce the hint to a cue and require the learner to supply the substantive relation or step.
     evidence_types: [EV-01, EV-02]
+    relations:
+    - type: contributes_to
+      target: LSK-071
+    - type: contributes_to
+      target: LSK-045
 
   - id: MS-LRI-08
     group: LRI-G3
@@ -109,6 +140,11 @@ microstructures:
     diagnostic_prompt: What exactly will you change, and what in the feedback tells you to change it?
     remediation_hint: Return only the feedback cue or criterion and require a new learner revision.
     evidence_types: [EV-04, EV-02]
+    relations:
+    - type: contributes_to
+      target: LSK-071
+    - type: contributes_to
+      target: LSK-047
 
   - id: MS-LRI-09
     group: LRI-G3
@@ -120,6 +156,9 @@ microstructures:
     diagnostic_prompt: Can you do the same operation on a new item without the previous answer?
     remediation_hint: Use a fresh item with the same underlying operation and reduced support.
     evidence_types: [EV-03, EV-04]
+    relations:
+    - type: contributes_to
+      target: LSK-071
 
   - id: MS-LRI-10
     group: LRI-G4
@@ -131,6 +170,11 @@ microstructures:
     diagnostic_prompt: What can you still reconstruct now without looking back at the earlier solution?
     remediation_hint: Use delayed reperformance with answer access removed until the first attempt is recorded.
     evidence_types: [EV-06]
+    relations:
+    - type: contributes_to
+      target: LSK-072
+    - type: contributes_to
+      target: LSK-002
 
   - id: MS-LRI-11
     group: LRI-G4
@@ -142,6 +186,9 @@ microstructures:
     diagnostic_prompt: What makes this new situation similar enough for the earlier method to apply, and what must change?
     remediation_hint: Use a new context and require the learner to select and adapt the operation before AI assistance.
     evidence_types: [EV-07]
+    relations:
+    - type: contributes_to
+      target: LSK-073
 
   - id: MS-LRI-12
     group: LRI-G4
@@ -153,6 +200,25 @@ microstructures:
     diagnostic_prompt: What performance evidence supports your confidence that you can do this independently?
     remediation_hint: Compare confidence with a fresh unsupported attempt and update the judgement from the evidence.
     evidence_types: [EV-02, EV-03, EV-06]
+    relations:
+    - type: contributes_to
+      target: LSK-047
+    - type: contributes_to
+      target: LSK-043
+
+  - id: MS-LRI-13
+    group: LRI-G4
+    actor: learner
+    label: explain_adaptation_to_new_context
+    description: Explain what stays the same and what has to change when a known operation is applied in a new context.
+    ai_takeover_risk: AI adapts the procedure to the new context and the learner applies the adapted version without seeing the link.
+    observable_signal: The learner solves the new case but cannot say which part of the earlier operation was kept or why a step changed.
+    diagnostic_prompt: What did you keep from the earlier task, and what did you have to change here?
+    remediation_hint: Ask the learner to compare the earlier and the new case and to name one element kept and one adapted, without AI.
+    evidence_types: [EV-02, EV-07, EV-12]
+    relations:
+      - {type: contributes_to, target: LSK-073}
+      - {type: contributes_to, target: LSK-070}
 
 relations:
   - type: contributes_to
