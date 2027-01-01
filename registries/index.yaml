@@ -133,6 +133,38 @@ microstructure_registries:
   - LSK-066
   - LSK-067
   path: microstructures/learner-inquiry-and-source-evaluation.yaml
+- id: REG-MS-LEARNER-KNOW
+  actor: learner
+  skills:
+  - LSK-001
+  - LSK-004
+  - LSK-005
+  - LSK-010
+  - LSK-011
+  - LSK-012
+  - LSK-013
+  - LSK-014
+  - LSK-015
+  - LSK-017
+  path: microstructures/learner-orientation-and-knowledge-building.yaml
+- id: REG-MS-LEARNER-CREATE
+  actor: learner
+  skills:
+  - LSK-029
+  - LSK-030
+  - LSK-031
+  - LSK-032
+  - LSK-033
+  path: microstructures/learner-creation-and-production.yaml
+- id: REG-MS-LEARNER-SOCIAL
+  actor: learner
+  skills:
+  - LSK-050
+  - LSK-051
+  - LSK-052
+  - LSK-054
+  - LSK-056
+  path: microstructures/learner-social-interaction-and-collaboration.yaml
 human_action_maps:
 - id: REG-HUMAN-ACTION-MAP-NL
   actor: learner

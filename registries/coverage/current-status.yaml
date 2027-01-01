@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.2.0-candidate
+artifact_version: 0.3.0-candidate
 status: candidate_status
 purpose: Gives the current registry-coverage position after applying resolutions from the initial coverage audit.
   The detailed audit remains an inspectable baseline; this file records the current state after accepted additions
@@ -15,15 +15,15 @@ current_summary:
   learner:
     skill_count: 56
     deep: 13
-    partial: 23
-    none: 20
+    partial: 43
+    none: 0
   ai_interaction_cross_cutting:
     skill_count: 24
     deep: 0
     partial: 11
     none: 13
-  microstructure_registries: 10
-  microstructure_count: 116
+  microstructure_registries: 13
+  microstructure_count: 159
 new_deep_coverage:
 - LSK-040
 - LSK-041
@@ -114,8 +114,12 @@ current_priority_order:
   - LSK-015
   - LSK-016
   - LSK-017
+  progress: Candidate operations added for the ten skills without decomposition; LSK-003 and LSK-016 keep their
+    earlier partial status. Review remaining depth and reuse against concrete cases.
 - priority: 7
   target: creation_social_collaboration_and_professional_reflection
+  progress: Learner creation, social interaction and collaboration operations added; professional reflection is
+    unchanged.
 interpretation_rules:
 - Coverage is a registry-development status, not EAI case conformance.
 - Deep coverage means candidate-stage decomposition exists; it does not mean empirical construct validation is complete.

@@ -1,0 +1,307 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-LEARNER-KNOW
+  label: orientation_and_knowledge_building
+  actor: learner
+  primary_skills:
+  - LSK-001
+  - LSK-004
+  - LSK-005
+  - LSK-010
+  - LSK-011
+  - LSK-012
+  - LSK-013
+  - LSK-014
+  - LSK-015
+  - LSK-017
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations when
+    learners orient on a task and build, select and organise knowledge.
+  note: Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
+    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI takeover
+    risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie (EAI_Project_Structure/config/matrix_td_structured.json).
+    Definitions draw on the Dutch Human Action Map in registries/human-actions/ and on the observable examples in registries/skills/learner.yaml.
+    Scores, score bands and task-density norms from E_AI 5.6 are not adopted.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps using earlier EAI material
+    adapted to learner operations. Their exact boundaries have not been independently or empirically validated. No effectiveness,
+    automatic protection or complete skill coverage is claimed.
+groups:
+- id: LKB-G1
+  label: task_orientation_and_questioning
+- id: LKB-G2
+  label: selection_and_organisation
+- id: LKB-G3
+  label: concept_building_and_comparison
+microstructures:
+- id: MS-LKB-01
+  group: LKB-G1
+  actor: learner
+  label: restate_task_in_own_terms
+  description: Restate what the task asks and what result is intended, in one's own terms, before execution begins.
+  ai_takeover_risk: AI rewrites or summarises the task and the learner starts from that version without checking it against
+    the original.
+  observable_signal: The restatement follows an AI summary but misses a requirement of the original task.
+  diagnostic_prompt: In your own words, what does this task ask you to produce, and for whom?
+  remediation_hint: Hide the AI summary, let the learner restate the task from the original and compare the two.
+  relations:
+  - type: contributes_to
+    target: LSK-001
+- id: MS-LKB-02
+  group: LKB-G1
+  actor: learner
+  label: identify_constraints_and_success_criteria
+  description: Identify the constraints, scope limits and criteria that define a successful result.
+  ai_takeover_risk: AI supplies a checklist of criteria that the learner adopts without knowing where each criterion
+    comes from.
+  observable_signal: The learner cannot say which constraint comes from the task and which was added.
+  diagnostic_prompt: Which limits does the task set, and how will you know the result is good enough?
+  remediation_hint: Let the learner mark each criterion in the task text before any AI checklist is shown.
+  relations:
+  - type: contributes_to
+    target: LSK-001
+- id: MS-LKB-03
+  group: LKB-G1
+  actor: learner
+  label: narrow_broad_question_to_answerable_question
+  description: Narrow a broad interest or topic into a question that the available time, sources and methods can answer.
+  ai_takeover_risk: AI proposes a polished question and the learner adopts it without knowing what makes it answerable.
+  observable_signal: The learner cannot explain what was narrowed or which broader question was set aside.
+  diagnostic_prompt: What was your first question, and what did you change to make it answerable?
+  remediation_hint: Ask for the broad version first and let the learner narrow it in one explicit step before AI feedback.
+  relations:
+  - type: contributes_to
+    target: LSK-004
+- id: MS-LKB-04
+  group: LKB-G1
+  actor: learner
+  label: state_testable_expectation
+  description: State what one expects to happen or to find, and which observation would contradict that expectation.
+  ai_takeover_risk: AI generates the hypothesis and its justification, so the learner tests a claim they did not form.
+  observable_signal: The learner cannot name an observation that would show the expectation to be wrong.
+  diagnostic_prompt: What do you expect, and which result would make you change your mind?
+  remediation_hint: Have the learner write the expectation and one contradicting observation before any AI input.
+  relations:
+  - type: contributes_to
+    target: LSK-005
+- id: MS-LKB-05
+  group: LKB-G1
+  actor: learner
+  label: ground_expectation_in_prior_knowledge
+  description: Connect the expectation to prior knowledge or an earlier observation and name what remains uncertain.
+  ai_takeover_risk: AI supplies background reasoning that the learner repeats as the basis for their own expectation.
+  observable_signal: The justification uses terms or sources the learner cannot explain.
+  diagnostic_prompt: What do you already know that makes this expectation plausible, and what are you unsure about?
+  remediation_hint: Ask the learner to link the expectation to one thing learned earlier, in their own words, before
+    AI support.
+  relations:
+  - type: contributes_to
+    target: LSK-005
+- id: MS-LKB-06
+  group: LKB-G2
+  actor: learner
+  label: select_information_against_task_question
+  description: Decide which information contributes to the current task question and set aside what does not.
+  ai_takeover_risk: AI filters or summarises the material, so the relevance decision is never made by the learner.
+  observable_signal: The learner selects material without weighing its content or stating why it matters for the question.
+  diagnostic_prompt: Why does this piece of information matter for your question, and what did you leave out?
+  remediation_hint: Give unfiltered material with one plausible distractor; the learner selects and justifies before
+    seeing an AI summary.
+  relations:
+  - type: contributes_to
+    target: LSK-010
+- id: MS-LKB-07
+  group: LKB-G2
+  actor: learner
+  label: identify_main_idea
+  description: Identify the central idea or message that the rest of a text, discussion or data set supports.
+  ai_takeover_risk: AI summarises and the learner takes the AI's choice of main point as given.
+  observable_signal: The stated main idea matches an AI summary, but the learner cannot point to where the source carries
+    it.
+  diagnostic_prompt: What is the one point the rest of this text supports, and where do you see it?
+  remediation_hint: Ask for the main idea in one sentence without AI, then compare it with an AI summary and explain
+    the difference.
+  relations:
+  - type: contributes_to
+    target: LSK-011
+- id: MS-LKB-08
+  group: LKB-G2
+  actor: learner
+  label: classify_supporting_and_peripheral_detail
+  description: Sort the remaining information into supporting, peripheral or off-topic detail while keeping the line
+    of the text intact.
+  ai_takeover_risk: AI compresses the text, so the learner never decides what is secondary.
+  observable_signal: Peripheral details are treated as central, or supporting details are dropped so that the line of
+    reasoning breaks.
+  diagnostic_prompt: Which details support the main idea, and which could be removed without loss?
+  remediation_hint: Have the learner mark details as main, supporting or peripheral on the original text.
+  relations:
+  - type: contributes_to
+    target: LSK-011
+- id: MS-LKB-09
+  group: LKB-G2
+  actor: learner
+  label: choose_organising_structure
+  description: Choose a structure such as categories, sequence, hierarchy or map that fits the purpose and makes relations
+    visible.
+  ai_takeover_risk: AI produces a finished table, outline or map and the learner only fills it in.
+  observable_signal: The learner cannot explain why this structure was chosen or what another structure would show.
+  diagnostic_prompt: Why did you organise it this way, and what would a different order make visible?
+  remediation_hint: Let the learner sketch a structure before AI formatting and compare it with one alternative structure.
+  relations:
+  - type: contributes_to
+    target: LSK-017
+- id: MS-LKB-10
+  group: LKB-G2
+  actor: learner
+  label: place_information_by_consistent_criterion
+  description: Place each item in the chosen structure and check that all placements follow one consistent criterion.
+  ai_takeover_risk: AI sorts the items and the learner accepts the categories without testing them.
+  observable_signal: Items in one category follow different criteria, or the learner cannot justify a placement.
+  diagnostic_prompt: Which criterion decides where this item goes?
+  remediation_hint: Remove the AI placement of a few items and let the learner place and justify them.
+  relations:
+  - type: contributes_to
+    target: LSK-017
+  - type: contributes_to
+    target: LSK-010
+- id: MS-LKB-11
+  group: LKB-G3
+  actor: learner
+  label: sort_examples_and_nonexamples
+  description: Decide whether cases are examples or non-examples of a concept and name the feature that decides.
+  ai_takeover_risk: AI provides the definition and examples; the learner recognises the wording but not the defining
+    feature.
+  observable_signal: The learner follows the explanation but cannot classify a new borderline case.
+  diagnostic_prompt: Is this a case of the concept, and which feature decides?
+  remediation_hint: Present a new borderline case without AI and ask for a classification with the deciding feature.
+  relations:
+  - type: contributes_to
+    target: LSK-012
+- id: MS-LKB-12
+  group: LKB-G3
+  actor: learner
+  label: define_concept_in_own_terms
+  description: State what a concept means in one's own words and distinguish it from a closely related concept.
+  ai_takeover_risk: An AI definition is copied or lightly rephrased.
+  observable_signal: The definition uses source wording and collapses when a related concept is introduced.
+  diagnostic_prompt: How would you explain this concept to a classmate, and how does it differ from a related one?
+  remediation_hint: Ask for a definition without access to the source, followed by a contrast with a related concept.
+  relations:
+  - type: contributes_to
+    target: LSK-012
+  - type: contributes_to
+    target: LSK-014
+- id: MS-LKB-13
+  group: LKB-G3
+  actor: learner
+  label: state_and_explain_relation
+  description: Name the relation between two concepts or pieces of information, such as cause, part, condition or contrast,
+    and explain why it holds.
+  ai_takeover_risk: AI generates a concept map or explanation and the learner reproduces links without their meaning.
+  observable_signal: Links are present but unlabelled, or the learner cannot explain why a link holds.
+  diagnostic_prompt: What is the relation between these two, and why does it hold?
+  remediation_hint: Remove the link labels from an AI map and ask the learner to label and explain them.
+  relations:
+  - type: contributes_to
+    target: LSK-013
+- id: MS-LKB-14
+  group: LKB-G3
+  actor: learner
+  label: connect_new_content_to_prior_knowledge
+  description: Relate new content to what the learner already knows and state what is new or different.
+  ai_takeover_risk: AI recaps the prior knowledge and draws the connection itself.
+  observable_signal: The learner recognises earlier terms but does not connect them to the new topic.
+  diagnostic_prompt: What did you already know that helps here, and what is new?
+  remediation_hint: Ask the learner to retrieve prior knowledge before any AI recap and then to state the connection.
+  relations:
+  - type: contributes_to
+    target: LSK-013
+- id: MS-LKB-15
+  group: LKB-G3
+  actor: learner
+  label: generalise_from_cases
+  description: Formulate a general principle from several cases and state where it stops applying.
+  ai_takeover_risk: AI states the principle and the learner memorises it without seeing how the cases support it.
+  observable_signal: The learner states the principle but cannot name a case that fits it or a case where it fails.
+  diagnostic_prompt: Which of these cases shows the principle, and where would it not hold?
+  remediation_hint: Give the cases without the principle; the learner formulates it and tests it on a new case.
+  relations:
+  - type: contributes_to
+    target: LSK-013
+- id: MS-LKB-16
+  group: LKB-G3
+  actor: learner
+  label: paraphrase_without_source_wording
+  description: Reconstruct the meaning of a passage without the source in view, keeping its conditions and limits.
+  ai_takeover_risk: AI paraphrases the passage and the learner's text is reworded output rather than reconstructed meaning.
+  observable_signal: The text swaps synonyms but drops a condition or changes the meaning.
+  diagnostic_prompt: Without looking at the text, what does it say, and under which condition does it hold?
+  remediation_hint: Remove the source and the AI paraphrase and ask for an explanation with one own example.
+  relations:
+  - type: contributes_to
+    target: LSK-014
+- id: MS-LKB-17
+  group: LKB-G3
+  actor: learner
+  label: explain_with_own_example
+  description: Give an example that is not taken from the source and that shows the meaning has been understood.
+  ai_takeover_risk: AI supplies the example.
+  observable_signal: The example comes from the source or does not fit the stated meaning.
+  diagnostic_prompt: Can you give an example of your own that shows this?
+  remediation_hint: Ask for a new example in a different context and check whether it fits.
+  relations:
+  - type: contributes_to
+    target: LSK-014
+- id: MS-LKB-18
+  group: LKB-G3
+  actor: learner
+  label: choose_comparison_criteria
+  description: Choose criteria that fit the purpose of a comparison before comparing.
+  ai_takeover_risk: AI generates a comparison table with its own criteria and the learner fills it in or reads it.
+  observable_signal: The learner lists similarities and differences but cannot say why these criteria matter.
+  diagnostic_prompt: For what purpose are you comparing, and which criteria fit that purpose?
+  remediation_hint: Ask for two criteria and their relevance before any AI comparison is shown.
+  relations:
+  - type: contributes_to
+    target: LSK-015
+- id: MS-LKB-19
+  group: LKB-G3
+  actor: learner
+  label: apply_criterion_to_both_items
+  description: Apply each criterion to both items and state the resulting similarity or difference and whether it matters.
+  ai_takeover_risk: AI writes the comparison, and surface differences replace criterion-based ones.
+  observable_signal: Differences are listed without a criterion or concern only surface features.
+  diagnostic_prompt: On this criterion, how do the two differ, and does that difference matter?
+  remediation_hint: Cover the AI output and ask the learner to apply one criterion to both items and explain the result.
+  relations:
+  - type: contributes_to
+    target: LSK-015
+relations:
+- type: contributes_to
+  target: LSK-001
+- type: contributes_to
+  target: LSK-004
+- type: contributes_to
+  target: LSK-005
+- type: contributes_to
+  target: LSK-010
+- type: contributes_to
+  target: LSK-011
+- type: contributes_to
+  target: LSK-012
+- type: contributes_to
+  target: LSK-013
+- type: contributes_to
+  target: LSK-014
+- type: contributes_to
+  target: LSK-015
+- type: contributes_to
+  target: LSK-017
+boundary_notes:
+- 'Reuse existing operations where the contextual human action is the same: MS-LRP-01 for task interpretation, MS-LIQ-01
+  for bounding a question and MS-LRI-03 for reconstructing a relation.'
+- Select operations only where they distinguish materially different allocation, evidence or handback conditions.
+- AI output that the learner edits or selects from is not evidence of the learner's selection, structure or meaning (EAI-R037).

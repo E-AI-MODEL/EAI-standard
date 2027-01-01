@@ -1,0 +1,193 @@
+standard_version: 0.6.0
+artifact_version: 0.1.0-candidate
+status: candidate
+registry_focus:
+  id: REG-MS-LEARNER-SOCIAL
+  label: social_interaction_and_collaboration
+  actor: learner
+  primary_skills:
+  - LSK-050
+  - LSK-051
+  - LSK-052
+  - LSK-054
+  - LSK-056
+  description: Candidate operations for distinguishing human execution, AI contribution and fitting observations when
+    learners listen, explain, give feedback, collaborate and decide together.
+  note: Operation names adapt the microvaardigheden listed per kernhandeling in E-AI-MODEL/office-prompt-architect-eai
+    (src/data/scenarios.ts) and the learner core learning actions, minimum and maximum microdescriptors and AI takeover
+    risks of the E_AI 5.6 task-density matrix in E-AI-MODEL/eai-model-5-serie (EAI_Project_Structure/config/matrix_td_structured.json).
+    Definitions draw on the Dutch Human Action Map in registries/human-actions/ and on the observable examples in registries/skills/learner.yaml.
+    Scores, score bands and task-density norms from E_AI 5.6 are not adopted.
+scientific_status:
+  classification: candidate_taxonomy
+  statement: These operational distinctions address the documented registry coverage gaps using earlier EAI material
+    adapted to learner operations. Their exact boundaries have not been independently or empirically validated. No effectiveness,
+    automatic protection or complete skill coverage is claimed.
+groups:
+- id: LSC-G1
+  label: listening_and_explaining
+- id: LSC-G2
+  label: peer_feedback
+- id: LSC-G3
+  label: collaboration_and_joint_decision
+microstructures:
+- id: MS-LSC-01
+  group: LSC-G1
+  actor: learner
+  label: paraphrase_other_contribution
+  description: Restate another person's point in one's own words and check the restatement with that person.
+  ai_takeover_risk: AI summarises the discussion and learners respond to the summary instead of to each other.
+  observable_signal: The response addresses a point the other person did not make.
+  diagnostic_prompt: What did your classmate say, in your words, and did they agree with your summary?
+  remediation_hint: Before responding, require a paraphrase that the speaker confirms.
+  relations:
+  - type: contributes_to
+    target: LSK-050
+- id: MS-LSC-02
+  group: LSC-G1
+  actor: learner
+  label: ask_clarifying_question
+  description: Ask a question that targets an unclear part of another person's contribution.
+  ai_takeover_risk: AI explains the other person's point, so the learner no longer asks.
+  observable_signal: Questions are generic or are directed at AI rather than at the speaker.
+  diagnostic_prompt: Which part of what they said is unclear to you?
+  remediation_hint: Require one clarifying question to the speaker before AI is consulted.
+  relations:
+  - type: contributes_to
+    target: LSK-050
+- id: MS-LSC-03
+  group: LSC-G1
+  actor: learner
+  label: adapt_explanation_to_listener
+  description: Adjust an explanation to what the listener already knows by choosing an example and a level of detail.
+  ai_takeover_risk: AI writes the explanation and the learner reads it out.
+  observable_signal: The explanation does not change when the listener signals confusion.
+  diagnostic_prompt: What does your listener already know, and which example would help them?
+  remediation_hint: Let the learner explain without notes, ask the listener what is unclear and let the learner adjust.
+  relations:
+  - type: contributes_to
+    target: LSK-051
+- id: MS-LSC-04
+  group: LSC-G1
+  actor: learner
+  label: answer_follow_up_by_reconstructing_reasoning
+  description: Answer a follow-up question by reconstructing the reasoning rather than repeating the explanation.
+  ai_takeover_risk: AI is consulted for the answer to each follow-up question.
+  observable_signal: The learner repeats the same wording or defers to AI.
+  diagnostic_prompt: Can you explain that part in another way?
+  remediation_hint: Ask one unplanned follow-up question without AI access.
+  relations:
+  - type: contributes_to
+    target: LSK-051
+- id: MS-LSC-05
+  group: LSC-G2
+  actor: learner
+  label: locate_feedback_in_the_work
+  description: Point to the specific part of another person's work that a feedback point concerns.
+  ai_takeover_risk: AI generates general feedback that the learner passes on.
+  observable_signal: Feedback is general and is not located in the work.
+  diagnostic_prompt: Which sentence or step does your feedback refer to?
+  remediation_hint: Require that each feedback point marks or quotes its place in the work.
+  relations:
+  - type: contributes_to
+    target: LSK-052
+- id: MS-LSC-06
+  group: LSC-G2
+  actor: learner
+  label: connect_feedback_to_criterion
+  description: Relate a feedback point to a goal or success criterion and say why it matters.
+  ai_takeover_risk: AI matching against a rubric replaces the learner's judgement.
+  observable_signal: The learner cannot name the criterion behind the feedback.
+  diagnostic_prompt: Which criterion does this point relate to?
+  remediation_hint: Provide the criteria and ask the learner to link one feedback point to one criterion.
+  relations:
+  - type: contributes_to
+    target: LSK-052
+- id: MS-LSC-07
+  group: LSC-G2
+  actor: learner
+  label: suggest_next_step_without_rewriting
+  description: Suggest a next step the receiver can carry out, without rewriting the work for them.
+  ai_takeover_risk: AI rewrites the work as feedback, so the receiver's next action is taken over.
+  observable_signal: The feedback contains a rewritten version instead of a step.
+  diagnostic_prompt: What could the author do next, without you doing it for them?
+  remediation_hint: Exclude rewritten text from feedback and require one actionable suggestion.
+  relations:
+  - type: contributes_to
+    target: LSK-052
+- id: MS-LSC-08
+  group: LSC-G3
+  actor: learner
+  label: agree_roles_and_responsibilities
+  description: Agree who does what and who is responsible for which part, and record the agreement.
+  ai_takeover_risk: AI assigns roles and planning, and learners receive the group structure passively.
+  observable_signal: Learners cannot say who agreed to what or why the roles were divided this way.
+  diagnostic_prompt: Who is responsible for which part, and how did you decide?
+  remediation_hint: Let the group divide the roles before any AI planning and record the agreement.
+  relations:
+  - type: contributes_to
+    target: LSK-054
+- id: MS-LSC-09
+  group: LSC-G3
+  actor: learner
+  label: coordinate_contributions_and_raise_problems
+  description: Align one's own contribution with others during the work and raise problems with the group.
+  ai_takeover_risk: AI merges the contributions and hides the conflicts between them.
+  observable_signal: The final product contains contradictions that no group member noticed or raised.
+  diagnostic_prompt: Where does your part depend on someone else's, and which problem did you raise?
+  remediation_hint: Hold a short check-in in which each member states progress and one dependency.
+  relations:
+  - type: contributes_to
+    target: LSK-054
+- id: MS-LSC-10
+  group: LSC-G3
+  actor: learner
+  label: state_own_interest_and_identify_others
+  description: State one's own interest or position and identify the interests behind the positions of others.
+  ai_takeover_risk: AI summarises the positions and proposes a compromise, so learners do not articulate interests.
+  observable_signal: Learners argue positions but cannot state another person's underlying interest.
+  diagnostic_prompt: What matters most to you here, and what matters most to them?
+  remediation_hint: Ask each learner to state their own interest and one other interest before options are discussed.
+  relations:
+  - type: contributes_to
+    target: LSK-056
+- id: MS-LSC-11
+  group: LSC-G3
+  actor: learner
+  label: list_objections_and_make_tradeoffs_explicit
+  description: List objections to the options and make the trade-offs between them explicit.
+  ai_takeover_risk: AI weighs the options and the group accepts the AI recommendation as its decision.
+  observable_signal: The decision matches the AI recommendation and no objection is recorded.
+  diagnostic_prompt: Which objections did you weigh, and what did you give up?
+  remediation_hint: Require a list of objections and a stated trade-off before the decision.
+  relations:
+  - type: contributes_to
+    target: LSK-056
+- id: MS-LSC-12
+  group: LSC-G3
+  actor: learner
+  label: record_and_justify_joint_decision
+  description: Record the joint decision with its reasons so that every member can explain it.
+  ai_takeover_risk: AI writes the rationale for the decision.
+  observable_signal: Members give different accounts of what was decided or why.
+  diagnostic_prompt: What did you decide together, and why?
+  remediation_hint: Ask one member to explain the decision without notes.
+  relations:
+  - type: contributes_to
+    target: LSK-056
+relations:
+- type: contributes_to
+  target: LSK-050
+- type: contributes_to
+  target: LSK-051
+- type: contributes_to
+  target: LSK-052
+- type: contributes_to
+  target: LSK-054
+- type: contributes_to
+  target: LSK-056
+boundary_notes:
+- Each operation is performed by an individual learner within a group; group outcomes do not show which learner performed
+  it (EAI-R013).
+- Reuse MS-ARG-16 for weighing perspectives when a joint decision depends on argumentation.
+- Where a collaboration case concerns relational meaning, inference about the learner stays bounded and reviewable (EAI-R025).
