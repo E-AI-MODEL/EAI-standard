@@ -36,6 +36,9 @@ entries:
       nl: >-
         Kijk voorbij het product en benoem welke betekenisvolle leerhandelingen de leerling nog zelf uitvoert.
     related: [core_learning_action, meaning_making_vs_addition, question_emergence, process_evidence]
+    eai_refs:
+      definitions: [core_learning_action]
+      rules: [EAI-R035, EAI-R037]
   - id: action
     term: {en: Action, nl: Handeling}
     label: common_term
@@ -146,6 +149,9 @@ entries:
         Compare the intended and actual division of work at several moments in the activity.
       nl: Vergelijk op meerdere momenten de bedoelde en feitelijke taakverdeling.
     related: [task_density, cognitive_displacement, didactic_distortion]
+    eai_refs:
+      definitions: [task_density, allocation]
+      rules: [EAI-R004, EAI-R036]
   - id: ai_support
     term: {en: AI Support, nl: AI-ondersteuning}
     label: common_term
@@ -211,6 +217,11 @@ entries:
       en: Protect moments in which no answer, route or question has yet been supplied.
       nl: Bescherm momenten waarop nog geen antwoord, route of vraag is aangeboden.
     related: [question_emergence, closure_bias, truth_apathy]
+    descriptive:
+      en: >-
+        Names the situation in which EAI is used. The standard describes cases within that situation; it has no element for the era itself.
+      nl: >-
+        Benoemt de situatie waarin EAI wordt gebruikt. De standaard beschrijft casussen binnen die situatie en heeft geen element voor het tijdperk zelf.
   - id: attention
     term: {en: Attention, nl: Aandacht}
     label: common_term
@@ -336,6 +347,11 @@ entries:
       nl: >-
         Open een afgerond antwoord opnieuw: wat ontbreekt, wordt aangenomen, is onzeker of onvoldoende gecontroleerd?
     related: [illusion_of_completeness, sycophantic_completion, truth_apathy]
+    descriptive:
+      en: >-
+        Names a tendency in how people experience fluent answers. A case cannot record it as a fact; its effect shows up as missing evidence under EAI-R006 and EAI-R024.
+      nl: >-
+        Benoemt een neiging in hoe mensen vloeiende antwoorden ervaren. Een casus kan die niet als feit vastleggen; het effect zie je als ontbrekend bewijs onder EAI-R006 en EAI-R024.
   - id: cognitive_displacement
     term: {en: Cognitive Displacement, nl: Cognitieve verplaatsing}
     label: eai_meaning
@@ -360,6 +376,10 @@ entries:
       nl: >-
         Bepaal eerst de kernhandeling en controleer daarna wie die handeling feitelijk uitvoert.
     related: [task_density, reverse_scaffolding, oversupport]
+    eai_refs:
+      definitions: [allocation, support_replacement_boundary]
+      identifiers: [AIA-10, AIA-11]
+      rules: [EAI-R036]
   - id: cognitive_offloading
     term: {en: Cognitive Offloading, nl: Cognitieve uitbesteding}
     label: common_term
@@ -587,6 +607,10 @@ entries:
       nl: >-
         Vergelijk de oorspronkelijke leerlinghandeling met wat na toevoeging van AI nog bij de leerling ligt.
     related: [ai_drift, cognitive_displacement, task_density]
+    eai_refs:
+      definitions: [task_density, core_learning_action]
+      rules: [EAI-R036, EAI-R037]
+      diagnostics: [EAI-D031, EAI-D032]
   - id: education_in_the_loop
     term: {en: Education in the Loop (EITL), nl: Education in the Loop (EITL)}
     nl_translation: Onderwijs in de beslislus (EITL)
@@ -830,6 +854,11 @@ entries:
       nl: >-
         Vraag welke perspectieven, uitzonderingen, onzekerheden of voorwaarden ontbreken.
     related: [closure_bias, pseudo_complexity]
+    descriptive:
+      en: >-
+        Names an impression created by the form of an answer. The standard does not judge answer content, so there is no element to link to.
+      nl: >-
+        Benoemt een indruk die de vorm van een antwoord wekt. De standaard beoordeelt geen antwoordinhoud, dus er is geen element om naar te verwijzen.
   - id: independent_evidence
     term: {en: Independent Evidence, nl: Bewijs van zelfstandige beheersing}
     label: eai_formalisation
@@ -1149,6 +1178,10 @@ entries:
       nl: >-
         Beperk de conclusie tot wat het product werkelijk laat zien; voeg ander bewijs toe voor sterkere claims.
     related: [learning_evidence, evidence_function_shift]
+    eai_refs:
+      definitions: [evidence_function_shift]
+      rules: [EAI-R024, EAI-R038]
+      diagnostics: [EAI-D033]
   - id: oversupport
     term: {en: Oversupport, nl: Overondersteuning}
     label: eai_term
@@ -1279,6 +1312,9 @@ entries:
       en: Judge product quality and cognitive presence separately.
       nl: Beoordeel productkwaliteit en cognitieve aanwezigheid afzonderlijk.
     related: [learning_evidence, process_evidence, task_density]
+    eai_refs:
+      definitions: [performance, human_evidence]
+      rules: [EAI-R005, EAI-R008, EAI-R024]
   - id: problem_solving
     term: {en: Problem Solving, nl: Probleemoplossen}
     label: common_term
@@ -1371,6 +1407,8 @@ entries:
       nl: >-
         Laat de leerling het complexe deel zelfstandig reconstrueren, uitleggen en toepassen.
     related: [illusion_of_completeness, output_evidence]
+    eai_refs:
+      rules: [EAI-R006, EAI-R024]
   - id: question_emergence
     term: {en: Question Emergence, nl: Het ontstaan van de vraag}
     label: eai_formalisation
@@ -1463,6 +1501,8 @@ entries:
       nl: >-
         Ga terug naar één concrete beslissing en reconstrueer de AI-bijdrage, de eigen afweging en een alternatieve route.
     related: [trace_back_prompting, justification_mapping, controlled_detachment]
+    eai_refs:
+      identifiers: [EV-08, EV-10, REM-04]
   - id: responsibility
     term: {en: Responsibility, nl: Verantwoordelijkheid}
     label: common_term
@@ -1550,6 +1590,10 @@ entries:
       nl: >-
         Breng de ondersteuning door de tijd in kaart en markeer welk deel vervolgens moet worden teruggegeven aan de leerling.
     related: [oversupport, controlled_detachment, task_density]
+    eai_refs:
+      definitions: [support_replacement_boundary]
+      identifiers: [REM-02]
+      rules: [EAI-R036]
   - id: scaffolding
     term: {en: Scaffolding, nl: Scaffolding}
     label: common_term
@@ -1640,6 +1684,11 @@ entries:
       nl: >-
         Laat waar passend eerst tegenbewijs, alternatieven of tegenspraak zoeken voordat de redenering wordt voltooid.
     related: [closure_bias, truth_apathy]
+    descriptive:
+      en: >-
+        Names a behaviour pattern of generative systems. The AI actions in the standard describe what AI does in a task, not how agreeable its output is.
+      nl: >-
+        Benoemt een gedragspatroon van generatieve systemen. De AI-handelingen in de standaard beschrijven wat AI in een taak doet, niet hoe instemmend de output is.
   - id: task_density
     term: {en: Task Density, nl: Taakdichtheid}
     label: eai_term
@@ -1689,6 +1738,8 @@ entries:
       nl: >-
         Start bij één concrete passage of beslissing en traceer terug naar AI-voorstel, eigen keuze en reden.
     related: [justification_mapping, reflective_re_entry, didactic_controllability]
+    eai_refs:
+      identifiers: [EV-08, EV-14]
   - id: transfer
     term: {en: Transfer, nl: Transfer}
     label: common_term
@@ -1759,6 +1810,11 @@ entries:
       nl: >-
         Maak onderscheid tussen wat bekend, aangenomen, onzeker, onbewezen en nog te controleren is.
     related: [closure_bias, illusion_of_completeness, question_emergence]
+    descriptive:
+      en: >-
+        Names a change in a learner's disposition over time. The standard records actions and evidence in a case, not dispositions.
+      nl: >-
+        Benoemt een verandering in de houding van een lerende over langere tijd. De standaard legt handelingen en bewijs in een casus vast, geen houdingen.
   - id: uncertainty
     term: {en: Uncertainty, nl: Onzekerheid}
     label: common_term

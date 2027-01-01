@@ -59,9 +59,12 @@ Each entry in `terms.yaml` has:
 - `distinction` (optional): how the term differs from a neighbouring term;
 - `practical_use`: what to do with the term in practice;
 - `related` (optional): ids of related entries;
-- `eai_refs` (optional): pointers into the repository: `proposal_concepts` in the 0.5 proposal, `definitions` in [`standard/definitions.yaml`](../standard/definitions.yaml), and `identifiers` such as `EV-*`, `AIA-*` and `REM-*`.
+- `eai_refs` (optional): pointers into the repository: `proposal_concepts` in the 0.5 proposal, `definitions` in [`standard/definitions.yaml`](../standard/definitions.yaml), `identifiers` such as `EV-*`, `AIA-*` and `REM-*`, `rules` (`EAI-R*`), `diagnostics` (`EAI-D*`) and `profiles` (`CP-*`).
+- `descriptive` (optional, not together with `eai_refs`): why an EAI-specific term deliberately has no counterpart in the standard. Such a term names a phenomenon or context that helps understanding, but it is not something a case records or a validator checks.
 
 The `eai_refs` were added when the dictionary was imported. They are navigation aids, not equivalence claims: a pointer from *Process Evidence* to `EV-14` says that the evidence type is where the concept shows up in the standard, not that the two are the same construct. Promoted concepts now point to canonical definitions; unpromoted proposal terms are retained as historical references.
+
+Every EAI-specific term (label other than `common_term`) has either `eai_refs` or `descriptive`. CI enforces this through `scripts/route_status.py --require-dictionary-links`.
 
 ## Dutch sector terms
 

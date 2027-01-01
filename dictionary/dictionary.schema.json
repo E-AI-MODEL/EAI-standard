@@ -214,9 +214,38 @@
                 "type": "string",
                 "pattern": "^(EV|AIA|REM|MS|TSK|LSK|AIS|POS)-[A-Z0-9-]+$"
               }
+            },
+            "rules": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^EAI-R[0-9]{3}$"
+              }
+            },
+            "diagnostics": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^EAI-D[0-9]{3}$"
+              }
+            },
+            "profiles": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^CP-[0-9]{2}$"
+              }
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "descriptive": {
+          "$ref": "#/$defs/text",
+          "description": "Why this EAI term deliberately has no counterpart in the standard: it names a phenomenon or context for understanding, not something a case records or a validator checks. Mutually exclusive with eai_refs."
         }
       },
       "oneOf": [
@@ -258,7 +287,17 @@
           "definition"
         ]
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "eai_refs",
+              "descriptive"
+            ]
+          }
+        }
+      ]
     }
   }
 }

@@ -161,6 +161,8 @@ Een geleidelijke verschuiving waarbij de focus, intentie of handelingsverdeling 
 
 Verwant: [Taakdichtheid](#task_density) · [Cognitieve verplaatsing](#cognitive_displacement) · [Didactische vervorming](#didactic_distortion)
 
+EAI-verwijzingen: `task_density`, `allocation`, `EAI-R004`, `EAI-R036`
+
 <a id="ai_support"></a>
 ### AI-ondersteuning · *AI Support*
 
@@ -196,6 +198,8 @@ Een onderwijscontext waarin antwoorden vrijwel onmiddellijk, vloeiend en overtui
 **Praktisch gebruik.** Bescherm momenten waarop nog geen antwoord, route of vraag is aangeboden.
 
 Verwant: [Het ontstaan van de vraag](#question_emergence) · [Closure Bias](#closure_bias) · [Truth Apathy](#truth_apathy)
+
+**Beschrijvend begrip.** Benoemt de situatie waarin EAI wordt gebruikt. De standaard beschrijft casussen binnen die situatie en heeft geen element voor het tijdperk zelf.
 
 <a id="autonomy"></a>
 ### Autonomie · *Autonomy*
@@ -316,6 +320,8 @@ De neiging om een vloeiend en afgerond antwoord als volledig te ervaren. De vorm
 
 Verwant: [Illusie van volledigheid](#illusion_of_completeness) · [Sycophantic Completion](#sycophantic_completion) · [Truth Apathy](#truth_apathy)
 
+**Beschrijvend begrip.** Benoemt een neiging in hoe mensen vloeiende antwoorden ervaren. Een casus kan die niet als feit vastleggen; het effect zie je als ontbrekend bewijs onder EAI-R006 en EAI-R024.
+
 <a id="presence_vs_performance"></a>
 ### Cognitieve aanwezigheid versus prestatie · *Presence vs Performance*
 
@@ -328,6 +334,8 @@ Het onderscheid tussen aantoonbare menselijke cognitieve activiteit tijdens het 
 **Praktisch gebruik.** Beoordeel productkwaliteit en cognitieve aanwezigheid afzonderlijk.
 
 Verwant: [Bewijs van leren](#learning_evidence) · [Procesbewijs](#process_evidence) · [Taakdichtheid](#task_density)
+
+EAI-verwijzingen: `performance`, `human_evidence`, `EAI-R005`, `EAI-R008`, `EAI-R024`
 
 <a id="cognitive_offloading"></a>
 ### Cognitieve uitbesteding · *Cognitive Offloading*
@@ -354,6 +362,8 @@ Het verschuiven van relevante denk- of leerhandelingen van de leerling naar het 
 **Praktisch gebruik.** Bepaal eerst de kernhandeling en controleer daarna wie die handeling feitelijk uitvoert.
 
 Verwant: [Taakdichtheid](#task_density) · [Reverse Scaffolding](#reverse_scaffolding) · [Overondersteuning](#oversupport)
+
+EAI-verwijzingen: `allocation`, `support_replacement_boundary`, `AIA-10`, `AIA-11`, `EAI-R036`
 
 <a id="context"></a>
 ### Context
@@ -420,6 +430,8 @@ Het menselijke proces waarin leren daadwerkelijk plaatsvindt: zoeken, kiezen, pr
 
 Verwant: [Kernhandeling](#core_learning_action) · [Betekenis geven versus toevoegen](#meaning_making_vs_addition) · [Het ontstaan van de vraag](#question_emergence) · [Procesbewijs](#process_evidence)
 
+EAI-verwijzingen: `core_learning_action`, `EAI-R035`, `EAI-R037`
+
 <a id="didactic_controllability"></a>
 ### Didactische controleerbaarheid · *Didactic Controllability*
 
@@ -447,6 +459,8 @@ Een verschuiving waarbij de zichtbare vorm van een leeractiviteit grotendeels in
 **Praktisch gebruik.** Vergelijk de oorspronkelijke leerlinghandeling met wat na toevoeging van AI nog bij de leerling ligt.
 
 Verwant: [AI-drift](#ai_drift) · [Cognitieve verplaatsing](#cognitive_displacement) · [Taakdichtheid](#task_density)
+
+EAI-verwijzingen: `task_density`, `core_learning_action`, `EAI-R036`, `EAI-R037`, `EAI-D031`, `EAI-D032`
 
 <a id="goal"></a>
 ### Doel · *Goal*
@@ -642,6 +656,8 @@ De indruk dat een antwoord inhoudelijk volledig is doordat het samenhangend en a
 
 Verwant: [Closure Bias](#closure_bias) · [Pseudo-Complexity](#pseudo_complexity)
 
+**Beschrijvend begrip.** Benoemt een indruk die de vorm van een antwoord wekt. De standaard beoordeelt geen antwoordinhoud, dus er is geen element om naar te verwijzen.
+
 <a id="intelligence"></a>
 ### Intelligentie · *Intelligence*
 
@@ -769,6 +785,8 @@ Informatie die uit het eindproduct of de uiteindelijke prestatie wordt afgeleid.
 
 Verwant: [Bewijs van leren](#learning_evidence) · [Evidence-Function Shift](#evidence_function_shift)
 
+EAI-verwijzingen: `evidence_function_shift`, `EAI-R024`, `EAI-R038`, `EAI-D033`
+
 <a id="oversupport"></a>
 ### Overondersteuning · *Oversupport*
 
@@ -874,6 +892,8 @@ De indruk van diepgang of complexiteit die ontstaat door rijke, volwassen of tec
 
 Verwant: [Illusie van volledigheid](#illusion_of_completeness) · [Outputbewijs](#output_evidence)
 
+EAI-verwijzingen: `EAI-R006`, `EAI-R024`
+
 <a id="reasoning"></a>
 ### Redeneren · *Reasoning*
 
@@ -910,6 +930,8 @@ Het doelgericht opnieuw betreden van het denkproces na AI-gebruik door te recons
 **Praktisch gebruik.** Ga terug naar één concrete beslissing en reconstrueer de AI-bijdrage, de eigen afweging en een alternatieve route.
 
 Verwant: [Trace-back Prompting](#trace_back_prompting) · [Justification Mapping](#justification_mapping) · [Controlled Detachment](#controlled_detachment)
+
+EAI-verwijzingen: `EV-08`, `EV-10`, `REM-04`
 
 <a id="retention"></a>
 ### Retentie · *Retention*
@@ -949,6 +971,8 @@ Een patroon waarin AI-ondersteuning niet afneemt naarmate de leerling verder kom
 
 Verwant: [Overondersteuning](#oversupport) · [Controlled Detachment](#controlled_detachment) · [Taakdichtheid](#task_density)
 
+EAI-verwijzingen: `support_replacement_boundary`, `REM-02`, `EAI-R036`
+
 <a id="scaffolding"></a>
 ### Scaffolding
 
@@ -972,6 +996,8 @@ Het verschijnsel waarbij een generatief systeem de aannames, voorkeuren of gedac
 **Praktisch gebruik.** Laat waar passend eerst tegenbewijs, alternatieven of tegenspraak zoeken voordat de redenering wordt voltooid.
 
 Verwant: [Closure Bias](#closure_bias) · [Truth Apathy](#truth_apathy)
+
+**Beschrijvend begrip.** Benoemt een gedragspatroon van generatieve systemen. De AI-handelingen in de standaard beschrijven wat AI in een taak doet, niet hoe instemmend de output is.
 
 <a id="task_density"></a>
 ### Taakdichtheid · *Task Density*
@@ -1002,6 +1028,8 @@ Een interventie waarbij de leerling vanaf een eindproduct, keuze of wijziging te
 **Praktisch gebruik.** Start bij één concrete passage of beslissing en traceer terug naar AI-voorstel, eigen keuze en reden.
 
 Verwant: [Justification Mapping](#justification_mapping) · [Reflective Re-Entry](#reflective_re_entry) · [Didactische controleerbaarheid](#didactic_controllability)
+
+EAI-verwijzingen: `EV-08`, `EV-14`
 
 <a id="transfer"></a>
 ### Transfer
@@ -1042,6 +1070,8 @@ De afname van de wil of neiging om actief te blijven onderzoeken wat waar, onzek
 **Praktisch gebruik.** Maak onderscheid tussen wat bekend, aangenomen, onzeker, onbewezen en nog te controleren is.
 
 Verwant: [Closure Bias](#closure_bias) · [Illusie van volledigheid](#illusion_of_completeness) · [Het ontstaan van de vraag](#question_emergence)
+
+**Beschrijvend begrip.** Benoemt een verandering in de houding van een lerende over langere tijd. De standaard legt handelingen en bewijs in een casus vast, geen houdingen.
 
 <a id="explainability"></a>
 ### Uitlegbaarheid · *Explainability*

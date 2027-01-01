@@ -10,6 +10,9 @@ quote the figures in the pull request.
     python scripts/route_status.py --require-test-coverage
                                               # exit 1 if a rule or diagnostic
                                               # has no test case or recorded reason
+    python scripts/route_status.py --require-dictionary-links
+                                              # exit 1 if an EAI-specific term has
+                                              # neither eai_refs nor descriptive
 """
 
 from __future__ import annotations
@@ -77,7 +80,7 @@ def measure() -> dict:
 
     dictionary = load("dictionary/terms.yaml")["entries"]
     eai_specific = [e for e in dictionary if e.get("label") != "common_term"]
-    unlinked = sorted(e["id"] for e in eai_specific if not e.get("eai_refs"))
+    unlinked = sorted(e["id"] for e in eai_specific if not (e.get("eai_refs") or e.get("descriptive")))
 
     actions = ids("standard/ai-actions.yaml", "AIA-", digits=2)
     criteria_text = (ROOT / "proposals/positive-decision-criteria/README.md").read_text(encoding="utf-8")
@@ -130,15 +133,23 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="print the full measurement as JSON")
     parser.add_argument("--require-test-coverage", action="store_true",
                         help="fail when a rule or diagnostic code has no test case or recorded reason")
+    parser.add_argument("--require-dictionary-links", action="store_true",
+                        help="fail when an EAI-specific term has neither eai_refs nor descriptive")
     args = parser.parse_args()
     m = measure()
     print(json.dumps(m, indent=2) if args.json else markdown(m))
+    status = 0
     if args.require_test_coverage:
         open_items = m["rules_without_test_case"]["open"] + m["diagnostics_without_test_case"]["open"]
         if open_items:
             print("\nWithout a test case or recorded reason: " + ", ".join(open_items))
-            return 1
-    return 0
+            status = 1
+    if args.require_dictionary_links:
+        unlinked = m["eai_terms_without_standard_link"]["open"]
+        if unlinked:
+            print("\nEAI-specific terms without eai_refs or descriptive: " + ", ".join(unlinked))
+            status = 1
+    return status
 
 
 if __name__ == "__main__":

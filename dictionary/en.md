@@ -113,6 +113,8 @@ The human process in which learning actually happens: searching, choosing, tryin
 
 Related: [Core Learning Action](#core_learning_action) · [Meaning-Making vs Addition](#meaning_making_vs_addition) · [Question Emergence](#question_emergence) · [Process Evidence](#process_evidence)
 
+EAI references: `core_learning_action`, `EAI-R035`, `EAI-R037`
+
 <a id="action"></a>
 ### Action · *Handeling*
 
@@ -174,6 +176,8 @@ A gradual shift in which the focus, intent or distribution of action within a ta
 
 Related: [Task Density](#task_density) · [Cognitive Displacement](#cognitive_displacement) · [Didactic Distortion](#didactic_distortion)
 
+EAI references: `task_density`, `allocation`, `EAI-R004`, `EAI-R036`
+
 <a id="ai_support"></a>
 ### AI Support · *AI-ondersteuning*
 
@@ -209,6 +213,8 @@ An educational context in which answers are available almost instantly, fluently
 **Practical use.** Protect moments in which no answer, route or question has yet been supplied.
 
 Related: [Question Emergence](#question_emergence) · [Closure Bias](#closure_bias) · [Truth Apathy](#truth_apathy)
+
+**Descriptive term.** Names the situation in which EAI is used. The standard describes cases within that situation; it has no element for the era itself.
 
 <a id="attention"></a>
 ### Attention · *Aandacht*
@@ -273,6 +279,8 @@ The tendency to experience a fluent and well-formed answer as complete. Its form
 
 Related: [Illusion of Completeness](#illusion_of_completeness) · [Sycophantic Completion](#sycophantic_completion) · [Truth Apathy](#truth_apathy)
 
+**Descriptive term.** Names a tendency in how people experience fluent answers. A case cannot record it as a fact; its effect shows up as missing evidence under EAI-R006 and EAI-R024.
+
 <a id="cognitive_displacement"></a>
 ### Cognitive Displacement · *Cognitieve verplaatsing*
 
@@ -287,6 +295,8 @@ The shifting of relevant cognitive or learning actions from the learner to the A
 **Practical use.** Identify the core learning action first, then check who actually performs it.
 
 Related: [Task Density](#task_density) · [Reverse Scaffolding](#reverse_scaffolding) · [Oversupport](#oversupport)
+
+EAI references: `allocation`, `support_replacement_boundary`, `AIA-10`, `AIA-11`, `EAI-R036`
 
 <a id="cognitive_offloading"></a>
 ### Cognitive Offloading · *Cognitieve uitbesteding*
@@ -419,6 +429,8 @@ A shift in which the visible form of a learning activity largely remains intact 
 **Practical use.** Compare the original learner action with the action that remains after AI is added.
 
 Related: [AI Drift](#ai_drift) · [Cognitive Displacement](#cognitive_displacement) · [Task Density](#task_density)
+
+EAI references: `task_density`, `core_learning_action`, `EAI-R036`, `EAI-R037`, `EAI-D031`, `EAI-D032`
 
 <a id="education_in_the_loop"></a>
 ### Education in the Loop (EITL) · *Onderwijs in de beslislus (EITL)*
@@ -560,6 +572,8 @@ The impression that an answer is substantively complete because it is presented 
 **Practical use.** Ask what perspectives, exceptions, uncertainties or conditions are absent.
 
 Related: [Closure Bias](#closure_bias) · [Pseudo-Complexity](#pseudo_complexity)
+
+**Descriptive term.** Names an impression created by the form of an answer. The standard does not judge answer content, so there is no element to link to.
 
 <a id="independent_evidence"></a>
 ### Independent Evidence · *Bewijs van zelfstandige beheersing*
@@ -740,6 +754,8 @@ Information derived from the final product or performance. It shows what was pro
 
 Related: [Learning Evidence](#learning_evidence) · [Evidence-Function Shift](#evidence_function_shift)
 
+EAI references: `evidence_function_shift`, `EAI-R024`, `EAI-R038`, `EAI-D033`
+
 <a id="oversupport"></a>
 ### Oversupport · *Overondersteuning*
 
@@ -816,6 +832,8 @@ The distinction between demonstrable human cognitive activity during the process
 
 Related: [Learning Evidence](#learning_evidence) · [Process Evidence](#process_evidence) · [Task Density](#task_density)
 
+EAI references: `performance`, `human_evidence`, `EAI-R005`, `EAI-R008`, `EAI-R024`
+
 <a id="problem_solving"></a>
 ### Problem Solving · *Probleemoplossen*
 
@@ -869,6 +887,8 @@ The appearance of depth or complexity created by rich, mature or technically con
 
 Related: [Illusion of Completeness](#illusion_of_completeness) · [Output Evidence](#output_evidence)
 
+EAI references: `EAI-R006`, `EAI-R024`
+
 <a id="question_emergence"></a>
 ### Question Emergence · *Het ontstaan van de vraag*
 
@@ -921,6 +941,8 @@ The deliberate re-entry into the thinking process after AI use by reconstructing
 
 Related: [Trace-back Prompting](#trace_back_prompting) · [Justification Mapping](#justification_mapping) · [Controlled Detachment](#controlled_detachment)
 
+EAI references: `EV-08`, `EV-10`, `REM-04`
+
 <a id="responsibility"></a>
 ### Responsibility · *Verantwoordelijkheid*
 
@@ -971,6 +993,8 @@ A pattern in which AI support does not fade as the learner progresses, but persi
 **Practical use.** Map the support over time and mark which part must be handed back to the learner next.
 
 Related: [Oversupport](#oversupport) · [Controlled Detachment](#controlled_detachment) · [Task Density](#task_density)
+
+EAI references: `support_replacement_boundary`, `REM-02`, `EAI-R036`
 
 <a id="scaffolding"></a>
 ### Scaffolding
@@ -1023,6 +1047,8 @@ The phenomenon in which a generative system smoothly affirms and completes the u
 
 Related: [Closure Bias](#closure_bias) · [Truth Apathy](#truth_apathy)
 
+**Descriptive term.** Names a behaviour pattern of generative systems. The AI actions in the standard describe what AI does in a task, not how agreeable its output is.
+
 <a id="task_density"></a>
 ### Task Density · *Taakdichtheid*
 
@@ -1052,6 +1078,8 @@ An intervention in which the learner traces backwards from a final product, choi
 **Practical use.** Start with one concrete passage or decision and trace it back to the AI proposal, the learner’s choice and the reason.
 
 Related: [Justification Mapping](#justification_mapping) · [Reflective Re-Entry](#reflective_re_entry) · [Didactic Controllability](#didactic_controllability)
+
+EAI references: `EV-08`, `EV-14`
 
 <a id="transfer"></a>
 ### Transfer
@@ -1092,6 +1120,8 @@ A decline in the willingness or tendency to keep actively investigating what is 
 **Practical use.** Separate what is known, assumed, uncertain, unsupported and still to be checked.
 
 Related: [Closure Bias](#closure_bias) · [Illusion of Completeness](#illusion_of_completeness) · [Question Emergence](#question_emergence)
+
+**Descriptive term.** Names a change in a learner's disposition over time. The standard records actions and evidence in a case, not dispositions.
 
 <a id="uncertainty"></a>
 ### Uncertainty · *Onzekerheid*

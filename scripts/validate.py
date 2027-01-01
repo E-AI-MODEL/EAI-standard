@@ -332,6 +332,9 @@ def check_dictionary(docs) -> None:
     proposal_concepts = set(proposal.get("concepts", {}))
     positioning = docs.get(ROOT / str(data.get("positioning_model", ""))) or {}
     positions = {p.get("label") for p in positioning.get("positions", [])}
+    rule_ids = {r.get("id") for r in (docs.get(ROOT / "standard/rules.yaml") or {}).get("normative_rules", [])}
+    diagnostic_codes = {d.get("code") for d in (docs.get(ROOT / "standard/diagnostics.yaml") or {}).get("diagnostics", [])}
+    profile_ids = {p.get("id") for p in (docs.get(ROOT / "standard/conformance-profiles.yaml") or {}).get("profiles", [])}
 
     checked = 0
     for entry in entries:
@@ -345,7 +348,9 @@ def check_dictionary(docs) -> None:
             if ref not in known_terms:
                 errors.append(f"dictionary: {eid}: related term {ref!r} does not exist")
         refs = entry.get("eai_refs") or {}
-        for kind, known in (("proposal_concepts", proposal_concepts), ("definitions", definitions), ("identifiers", known_ids)):
+        for kind, known in (("proposal_concepts", proposal_concepts), ("definitions", definitions),
+                            ("identifiers", known_ids), ("rules", rule_ids), ("diagnostics", diagnostic_codes),
+                            ("profiles", profile_ids)):
             for ref in refs.get(kind, []):
                 checked += 1
                 if ref not in known:
