@@ -53,6 +53,7 @@ The original proposal is preserved for change provenance; the public-interface m
 - [`migration-0.3-to-0.4.md`](migration-0.3-to-0.4.md) — migration of conformance serialization, diagnostics and version metadata.
 - [`registry-coverage-audit.md`](registry-coverage-audit.md) — current depth of skill and microstructure coverage and the priority build order.
 - [`edustandaard-readiness.md`](edustandaard-readiness.md) — development path toward possible Edustandaard registration.
+- [`route-to-0.9.md`](route-to-0.9.md) — checklist of the work from 0.6.x to 0.9, following [ADR-0001](decisions/0001-route-to-0.9.md). All decision records are listed in [`decisions/`](decisions/README.md).
 - [Licence scope](../LICENSE-SCOPE.md) and [Apache-2.0 decision history](licensing-proposal.md).
 
 ## Canonical sources

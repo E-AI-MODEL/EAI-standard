@@ -7,6 +7,8 @@ The roadmap follows two tracks at the same time:
 
 The version headings below describe the current release plan, not a fixed promise that every activity can occur only in one version. Work may start earlier when that reduces later rework.
 
+The order from 0.6.x to 0.9 follows [ADR-0001](docs/decisions/0001-route-to-0.9.md): complete and align the standard before pilots. Concrete work and its status are tracked in the [route checklist](docs/route-to-0.9.md).
+
 ## 0.1.x-0.3.x — Foundation and reference cases
 
 Completed or substantially implemented:
@@ -100,41 +102,54 @@ Exit condition:
 
 At least two independent implementations can represent the same cases and obtain compatible conformance outcomes against the published suite.
 
-## 0.7.x — Pilots and adoption evidence
+## 0.6.x completion — Complete what exists
 
-Goal: move from design plausibility to practical experience.
+Goal: close measured gaps in the released standard without adding semantics.
 
 Deliverables:
 
-- pilots in more than one education organisation or implementation context;
-- participation from users and suppliers/implementers;
-- documented interpretation problems;
-- changes resulting from pilot feedback;
-- implementation reports;
-- public issue history showing how feedback was handled.
+- a test case, or a recorded reason for human review, for every rule and diagnostic code, guarded in CI;
+- a standard link, or an explicit descriptive status, for every EAI-specific dictionary term;
+- at least partial microstructure decomposition for learner and AI-interaction skills that have none.
 
 Exit condition:
 
-There is evidence of useful application outside the originating project and no dependency on a single implementation.
+`scripts/route_status.py` reports no rule, diagnostic code or EAI-specific term without a test case or link, and registry depth is reported per actor.
 
-## 0.8.x — Architecture positioning
+## 0.7.x — Alignment with the EAI book
 
-Goal: prepare for sector architecture assessment.
+Goal: make the standard the precise counterpart of the current EAI position in *De ruimte om te leren* and close the gaps it reveals.
 
 Deliverables:
 
-- precise interoperability problem statement;
-- information model;
-- actor and information-object model;
-- architectural scope;
-- overlap analysis with existing standards;
-- first ROSA crosswalk;
-- crosswalks to relevant international standards where they prevent duplication;
+- an alignment map with the book as reference, checked in CI;
+- canonical semantics for a configured boundary with a test set, for access support versus performing support, and for unintentionally returned work, each with migration guidance;
+- EAI Light as part of the conformance profiles;
+- positive decision criteria for every AI action, reviewed by educational experts;
+- aligned terminology between book and dictionary.
+
+Exit condition:
+
+For every core idea in the book, a reader can find where the standard represents it, or the documented reason it does not.
+
+## 0.8.x — Applicability, pilots and architecture positioning
+
+Goal: move from design plausibility to practical experience, and prepare for sector architecture assessment.
+
+Deliverables:
+
+- one dominant use case worked out end to end (the department agreement);
+- maturity labels per artifact;
+- pilots in more than one education organisation or implementation context, with participation from users and suppliers/implementers;
+- documented interpretation problems, changes resulting from pilot feedback and implementation reports;
+- public issue history showing how feedback was handled;
+- precise interoperability problem statement, information model and architectural scope;
+- overlap analysis with existing standards and a first ROSA crosswalk;
 - clear distinction between canonical standard, registries, adapters, context profiles, system profiles and implementations.
 
 Exit condition:
 
-Architecture reviewers can determine where EAI Standard sits in the Dutch education information architecture, what existing standards it reuses or complements, and what lies outside its scope.
+There is evidence of useful application outside the originating project, no dependency on a single implementation, and architecture reviewers can determine where EAI Standard sits in the Dutch education information architecture.
 
 ## 0.9.x — Open maintenance model
 
