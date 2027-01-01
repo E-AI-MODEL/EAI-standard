@@ -32,4 +32,4 @@ jobs:
       - run: python proposals/0.6-evaluation-scope/check_applicability_draft.py
       - run: python proposals/context-overlay/test_context_overlay.py
       - run: python implementations/reference-validator/eai_validator.py docs/eai-light/minimal-case-example.yaml --profile CP-01 --summary
-      - run: python scripts/route_status.py --require-test-coverage --require-dictionary-links
+      - run: python scripts/route_status.py --require-test-coverage

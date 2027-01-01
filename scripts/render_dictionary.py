@@ -45,7 +45,7 @@ TEXT = {
         subtitle="Concepts for AI, learning and professional practice",
         other="Nederlandse versie: [nl.md](nl.md)",
         human="Human", system="System", why="Why", distinction="Distinction", use="Practical use",
-        related="Related", refs="EAI references", descriptive="Descriptive term", overview="Overview", term="Term", label="Label",
+        related="Related", refs="EAI references", overview="Overview", term="Term", label="Label",
         position="Position", entries="Entries",
         sector="Dutch sector terms", sector_term="Dutch term", scope="Scope", refers="Refers to", note="Note",
         sector_intro=(
@@ -65,7 +65,7 @@ TEXT = {
         subtitle="Begrippen voor AI, leren en professioneel handelen",
         other="English version: [en.md](en.md)",
         human="Mens", system="Systeem", why="Waarom", distinction="Onderscheid", use="Praktisch gebruik",
-        related="Verwant", refs="EAI-verwijzingen", descriptive="Beschrijvend begrip", overview="Overzicht", term="Begrip", label="Label",
+        related="Verwant", refs="EAI-verwijzingen", overview="Overzicht", term="Begrip", label="Label",
         position="Positie", entries="Begrippen",
         sector="Sectortermen", sector_term="Sectorterm", scope="Reikwijdte", refers="Verwijst naar", note="Toelichting",
         sector_intro=(
@@ -162,12 +162,9 @@ def render(data, lang, sector=None):
             )
             out += [f"{t['related']}: {links}", ""]
         refs = e.get("eai_refs") or {}
-        kinds = ("proposal_concepts", "definitions", "identifiers", "rules", "diagnostics", "profiles")
-        flat = [f"`{x}`" for key in kinds for x in refs.get(key, [])]
+        flat = [f"`{x}`" for key in ("proposal_concepts", "definitions", "identifiers") for x in refs.get(key, [])]
         if flat:
             out += [f"{t['refs']}: {', '.join(flat)}", ""]
-        if "descriptive" in e:
-            out += [f"**{t['descriptive']}.** {e['descriptive'][lang]}", ""]
     if sector:
         out += render_sector_terms(sector, by_id, lang)
     return "\n".join(out).rstrip() + "\n"
