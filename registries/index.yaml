@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.3.0-candidate
+artifact_version: 0.4.0-candidate
 status: candidate
 skill_registries:
 - id: REG-SKILL-TEACHER
@@ -120,7 +120,32 @@ microstructure_registries:
   - TSK-007
   - TSK-008
   - TSK-010
+  - AIS-001
+  - AIS-009
+  - AIS-017
+  - AIS-018
+  - AIS-019
+  - AIS-020
   path: microstructures/teacher-task-and-evidence-design.yaml
+- id: REG-MS-LEARNER-AI-INTERACTION
+  actor: learner
+  skills:
+  - AIS-001
+  - AIS-002
+  - AIS-003
+  - AIS-004
+  - AIS-005
+  - AIS-006
+  - AIS-009
+  - AIS-010
+  - AIS-012
+  - AIS-013
+  - AIS-014
+  - AIS-016
+  - AIS-017
+  - AIS-022
+  - AIS-023
+  path: microstructures/learner-ai-interaction.yaml
 - id: REG-MS-LEARNER-INQUIRY
   actor: learner
   skills:

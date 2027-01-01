@@ -20,9 +20,9 @@ current candidate. Artifact revisions are independent from standard versions.
 |---|---:|---:|---:|---:|
 | Teacher/professional | 57 | 24 | 26 | 7 |
 | Learner | 56 | 13 | 43 | 0 |
-| Cross-cutting AI interaction | 24 | 0 | 13 | 11 |
+| Cross-cutting AI interaction | 24 | 0 | 23 | 1 |
 
-Thirteen microstructure registries contain 165 operations. The 23 operations
+Fourteen microstructure registries contain 183 operations. The 23 operations
 added in COV-RES-003 address four documented allocation/evidence gaps:
 assessment judgement, reasoning/problem solving, task design and
 inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the
@@ -38,6 +38,22 @@ than a learner operation, and all scores, score bands and task-density norms,
 were left out. Subject-specific microsteps, such as the curriculum nodes in
 `eai-classroom` and `education-knowledge-framework`, belong in context profiles
 or case-local operations rather than in these general registries.
+
+COV-RES-006 decomposes the AI-interaction skills. The learner AI-interaction
+registry adds 15 operations that concern AI participation itself: directing
+the AI, checking and correcting its output, and making its contribution
+traceable. They adapt the learner observations and fixes of the EAI Rubrics
+12.3 master set (epistemic reliability, technological integration and
+visibility, bias correction, task density, co-regulation and learning
+continuity) and the justification mapping, AI-free zones and comparison
+strategies in section 12.3 of the EAI promptbook. Rubric bands and scores were
+left out. Three teacher operations in the task and evidence design registry
+cover AI-free steps, the distribution of thinking actions between learner and
+AI, and assessment claims after AI participation. Checking sources, telling
+confidence from evidence and reperforming without AI are reused from existing
+registries. AIS-011 (what information may be given to an AI system) stays
+`none`: the EAI sources treat privacy as a system guardrail, not as a human
+operation.
 
 New links are partial. They are not promoted to deep coverage merely because a
 file or link exists. The earlier deep judgements were checked against the

@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.5.0-candidate
+artifact_version: 0.6.0-candidate
 status: candidate
 purpose: Records immediate repository corrections made as a direct result of the registry coverage audit. This keeps
   the audit useful as an inspectable snapshot while showing which findings have already been resolved.
@@ -89,6 +89,28 @@ resolved:
   - tests/conformance/scaffolding-cases.yaml
   effect_on_audit: All 37 deep skills meet the contract; no skill was demoted. AIS-006, AIS-015 and TSK-072 move from
     none to partial. The microstructure count rises from 159 to 165.
+- id: COV-RES-006
+  source_audit: AUDIT-SKILL-MS-COVERAGE-001
+  finding: Eleven AI-interaction skills had no contributing operation, and six partial AI-interaction skills rested
+    only on bundle-level links.
+  action: Added the learner AI-interaction registry with 15 operations adapted from the learner observations and fixes
+    of the EAI Rubrics 12.3 master set (E, T, B, TD, C and L rubrics, without bands or scores) and from section 12.3 of
+    the EAI promptbook (justification mapping, AI-free zones, comparison). Added three teacher operations to the task
+    and evidence design registry (MS-TDE-06 to MS-TDE-08). Reused MS-LIQ-03, MS-LRI-09, MS-LRI-12, MS-LSR-11,
+    MS-TAE-01, MS-TDE-04 and MS-TDE-05 for AI-interaction skills where the human action is the same.
+  files_changed:
+  - registries/microstructures/learner-ai-interaction.yaml
+  - registries/microstructures/teacher-task-and-evidence-design.yaml
+  - registries/microstructures/learner-inquiry-and-source-evaluation.yaml
+  - registries/microstructures/learner-retrieval-and-independent-performance.yaml
+  - registries/microstructures/learner-self-regulation-and-metacognition.yaml
+  - registries/microstructures/teacher-assessment-and-evidence.yaml
+  - registries/index.yaml
+  - registries/coverage/skill-status.yaml
+  - registries/coverage/current-status.yaml
+  effect_on_audit: Ten AI-interaction skills move from none to partial (AIS-001, 002, 003, 004, 009, 010, 012, 014,
+    018 and 019). AIS-011 stays none because the EAI sources treat privacy as a system guardrail rather than a human
+    operation. No AI-interaction skill is deep. The microstructure count rises from 165 to 183 in fourteen registries.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.
   status: resolved_by_COV-RES-003

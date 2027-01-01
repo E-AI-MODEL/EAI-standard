@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.2.0-candidate
+artifact_version: 0.3.0-candidate
 status: candidate_status
 baseline_audit: skill-microstructure-coverage.yaml
 interpretation: Coverage is a development status, not conformance or empirical validation. microstructure_refs lists
@@ -932,35 +932,48 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-001
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-01
+  - MS-TDE-07
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-002
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-02
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-003
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-03
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-004
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-04
+  - MS-LAI-05
+  - MS-LAI-07
+  - MS-LAI-08
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-005
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-LAI-04
+  - MS-LAI-06
+  - MS-LIQ-03
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-006
   coverage: partial
   microstructure_refs:
+  - MS-LAI-11
   - MS-LSR-10
-  rationale: An existing operation already contributed to this skill while the status read none; corrected to partial from item-level relations (COV-RES-005).
+  rationale: Corrected from none to partial in COV-RES-005; COV-RES-006 adds an operation from the EAI rubric for bias
+    correction.
 - skill_ref: AIS-007
   coverage: partial
   microstructure_refs:
@@ -974,35 +987,49 @@ skills:
   rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
     baseline basis for this skill.
 - skill_ref: AIS-009
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-13
+  - MS-LAI-15
+  - MS-TDE-08
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-010
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-08
+  - MS-LAI-11
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-011
   coverage: none
   microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  rationale: No operation contributes. The EAI source material treats privacy as a system guardrail rather than as a human
+    operation, so no source-based decomposition is available yet (COV-RES-006).
 - skill_ref: AIS-012
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-13
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-013
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-LAI-12
+  - MS-LAI-14
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-014
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-LAI-06
+  - MS-LAI-07
+  - MS-LAI-09
+  - MS-LAI-10
+  - MS-LAI-12
+  - MS-LRI-12
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-015
   coverage: partial
   microstructure_refs:
@@ -1010,29 +1037,41 @@ skills:
   rationale: An existing operation already contributed to this skill while the status read none; corrected to partial from item-level relations (COV-RES-005).
 - skill_ref: AIS-016
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-LAI-15
+  - MS-LRI-09
+  - MS-LSR-11
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-017
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-LAI-01
+  - MS-TDE-04
+  - MS-TDE-07
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-018
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-TDE-06
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-019
-  coverage: none
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  coverage: partial
+  microstructure_refs:
+  - MS-TAE-01
+  - MS-TDE-05
+  - MS-TDE-08
+  rationale: Decomposed in COV-RES-006 from the EAI rubrics for AI interaction and the EAI promptbook; candidate operations
+    cover part of the observable examples, and no worked examples exist yet.
 - skill_ref: AIS-020
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-TDE-04
+  - MS-TDE-06
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-021
   coverage: partial
   microstructure_refs:
@@ -1042,15 +1081,19 @@ skills:
 - skill_ref: AIS-022
   coverage: partial
   microstructure_refs:
+  - MS-LAI-03
   - MS-LSR-08
   - MS-LSR-09
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-023
   coverage: partial
-  microstructure_refs: []
-  rationale: Retains the initial audit judgement plus accepted resolutions COV-RES-001 and COV-RES-002. See the
-    baseline basis for this skill.
+  microstructure_refs:
+  - MS-LAI-05
+  - MS-LAI-09
+  - MS-LAI-10
+  rationale: Earlier partial status retained; COV-RES-006 adds item-level operations from the EAI rubrics and promptbook or
+    reuses existing operations.
 - skill_ref: AIS-024
   coverage: partial
   microstructure_refs:

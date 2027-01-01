@@ -1,5 +1,5 @@
 standard_version: 0.6.0
-artifact_version: 0.4.0-candidate
+artifact_version: 0.5.0-candidate
 status: candidate_status
 purpose: Gives the current registry-coverage position after applying resolutions from the initial coverage audit.
   The detailed audit remains an inspectable baseline; this file records the current state after accepted additions
@@ -20,10 +20,10 @@ current_summary:
   ai_interaction_cross_cutting:
     skill_count: 24
     deep: 0
-    partial: 13
-    none: 11
-  microstructure_registries: 13
-  microstructure_count: 165
+    partial: 23
+    none: 1
+  microstructure_registries: 14
+  microstructure_count: 183
 new_deep_coverage:
 - LSK-040
 - LSK-041
@@ -120,8 +120,14 @@ current_priority_order:
   target: creation_social_collaboration_and_professional_reflection
   progress: Learner creation, social interaction and collaboration operations added; professional reflection is
     unchanged.
+- priority: 8
+  target: ai_interaction
+  rationale: AI-interaction skills describe what a human does with AI participation itself; without operations they
+    cannot inform allocation or evidence claims.
+  progress: Candidate operations adapted from the EAI rubrics and promptbook cover 23 of 24 skills; AIS-011 awaits a
+    source. No AI-interaction skill meets the deep-coverage contract yet.
 interpretation_rules:
 - Coverage is a registry-development status, not EAI case conformance.
-- Deep coverage means candidate-stage decomposition exists; it does not mean empirical construct validation is complete.
+- Deep coverage means the skill meets the deep-coverage contract checked by scripts/deep_contract.py; it does not mean empirical construct validation is complete.
 - A later implementation test may show that a skill needs less or more decomposition than currently represented.
 per_skill_status: skill-status.yaml
