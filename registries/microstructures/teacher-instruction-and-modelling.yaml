@@ -24,8 +24,9 @@ registry_focus:
     work for its example (AI generates options, the teacher selects and adapts) describes that case and appears here
     only as a takeover risk. MS-TIM-01, MS-TIM-04, MS-TIM-06, MS-TIM-08 and MS-TIM-09 follow the instruction elements
     and displacement risks in the EDI 2.0 and explicit instruction adapters (EDI-P3, EI-F2); MS-TIM-10 follows the
-    multimedia checklist in worksheet 8 of the trainer manual. No EAI source was found for wait time or for checking
-    all learners, so those are not decomposed here.
+    multimedia checklist in worksheet 8 of the trainer manual. MS-TIM-11 takes the ascending order of the promptbook's
+    Pythagoras example (basic, context, insight), which there concerns practice items, and applies it to instruction.
+    No EAI source was found for wait time or for checking all learners, so those are not decomposed here.
 scientific_status:
   classification: candidate_taxonomy
   statement: These operational distinctions adapt earlier EAI material and the repository's instruction adapters. Their
@@ -43,11 +44,10 @@ microstructures:
   group: TIM-G1
   actor: teacher_professional
   label: state_focused_explanation
-  description: Give an accurate explanation of the target knowledge that stays focused on the goal and leaves out what
-    does not serve it.
+  description: State the target knowledge accurately and keep the explanation on what the goal requires.
   ai_takeover_risk: An AI-generated explanation is adopted without checking its accuracy or its focus on this goal.
   observable_signal: The teacher cannot say which part of the explanation carries the goal, or the explanation
-    contains an error that came from the AI draft.
+    contains an error the teacher did not notice.
   diagnostic_prompt: What must learners understand after this explanation, and which part of it carries that?
   remediation_hint: Rewrite the explanation around the one idea it must carry and check each statement for accuracy.
   evidence_types:
@@ -75,8 +75,8 @@ microstructures:
   group: TIM-G1
   actor: teacher_professional
   label: pose_question_that_elicits_target_thinking
-  description: Open or interrupt an explanation with a question or problem that makes learners perform the thinking
-    the goal requires, such as recalling, predicting or relating.
+  description: Start or interrupt an explanation with a question that makes learners do the thinking the goal
+    requires, such as recalling, predicting or relating.
   ai_takeover_risk: An AI-suggested opening question is chosen because it is attractive rather than because it elicits
     the relevant thinking.
   observable_signal: The question can be answered by guessing or recall alone, or it is interesting but unrelated to
@@ -96,7 +96,7 @@ microstructures:
   group: TIM-G1
   actor: teacher_professional
   label: adapt_explanation_to_learner_group
-  description: Adjust wording, level of detail and examples of an explanation to the learners in front of the teacher.
+  description: Adjust the wording and level of detail of an explanation to the learners in front of the teacher.
   ai_takeover_risk: One AI explanation is reused for every group, so its level and wording are not judged for these
     learners.
   observable_signal: The explanation uses terms the learners do not know, or stays at a level below the group.
@@ -112,8 +112,7 @@ microstructures:
   group: TIM-G2
   actor: teacher_professional
   label: select_representation_for_target_difficulty
-  description: Choose an example, analogy, model or visual because it makes visible the feature learners find
-    difficult, and mark that feature.
+  description: Choose an example, analogy, model or visual because it shows the feature learners find difficult.
   ai_takeover_risk: AI offers attractive representations and one is adopted without checking whether it addresses
     where the learners' thinking goes wrong.
   observable_signal: The representation decorates the explanation, or the teacher cannot say in a few sentences how it
@@ -132,8 +131,8 @@ microstructures:
   group: TIM-G2
   actor: teacher_professional
   label: select_nonexample_at_concept_boundary
-  description: Choose a contrasting case that looks similar but falls outside the concept, rule or criterion, and
-    state the feature that decides.
+  description: Choose a case that looks similar but falls outside the concept, rule or criterion, and name the feature
+    that decides.
   ai_takeover_risk: AI-generated non-examples are used without checking that they differ in the deciding feature.
   observable_signal: The non-example differs in many respects at once, so learners cannot see which feature decides.
   diagnostic_prompt: Which single feature makes this case fall outside the concept?
@@ -170,7 +169,7 @@ microstructures:
   description: Demonstrate a procedure, strategy or reasoning process while saying aloud which step is taken, which
     decision is made and why.
   ai_takeover_risk: An AI worked solution replaces the demonstration, so the decisions and their reasons stay
-    invisible; AI modelling is also taken as evidence that learners can perform the process.
+    invisible.
   observable_signal: The demonstration shows the steps but not the decisions or the reasons behind them.
   diagnostic_prompt: At which point in this process is a decision made, and how do you make that decision visible?
   remediation_hint: Model the process again and name the decision and its reason at each step.
@@ -184,14 +183,12 @@ microstructures:
   group: TIM-G3
   actor: teacher_professional
   label: introduce_content_in_manageable_steps
-  description: Divide new content or a new procedure into steps that these learners can process, and add the next step
-    only when the previous one is understood.
+  description: Divide new content or a new procedure into steps that these learners can process one at a time.
   ai_takeover_risk: An AI lesson sequence fixes the size and order of steps without reference to how these learners
     respond.
-  observable_signal: The teacher moves to the next step without evidence that the previous one was understood, or the
-    steps are too large for this group.
-  diagnostic_prompt: How large is each step for these learners, and what tells you it is time for the next one?
-  remediation_hint: Split the largest step and decide what response will show it is understood.
+  observable_signal: Several new elements are introduced in one step, or the steps are too large for this group.
+  diagnostic_prompt: How many new elements does each step contain for these learners?
+  remediation_hint: Split the largest step so that each step adds one new element.
   evidence_types:
   - EV-08
   - EV-14
@@ -214,6 +211,24 @@ microstructures:
   relations:
   - type: contributes_to
     target: TSK-024
+- id: MS-TIM-11
+  group: TIM-G3
+  actor: teacher_professional
+  label: add_complexity_one_feature_at_a_time
+  description: Move from a simple form of the content to more complex forms by adding one complicating feature at a
+    time.
+  ai_takeover_risk: An AI sequence or adaptive system changes difficulty in jumps, or without the teacher deciding
+    which feature is added.
+  observable_signal: Learners who handled the simple form fail on the next one, and the teacher cannot say which
+    feature was added.
+  diagnostic_prompt: Which one feature makes the next case harder than the previous one?
+  remediation_hint: Order the cases so that each adds one feature, and name that feature when it is introduced.
+  evidence_types:
+  - EV-08
+  - EV-14
+  relations:
+  - type: contributes_to
+    target: TSK-024
 relations:
 - type: contributes_to
   target: TSK-020
@@ -231,5 +246,5 @@ boundary_notes:
 - Choosing, adapting and checking instructional material is the teacher operation here; generating options can be
   delegated where the teacher still judges fit.
 - Checking understanding during instruction reuses the diagnostic registry. Support during practice and fading are in
-  the scaffolding registry.
+  the scaffolding registry, and varying practice items is MS-TDE-03.
 - AI modelling of a process is not evidence that learners can perform it.

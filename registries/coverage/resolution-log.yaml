@@ -143,12 +143,13 @@ resolved:
   source_audit: AUDIT-SKILL-MS-COVERAGE-001
   finding: Four instruction skills (TSK-020, 022, 023 and 024) had no operation, and TSK-021, 025 and 026 were partial
     without item-level links.
-  action: Added the teacher instruction and modelling registry with ten operations. The EAI promptbook decomposition of
+  action: Added the teacher instruction and modelling registry with eleven operations. The EAI promptbook decomposition of
     the instruction phase (activating, visualising, checking) was read against the standard - activating tied to target
     thinking, visualising tied to the learners' difficulty with an added operation for where a representation misleads,
     checking reused from the diagnostic registry - and the promptbook's division of work for its example was kept as a
     takeover risk only. Other operations follow the EDI 2.0 and explicit instruction adapters and the multimedia
-    checklist of the EAI trainer manual. Reused MS-TDJ-02, MS-TDJ-03, MS-TDJ-11 and MS-TSF-04. Added a construct-map
+    checklist of the EAI trainer manual, and adding one complicating feature at a time adapts the
+    promptbook's ascending Pythagoras items from practice to instruction. Reused MS-TDJ-02, MS-TDJ-03, MS-TDJ-11 and MS-TSF-04. Added a construct-map
     entry, a conformant and a non-conformant worked example and their listing.
   files_changed:
   - registries/microstructures/teacher-instruction-and-modelling.yaml
@@ -162,7 +163,7 @@ resolved:
   - tests/conformance/instruction-cases.yaml
   - implementations/independent-node/compare.mjs
   effect_on_audit: TSK-020, 022, 023 and 024 move from none to deep; TSK-021 and TSK-026 from partial to deep; TSK-025
-    stays partial because no EAI source describes wait time. The microstructure count rises from 187 to 197 in fifteen
+    stays partial because no EAI source describes wait time. The microstructure count rises from 187 to 198 in fifteen
     registries.
 - id: COV-OPEN-001
   finding: Argumentation registry metadata is older and less uniform than the newer deep registries.

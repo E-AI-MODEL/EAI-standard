@@ -23,7 +23,7 @@ current_summary:
     partial: 23
     none: 1
   microstructure_registries: 15
-  microstructure_count: 197
+  microstructure_count: 198
 new_deep_coverage:
 - LSK-040
 - LSK-041

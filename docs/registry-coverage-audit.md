@@ -22,7 +22,7 @@ current candidate. Artifact revisions are independent from standard versions.
 | Learner | 56 | 33 | 23 | 0 |
 | Cross-cutting AI interaction | 24 | 0 | 23 | 1 |
 
-Fifteen microstructure registries contain 197 operations. The 23 operations
+Fifteen microstructure registries contain 198 operations. The 23 operations
 added in COV-RES-003 address four documented allocation/evidence gaps:
 assessment judgement, reasoning/problem solving, task design and
 inquiry/source evaluation. The 43 operations added in COV-RES-004 cover the

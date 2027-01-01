@@ -107,10 +107,11 @@ skills:
   microstructure_refs:
   - MS-TIM-09
   - MS-TIM-10
+  - MS-TIM-11
   observable_coverage:
     chunk_content: [MS-TIM-09]
     remove_distraction: [MS-TIM-10]
-    increase_complexity_deliberately: [MS-TIM-09]
+    increase_complexity_deliberately: [MS-TIM-11]
   rationale: Meets the deep-coverage contract after COV-RES-008; the operations adapt the EAI promptbook, the EAI trainer
     manual and the instruction adapters, read against the standard rather than copied.
 - skill_ref: TSK-025
