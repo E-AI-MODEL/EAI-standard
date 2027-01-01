@@ -141,9 +141,10 @@ where possible rather than acquiring a parallel tree by default.
 
 The initial priorities remain relevant for review. The added domains have
 candidate operations, not a claim of exhaustive coverage. Teacher
-instruction/modelling, professional reflection and the cross-cutting
-AI-interaction skills retain their existing partial or uncovered status unless
-an actual mapping supports an update.
+instruction/modelling and professional reflection were decomposed in
+COV-RES-008 and COV-RES-009. The cross-cutting AI-interaction skills keep their
+partial status, and AIS-011 stays uncovered, until an actual mapping supports
+an update.
 
 ## Executable consistency checks
 

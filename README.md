@@ -260,27 +260,32 @@ The models are deliberately not merged. The family index in [`adapters/direct-ex
 
 In addition to broad teacher/professional and learner skills, sixteen microstructure registries decompose skills into smaller human operations.
 
-Registries whose skills meet the deep-coverage contract:
+Registries whose primary skills all meet the deep-coverage contract:
 
 - argumentation;
 - professional diagnosis and interpretation of learner evidence;
 - scaffolding, feedback and fading support;
-- pedagogical and relational professional judgement;
-- instruction and modelling: explaining, choosing examples and representations, modelling and regulating complexity;
 - professional evaluation and reflection: comparing options, reflecting on one's own process and adapting later practice;
-- retrieval, independent reperformance, retention and transfer;
 - learner self-regulation and metacognition;
 - learner orientation and knowledge building;
 - learner creation and production;
 - learner social interaction and collaboration.
 
-Candidate registries with partial coverage:
+Registries where most primary skills meet it:
+
+- pedagogical and relational professional judgement (12 of 16);
+- instruction and modelling: explaining, choosing examples and representations, modelling and regulating complexity (6 of 7);
+- retrieval, independent reperformance, retention and transfer (6 of 8).
+
+Candidate registries with mainly partial coverage:
 
 - learner inquiry and source evaluation;
 - learner reasoning and problem solving;
 - learner AI interaction: directing, checking and correcting AI and making its contribution traceable;
 - teacher assessment and evidence judgement;
-- teacher task and evidence design.
+- teacher task and evidence design (2 of 16 primary skills deep).
+
+Per-skill status is in [`registries/coverage/skill-status.yaml`](registries/coverage/skill-status.yaml).
 
 Deep coverage is a checked status: every observable example of the skill is covered by an operation, each operation states risk, signal, prompt, remediation and evidence type, and the registry is placed in the construct map and used in a conformant and a non-conformant worked example. [`scripts/deep_contract.py`](scripts/deep_contract.py) checks this in CI; see the [registry coverage audit](docs/registry-coverage-audit.md). The registry index is in [`registries/index.yaml`](registries/index.yaml).
 
